@@ -1,5 +1,6 @@
 const std = @import("std");
 const cef = @import("cef");
+const gtk = @import("gtk");
 const Io = std.Io;
 
 pub fn main() !void {
@@ -10,4 +11,10 @@ pub fn main() !void {
 
     std.debug.print("CEF API hash: {s}\n", .{std.mem.span(hash)});
     std.debug.print("CEF API version: {d}\n", .{cef.cef_api_version()});
+
+    std.debug.print("GTK Version: {d}.{d}.{d}", .{
+        gtk.gtk_get_major_version(),
+        gtk.gtk_get_minor_version(),
+        gtk.gtk_get_micro_version(),
+    });
 }

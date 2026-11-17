@@ -20,13 +20,42 @@ pub fn build(b: *std.Build) void {
     cef_module.linkSystemLibrary("cef", .{});
     cef_module.addRPath(.{ .cwd_relative = cef_release });
 
+    // ========================================
+    // DECLARE GTK MODULE 
+    // ========================================
+    const gtk_module = b.createModule(.{
+        .root_source_file = b.path("src/gtk_bindings/gtk.zig"),
+        .target = target,
+        .optimize = optimize,
+        .link_libc = true,
+    });
+
+    const gtk_libs = b.run(&.{
+        "pkg-config",
+        "--libs-only-l",
+        "gtk4",
+    });
+
+    var libs = std.mem.tokenizeAny(u8, gtk_libs, " \t\r\n");
+    while (libs.next()) |lib| {
+        gtk_module.linkSystemLibrary(lib[2..], .{
+            .use_pkg_config = .no,
+        });
+    }
+
+    // ========================================
+    // EXECUTABLE
+    // ========================================
     const exe = b.addExecutable(.{
         .name = "ChimpBrowser",
         .root_module = b.createModule(.{
             .root_source_file = b.path("src/main.zig"),
             .target = target,
             .optimize = optimize,
-            .imports = &.{.{ .name = "cef", .module = cef_module }},
+            .imports = &.{
+                .{ .name = "cef", .module = cef_module },
+                .{ .name = "gtk", .module = gtk_module }
+            },
         }),
     });
 
