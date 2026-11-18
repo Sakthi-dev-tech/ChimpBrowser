@@ -1,6 +1,7 @@
 const std = @import("std");
 const cef = @import("cef");
 const gtk = @import("gtk");
+const ui = @import("linux/main_ui.zig");
 const Io = std.Io;
 
 pub fn main() !void {
@@ -17,4 +18,6 @@ pub fn main() !void {
         gtk.gtk_get_minor_version(),
         gtk.gtk_get_micro_version(),
     });
+
+    try ui.run();
 }
