@@ -14,12 +14,7 @@ pub fn build(b: *std.Build) void {
     ) orelse @panic("Pass -Dcef-root=/absolute/path/to/cef");
     const cef_release = b.pathJoin(&.{ cef_root, "Release" });
 
-    const cef_translaion = b.addTranslateC(.{
-        .root_source_file = b.path("src/bindings/cef.h"),
-        .link_libc = true,
-        .target = target,
-        .optimize = optimize
-    });
+    const cef_translaion = b.addTranslateC(.{ .root_source_file = b.path("src/bindings/cef.h"), .link_libc = true, .target = target, .optimize = optimize });
     cef_translaion.addIncludePath(.{ .cwd_relative = cef_root });
 
     const cef_module = cef_translaion.createModule();
@@ -27,38 +22,26 @@ pub fn build(b: *std.Build) void {
     cef_module.linkSystemLibrary("cef", .{});
     cef_module.addRPath(.{ .cwd_relative = cef_release });
 
-    // ========================================
-    // DECLARE GTK MODULE 
-    // ========================================
-    const gtk_translation = b.addTranslateC(.{
-        .root_source_file = b.path("src/bindings/gtk.h"),
+    // libadwaita includes GTK, so both imports can share these bindings.
+    const ui_translation = b.addTranslateC(.{
+        .root_source_file = b.path("src/bindings/libadwaita.h"),
         .link_libc = true,
         .target = target,
-        .optimize = optimize
+        .optimize = optimize,
     });
-    const gtk_cflags = b.run(&.{ "pkg-config", "--cflags", "gtk4" });
-    var cflags = std.mem.tokenizeAny(u8, gtk_cflags, " \t\r\n");
-    while (cflags.next()) |flag| {
-        // Header translation needs include paths and macros, not compiler CPU flags.
+    const ui_module = ui_translation.createModule();
+    const ui_flags = b.run(&.{ "pkg-config", "--cflags", "--libs", "libadwaita-1" });
+    var flags = std.mem.tokenizeAny(u8, ui_flags, " \t\r\n");
+    while (flags.next()) |flag| {
         if (std.mem.startsWith(u8, flag, "-I")) {
-            gtk_translation.addIncludePath(.{ .cwd_relative = flag[2..] });
+            ui_translation.addIncludePath(.{ .cwd_relative = flag[2..] });
         } else if (std.mem.startsWith(u8, flag, "-D")) {
-            gtk_translation.defineCMacroRaw(flag[2..]);
+            ui_translation.defineCMacroRaw(flag[2..]);
+        } else if (std.mem.startsWith(u8, flag, "-l")) {
+            ui_module.linkSystemLibrary(flag[2..], .{ .use_pkg_config = .no });
+        } else if (std.mem.startsWith(u8, flag, "-L")) {
+            ui_module.addLibraryPath(.{ .cwd_relative = flag[2..] });
         }
-    }
-    const gtk_module = gtk_translation.createModule();
-
-    const gtk_libs = b.run(&.{
-        "pkg-config",
-        "--libs-only-l",
-        "gtk4",
-    });
-
-    var libs = std.mem.tokenizeAny(u8, gtk_libs, " \t\r\n");
-    while (libs.next()) |lib| {
-        gtk_module.linkSystemLibrary(lib[2..], .{
-            .use_pkg_config = .no,
-        });
     }
 
     // ========================================
@@ -70,10 +53,7 @@ pub fn build(b: *std.Build) void {
             .root_source_file = b.path("src/main.zig"),
             .target = target,
             .optimize = optimize,
-            .imports = &.{
-                .{ .name = "cef", .module = cef_module },
-                .{ .name = "gtk", .module = gtk_module }
-            },
+            .imports = &.{ .{ .name = "cef", .module = cef_module }, .{ .name = "gtk", .module = ui_module }, .{ .name = "adw", .module = ui_module } },
         }),
     });
 
