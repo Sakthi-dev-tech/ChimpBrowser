@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <object class="GtkApplicationWindow" id="main_window">
+    <property name="title">Chimp Browser</property>
+    <property name="default-width">600</property>
+    <property name="default-height">400</property>
+    <property name="child">
+      <object class="AdwPreferencesGroup">
+        <property name="title">Browsing</property>
+        <property name="margin-top">24</property>
+        <property name="margin-start">24</property>
+        <property name="margin-end">24</property>
+        <child>
+          <object class="AdwSwitchRow" id="restore_tabs">
+            <property name="title">Restore tabs</property>
+            <property name="subtitle">Reopen your previous session</property>
+          </object>
+        </child>
+      </object>
+    </property>
+  </object>
+</interface>

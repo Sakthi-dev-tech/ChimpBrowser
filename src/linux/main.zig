@@ -1,13 +1,16 @@
 const adw = @import("adw");
 
 fn activate(app: *adw.GtkApplication, _: adw.gpointer) void {
-    const window = adw.gtk_application_window_new(app);
-    const label = adw.gtk_label_new("Hello World");
+    const layout = @embedFile("./screens/main.ui");
+    const builder = adw.gtk_builder_new_from_string(layout, layout.len);
+    defer adw.g_object_unref(builder);
 
-    adw.gtk_window_set_title(@ptrCast(window), "Chimp Browser");
-    adw.gtk_window_set_default_size(@ptrCast(window), 200, 200);
-    adw.gtk_window_set_child(@ptrCast(window), label);
-    adw.gtk_window_present(@ptrCast(window));
+    const window: *adw.GtkWindow = @ptrCast(
+        adw.gtk_builder_get_object(builder, "main_window").?,
+    );
+
+    adw.gtk_window_set_application(window, app);
+    adw.gtk_window_present(window);
 }
 
 /// Function to run the GTK Application
