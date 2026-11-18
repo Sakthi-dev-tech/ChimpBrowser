@@ -1,8 +1,11 @@
 const std = @import("std");
+const Translator = @import("translate_c").Translator;
 
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
+
+    const translate_c = b.dependency("translate_c", .{});
 
     // ========================================
     // DECLARE CEF MODULE
@@ -14,35 +17,20 @@ pub fn build(b: *std.Build) void {
     ) orelse @panic("Pass -Dcef-root=/absolute/path/to/cef");
     const cef_release = b.pathJoin(&.{ cef_root, "Release" });
 
-    const cef_translaion = b.addTranslateC(.{ .root_source_file = b.path("src/bindings/cef.h"), .link_libc = true, .target = target, .optimize = optimize });
-    cef_translaion.addIncludePath(.{ .cwd_relative = cef_root });
-
-    const cef_module = cef_translaion.createModule();
-    cef_module.addLibraryPath(.{ .cwd_relative = cef_release });
-    cef_module.linkSystemLibrary("cef", .{});
-    cef_module.addRPath(.{ .cwd_relative = cef_release });
-
-    // libadwaita includes GTK, so both imports can share these bindings.
-    const ui_translation = b.addTranslateC(.{
-        .root_source_file = b.path("src/bindings/libadwaita.h"),
-        .link_libc = true,
+    const cef: Translator = .init(translate_c, .{
+        .c_source_file = b.path("src/bindings/cef.h"),
         .target = target,
         .optimize = optimize,
+        .link_libc = true,
+        .link_system_libs = &.{.{ .name = "cef", .options = .{ .use_pkg_config = .no } }},
     });
-    const ui_module = ui_translation.createModule();
-    const ui_flags = b.run(&.{ "pkg-config", "--cflags", "--libs", "libadwaita-1" });
-    var flags = std.mem.tokenizeAny(u8, ui_flags, " \t\r\n");
-    while (flags.next()) |flag| {
-        if (std.mem.startsWith(u8, flag, "-I")) {
-            ui_translation.addIncludePath(.{ .cwd_relative = flag[2..] });
-        } else if (std.mem.startsWith(u8, flag, "-D")) {
-            ui_translation.defineCMacroRaw(flag[2..]);
-        } else if (std.mem.startsWith(u8, flag, "-l")) {
-            ui_module.linkSystemLibrary(flag[2..], .{ .use_pkg_config = .no });
-        } else if (std.mem.startsWith(u8, flag, "-L")) {
-            ui_module.addLibraryPath(.{ .cwd_relative = flag[2..] });
-        }
-    }
+
+    cef.addIncludePath(.{ .cwd_relative = cef_root });
+    cef.mod.addLibraryPath(.{ .cwd_relative = cef_release });
+    cef.mod.addRPath(.{ .cwd_relative = cef_release });
+
+    // libadwaita includes GTK, so both imports can share these bindings.
+    const ui: Translator = .init(translate_c, .{ .c_source_file = b.path("src/bindings/libadwaita.h"), .target = target, .optimize = optimize, .link_libc = true, .link_system_libs = &.{.{ .name = "libadwaita-1", .options = .{ .use_pkg_config = .yes } }} });
 
     // ========================================
     // EXECUTABLE
@@ -53,7 +41,7 @@ pub fn build(b: *std.Build) void {
             .root_source_file = b.path("src/main.zig"),
             .target = target,
             .optimize = optimize,
-            .imports = &.{ .{ .name = "cef", .module = cef_module }, .{ .name = "gtk", .module = ui_module }, .{ .name = "adw", .module = ui_module } },
+            .imports = &.{ .{ .name = "cef", .module = cef.mod }, .{ .name = "adw", .module = ui.mod } },
         }),
     });
 

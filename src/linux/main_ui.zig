@@ -1,6 +1,6 @@
 const adw = @import("adw");
 
-fn activate(app: *adw.GtkApplication, _: adw.gpointer) callconv(.c) void {
+fn activate(app: *adw.GtkApplication, _: adw.gpointer) void {
     const window = adw.gtk_application_window_new(app);
     const label = adw.gtk_label_new("Hello World");
 
