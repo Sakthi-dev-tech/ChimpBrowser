@@ -7,8 +7,6 @@ pub fn build(b: *std.Build) void {
     // ========================================
     // DECLARE CEF MODULE
     // ========================================
-    const cef_module = b.createModule(.{ .root_source_file = b.path("src/cef_bindings/cef.zig"), .target = target, .optimize = optimize, .link_libc = true });
-
     const cef_root = b.option(
         []const u8,
         "cef-root",
@@ -16,6 +14,15 @@ pub fn build(b: *std.Build) void {
     ) orelse @panic("Pass -Dcef-root=/absolute/path/to/cef");
     const cef_release = b.pathJoin(&.{ cef_root, "Release" });
 
+    const cef_translaion = b.addTranslateC(.{
+        .root_source_file = b.path("src/cef_bindings/cef.h"),
+        .link_libc = true,
+        .target = target,
+        .optimize = optimize
+    });
+    cef_translaion.addIncludePath(.{ .cwd_relative = cef_root });
+
+    const cef_module = cef_translaion.createModule();
     cef_module.addLibraryPath(.{ .cwd_relative = cef_release });
     cef_module.linkSystemLibrary("cef", .{});
     cef_module.addRPath(.{ .cwd_relative = cef_release });
@@ -23,12 +30,23 @@ pub fn build(b: *std.Build) void {
     // ========================================
     // DECLARE GTK MODULE 
     // ========================================
-    const gtk_module = b.createModule(.{
-        .root_source_file = b.path("src/gtk_bindings/gtk.zig"),
-        .target = target,
-        .optimize = optimize,
+    const gtk_translation = b.addTranslateC(.{
+        .root_source_file = b.path("src/gtk_bindings/gtk.h"),
         .link_libc = true,
+        .target = target,
+        .optimize = optimize
     });
+    const gtk_cflags = b.run(&.{ "pkg-config", "--cflags", "gtk4" });
+    var cflags = std.mem.tokenizeAny(u8, gtk_cflags, " \t\r\n");
+    while (cflags.next()) |flag| {
+        // Header translation needs include paths and macros, not compiler CPU flags.
+        if (std.mem.startsWith(u8, flag, "-I")) {
+            gtk_translation.addIncludePath(.{ .cwd_relative = flag[2..] });
+        } else if (std.mem.startsWith(u8, flag, "-D")) {
+            gtk_translation.defineCMacroRaw(flag[2..]);
+        }
+    }
+    const gtk_module = gtk_translation.createModule();
 
     const gtk_libs = b.run(&.{
         "pkg-config",
