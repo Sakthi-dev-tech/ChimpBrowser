@@ -1,10 +1,12 @@
 const adw = @import("adw");
 
 fn activate(app: *adw.GtkApplication, _: adw.gpointer) callconv(.c) void {
-    const window = adw.adw_application_window_new(app);
+    const window = adw.gtk_application_window_new(app);
+    const label = adw.gtk_label_new("Hello World");
 
     adw.gtk_window_set_title(@ptrCast(window), "Chimp Browser");
     adw.gtk_window_set_default_size(@ptrCast(window), 200, 200);
+    adw.gtk_window_set_child(@ptrCast(window), label);
     adw.gtk_window_present(@ptrCast(window));
 }
 
