@@ -1,11 +1,11 @@
 const adw = @import("adw");
 
 fn activate(app: *adw.GtkApplication, _: adw.gpointer) callconv(.c) void {
-    const window: *adw.GtkWindow = @ptrCast(adw.adw_application_window_new(app));
+    const window = adw.adw_application_window_new(app);
 
-    adw.gtk_window_set_title(window, "Chimp Browser");
-    adw.gtk_window_set_default_size(window, 200, 200);
-    adw.gtk_window_present(window);
+    adw.gtk_window_set_title(@ptrCast(window), "Chimp Browser");
+    adw.gtk_window_set_default_size(@ptrCast(window), 200, 200);
+    adw.gtk_window_present(@ptrCast(window));
 }
 
 /// Function to run the GTK Application
