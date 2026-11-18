@@ -15,7 +15,7 @@ pub fn build(b: *std.Build) void {
     const cef_release = b.pathJoin(&.{ cef_root, "Release" });
 
     const cef_translaion = b.addTranslateC(.{
-        .root_source_file = b.path("src/cef_bindings/cef.h"),
+        .root_source_file = b.path("src/bindings/cef.h"),
         .link_libc = true,
         .target = target,
         .optimize = optimize
@@ -31,7 +31,7 @@ pub fn build(b: *std.Build) void {
     // DECLARE GTK MODULE 
     // ========================================
     const gtk_translation = b.addTranslateC(.{
-        .root_source_file = b.path("src/gtk_bindings/gtk.h"),
+        .root_source_file = b.path("src/bindings/gtk.h"),
         .link_libc = true,
         .target = target,
         .optimize = optimize
