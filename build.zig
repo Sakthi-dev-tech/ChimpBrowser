@@ -51,7 +51,12 @@ pub fn build(b: *std.Build) void {
             .root_source_file = b.path("src/main.zig"),
             .target = target,
             .optimize = optimize,
-            .imports = &.{ .{ .name = "cef", .module = cef.mod }, .{ .name = "adw", .module = ui.mod } },
+            .imports = &.{ .{
+                .name = "cef",
+                .module = cef.mod },
+            .{ .name = "adw",
+                .module = ui.mod }
+            },
         }),
     });
 
