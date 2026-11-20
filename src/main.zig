@@ -20,6 +20,7 @@ pub fn main(init: std.process.Init.Minimal) !void {
     // Run the UI
     if (builtin.os.tag == .linux) {
         std.debug.print("Running on Linux\n", .{});
+
         try browser.initialise(&cef_args);
         defer browser.shutdown();
 
