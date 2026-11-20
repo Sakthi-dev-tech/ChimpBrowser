@@ -44,6 +44,8 @@ pub fn main(init: std.process.Init.Minimal) !void {
 
             cef.cef_run_message_loop();
 
+            // TODO: Current problem is the shutdown is not graceful when the 
+            // Chromium window is closed, and thus the following lines are never run
             try linux.run();
         },
         else => {
