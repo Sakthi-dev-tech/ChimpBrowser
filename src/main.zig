@@ -3,14 +3,11 @@ const builtin = @import("builtin");
 const cef = @import("cef");
 
 const browser = @import("core/browser.zig");
-const linux_ui = @import("linux/main.zig");
+const linux = @import("linux/main.zig");
 
 pub fn main(init: std.process.Init.Minimal) !void {
     const argv = init.args.vector;
-    const cef_args: cef.cef_main_args_t = .{
-        .argc = @intCast(argv.len),
-        .argv = @ptrCast(@constCast(argv.ptr))
-    };
+    const cef_args: cef.cef_main_args_t = .{ .argc = @intCast(argv.len), .argv = @ptrCast(@constCast(argv.ptr)) };
 
     // Chromium subprocess runs until it finishes
     if (browser.execute_process(&cef_args)) |exit_code| {
@@ -18,14 +15,17 @@ pub fn main(init: std.process.Init.Minimal) !void {
     }
 
     // Run the UI
-    if (builtin.os.tag == .linux) {
-        std.debug.print("Running on Linux\n", .{});
+    switch (builtin.os.tag) {
+        .linux => {
+            std.debug.print("Running on Linux\n", .{});
 
-        try browser.initialise(&cef_args);
-        defer browser.shutdown();
+            try browser.initialise(&cef_args);
+            defer browser.shutdown();
 
-        try linux_ui.run();
-    } else {
-        std.debug.print("Unsupported Platform Detected\n", .{});
+            try linux.run();
+        },
+        else => {
+            std.debug.print("Unsupported Platform Detected\n", .{});
+        },
     }
 }
