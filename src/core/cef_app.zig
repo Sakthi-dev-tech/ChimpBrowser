@@ -11,9 +11,16 @@ pub fn create_my_app(allocator: std.mem.Allocator) !*_my_app_t {
     // Set size and function pointers for app
     app.app.base.size = @sizeOf(cef.cef_app_t);
 
-    // TODO: Add required callbacks
+    app.app.on_register_custom_schemes = on_register_custom_schemes;
 
     return app;
+}
+
+fn on_register_custom_schemes(
+    _: [*c]cef.cef_app_t,
+    _: [*c]cef.cef_scheme_registrar_t,
+) callconv(.c) void {
+    // TODO: Register custom URL schemes.
 }
 
 pub fn execute_process(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) ?u8 {
@@ -25,4 +32,3 @@ pub fn execute_process(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) ?u
 
     return null;
 }
-
