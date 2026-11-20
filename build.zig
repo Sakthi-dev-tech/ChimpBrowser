@@ -18,7 +18,7 @@ pub fn build(b: *std.Build) void {
     const cef_release = b.pathJoin(&.{ cef_root, "Release" });
 
     const cef: Translator = .init(translate_c, .{
-        .c_source_file = b.path("src/bindings/cef.h"),
+        .c_source_file = b.path("bindings/cef.h"),
         .target = target,
         .optimize = optimize,
         .link_libc = true,
@@ -34,7 +34,7 @@ pub fn build(b: *std.Build) void {
     // ========================================
     const ui: Translator = .init(translate_c,
         .{ 
-            .c_source_file = b.path("src/bindings/libadwaita.h"),
+            .c_source_file = b.path("bindings/libadwaita.h"),
             .target = target,
             .optimize = optimize,
             .link_libc = true,
