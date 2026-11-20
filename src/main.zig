@@ -41,6 +41,9 @@ pub fn main(init: std.process.Init.Minimal) !void {
             defer cef_browser.shutdown();
 
             _ = try cef_browser.create_browser(&client_struct.client);
+
+            cef.cef_run_message_loop();
+
             try linux.run();
         },
         else => {

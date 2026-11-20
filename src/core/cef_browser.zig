@@ -33,8 +33,14 @@ pub fn initialise(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) !void {
     var settings = std.mem.zeroes(cef.cef_settings_t);
     settings.size = @sizeOf(cef.cef_settings_t);
     settings.windowless_rendering_enabled = 1;
+    settings.no_sandbox = 1;
+    settings.root_cache_path = try utils.cef_string_from_utf8(
+        "/home/sakthi/.cache/ChimpBrowser" // TODO: Need to use a dynamic path with path validity check
+        );
 
     if (cef.cef_initialize(args, &settings, app, null) == 0) {
+        const exit_code = cef.cef_get_exit_code();
+        std.debug.print("CEF Initialisation Exit Code: {d}\n", .{exit_code});
         return error.CefInitialisationFailed;
     }
 }
