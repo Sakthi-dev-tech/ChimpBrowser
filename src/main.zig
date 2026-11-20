@@ -37,6 +37,7 @@ pub fn main(init: std.process.Init.Minimal) !void {
         .linux => {
             std.debug.print("Running on Linux\n", .{});
 
+            // NOTE: Ownership of the app reference is taken by cef_initialize and we do not have to release it
             try cef_browser.initialise(&cef_args, &app_struct.*.app);
             defer cef_browser.shutdown();
 
