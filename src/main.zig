@@ -2,7 +2,7 @@ const std = @import("std");
 const builtin = @import("builtin");
 const cef = @import("cef");
 
-const browser = @import("core/browser.zig");
+const browser = @import("core/cef_browser.zig");
 const cef_app = @import("core/cef_app.zig");
 const linux = @import("linux/main_entry.zig");
 
