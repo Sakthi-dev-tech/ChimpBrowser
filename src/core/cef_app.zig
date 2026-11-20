@@ -1,0 +1,28 @@
+const std = @import("std");
+const cef = @import("cef");
+
+const _my_app_t = @import("constants.zig")._my_app_t;
+
+pub fn create_my_app(allocator: std.mem.Allocator) !*_my_app_t {
+    const app = try allocator.create(_my_app_t);
+
+    app.* = .{ .app = std.mem.zeroes(cef.cef_app_t), .ref_count = std.atomic.Value(u32).init(1) };
+
+    // Set size and function pointers for app
+    app.app.base.size = @sizeOf(cef.cef_app_t);
+
+    // TODO: Add required callbacks
+
+    return app;
+}
+
+pub fn execute_process(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) ?u8 {
+    const exit_code = cef.cef_execute_process(args, app, null);
+
+    if (exit_code >= 0) {
+        return @intCast(exit_code);
+    }
+
+    return null;
+}
+
