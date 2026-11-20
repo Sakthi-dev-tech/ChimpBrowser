@@ -12,8 +12,11 @@ pub fn create_browser(client: *cef.cef_client_t) !void {
     var browser_settings = std.mem.zeroes(cef.cef_browser_settings_t);
     browser_settings.size = @sizeOf(cef.cef_browser_settings_t);
 
+    const url_text = "https://www.google.com";
     var url = std.mem.zeroes(cef.cef_string_t);
-    _ = cef.cef_string_from_ascii("https://www.google.com", 22, &url);
+    if (cef.cef_string_from_ascii(url_text.ptr, url_text.len, &url) == 0) {
+        return error.StringConversionFailed;
+    }
     defer cef.cef_string_clear(&url);
 
     _ = cef.cef_browser_host_create_browser(
