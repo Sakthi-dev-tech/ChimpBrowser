@@ -29,7 +29,9 @@ pub fn build(b: *std.Build) void {
     cef.mod.addLibraryPath(.{ .cwd_relative = cef_release });
     cef.mod.addRPath(.{ .cwd_relative = cef_release });
 
-    // libadwaita includes GTK, so both imports can share these bindings.
+    // ========================================
+    // DECLARE LIBADWAITA MODULE 
+    // ========================================
     const ui: Translator = .init(translate_c,
         .{ 
             .c_source_file = b.path("src/bindings/libadwaita.h"),
