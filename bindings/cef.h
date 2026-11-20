@@ -1,5 +1,6 @@
 #pragma once
 
+#include "include/cef_api_hash.h"
 #include "include/capi/cef_base_capi.h"
 #include "include/capi/cef_app_capi.h"
 #include "include/capi/cef_browser_capi.h"

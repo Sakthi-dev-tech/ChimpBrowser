@@ -27,7 +27,7 @@ pub fn build(b: *std.Build) void {
 
     cef.addIncludePath(.{ .cwd_relative = cef_root });
     cef.mod.addLibraryPath(.{ .cwd_relative = cef_release });
-    cef.mod.addRPath(.{ .cwd_relative = cef_release });
+    cef.mod.addRPathSpecial("$ORIGIN");
 
     // ========================================
     // DECLARE LIBADWAITA MODULE 

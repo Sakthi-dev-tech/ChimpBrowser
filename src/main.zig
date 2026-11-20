@@ -17,6 +17,10 @@ pub fn main(init: std.process.Init.Minimal) !void {
     const app_struct = try browser.create_my_app(gpa);
     defer gpa.destroy(app_struct);
 
+    if (cef.cef_api_hash(cef.CEF_API_VERSION, 0) == null) {
+        return error.CefApiVersionUnsupported;
+    }
+
     // Chromium subprocess runs until it finishes
     if (browser.execute_process(&cef_args, &app_struct.*.app)) |exit_code| {
         std.process.exit(exit_code);
