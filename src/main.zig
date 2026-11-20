@@ -3,14 +3,22 @@ const builtin = @import("builtin");
 const cef = @import("cef");
 
 const browser = @import("core/browser.zig");
-const linux = @import("linux/main.zig");
+const linux = @import("linux/main_entry.zig");
 
 pub fn main(init: std.process.Init.Minimal) !void {
+    var safe: std.heap.SafeAllocator = .init(std.heap.page_allocator, .{});
+    defer _ = safe.deinit();
+
+    const gpa = safe.allocator();
+
     const argv = init.args.vector;
     const cef_args: cef.cef_main_args_t = .{ .argc = @intCast(argv.len), .argv = @ptrCast(@constCast(argv.ptr)) };
 
+    const app_struct = try browser.create_my_app(gpa);
+    defer gpa.destroy(app_struct);
+
     // Chromium subprocess runs until it finishes
-    if (browser.execute_process(&cef_args)) |exit_code| {
+    if (browser.execute_process(&cef_args, &app_struct.*.app)) |exit_code| {
         std.process.exit(exit_code);
     }
 
@@ -19,7 +27,7 @@ pub fn main(init: std.process.Init.Minimal) !void {
         .linux => {
             std.debug.print("Running on Linux\n", .{});
 
-            try browser.initialise(&cef_args);
+            try browser.initialise(&cef_args, &app_struct.*.app);
             defer browser.shutdown();
 
             try linux.run();
