@@ -8,5 +8,6 @@ pub const _my_app_t = struct {
 
 pub const _my_client_t = struct {
     client: cef.cef_client_t,
-    ref_count: std.atomic.Value(u32)
+    ref_count: std.atomic.Value(u32),
+    allocator: std.mem.Allocator
 };

@@ -1,10 +1,10 @@
 const std = @import("std");
 const cef = @import("cef");
 
-const _my_app_t = @import("constants.zig")._my_app_t;
+const App = @import("constants.zig")._my_app_t;
 
-pub fn create_my_app(allocator: std.mem.Allocator) !*_my_app_t {
-    const app = try allocator.create(_my_app_t);
+pub fn create_app(allocator: std.mem.Allocator) !*App {
+    const app = try allocator.create(App);
 
     app.* = .{ .app = std.mem.zeroes(cef.cef_app_t), .ref_count = std.atomic.Value(u32).init(1) };
 

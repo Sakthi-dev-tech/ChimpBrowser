@@ -2,8 +2,10 @@ const std = @import("std");
 const builtin = @import("builtin");
 const cef = @import("cef");
 
-const browser = @import("core/cef_browser.zig");
+const cef_browser = @import("core/cef_browser.zig");
 const cef_app = @import("core/cef_app.zig");
+const cef_client = @import("core/cef_client.zig");
+
 const linux = @import("linux/main_entry.zig");
 
 pub fn main(init: std.process.Init.Minimal) !void {
@@ -15,8 +17,11 @@ pub fn main(init: std.process.Init.Minimal) !void {
     const argv = init.args.vector;
     const cef_args: cef.cef_main_args_t = .{ .argc = @intCast(argv.len), .argv = @ptrCast(@constCast(argv.ptr)) };
 
-    const app_struct = try cef_app.create_my_app(gpa);
+    const app_struct = try cef_app.create_app(gpa);
     defer gpa.destroy(app_struct);
+
+    const client_struct = try cef_client.create_client(gpa);
+    defer _ =  client_struct.client.base.release.?(&client_struct.client.base);
 
     if (cef.cef_api_hash(cef.CEF_API_VERSION, 0) == null) {
         return error.CefApiVersionUnsupported;
@@ -32,9 +37,10 @@ pub fn main(init: std.process.Init.Minimal) !void {
         .linux => {
             std.debug.print("Running on Linux\n", .{});
 
-            try browser.initialise(&cef_args, &app_struct.*.app);
-            defer browser.shutdown();
+            try cef_browser.initialise(&cef_args, &app_struct.*.app);
+            defer cef_browser.shutdown();
 
+            _ = try cef_browser.create_browser(&client_struct.client);
             try linux.run();
         },
         else => {

@@ -2,6 +2,30 @@ const std = @import("std");
 const cef = @import("cef");
 const utils = @import("utils.zig");
 
+pub fn create_browser(client: *cef.cef_client_t) !void {
+    var window_info = std.mem.zeroes(cef.cef_window_info_t);
+
+    window_info.size = @sizeOf(cef.cef_window_info_t);
+    window_info.bounds.width = 800;
+    window_info.bounds.height = 600;
+
+    var browser_settings = std.mem.zeroes(cef.cef_browser_settings_t);
+    browser_settings.size = @sizeOf(cef.cef_browser_settings_t);
+
+    var url = std.mem.zeroes(cef.cef_string_t);
+    _ = cef.cef_string_from_ascii("https://www.google.com", 22, &url);
+    defer cef.cef_string_clear(&url);
+
+    _ = cef.cef_browser_host_create_browser(
+        &window_info,
+        client,
+        &url,
+        &browser_settings,
+        null, // extra info
+        null // request context
+    );
+}
+
 pub fn initialise(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) !void {
     var url = try utils.cef_string_from_utf8("https://www.google.com");
     defer cef.cef_string_clear(&url);
