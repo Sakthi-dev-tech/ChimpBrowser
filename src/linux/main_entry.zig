@@ -12,7 +12,7 @@ fn draw_browser(
     adw.cairo_paint(cr);
 }
 
-fn activate(app: *adw.GtkApplication, _: adw.gpointer, data: adw.gpointer) callconv(.c) void {
+fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     const layout = @embedFile("./screens/main.ui");
     const builder = adw.gtk_builder_new_from_string(layout, layout.len);
     defer adw.g_object_unref(builder);
