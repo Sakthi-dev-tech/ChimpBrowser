@@ -8,6 +8,7 @@ pub fn create_browser(client: *cef.cef_client_t) !void {
     window_info.size = @sizeOf(cef.cef_window_info_t);
     window_info.bounds.width = 800;
     window_info.bounds.height = 600;
+    window_info.windowless_rendering_enabled = 1;
 
     var browser_settings = std.mem.zeroes(cef.cef_browser_settings_t);
     browser_settings.size = @sizeOf(cef.cef_browser_settings_t);
@@ -19,14 +20,16 @@ pub fn create_browser(client: *cef.cef_client_t) !void {
     }
     defer cef.cef_string_clear(&url);
 
-    _ = cef.cef_browser_host_create_browser(
+    if (cef.cef_browser_host_create_browser(
         &window_info,
         client,
         &url,
         &browser_settings,
         null, // extra info
         null // request context
-    );
+    ) == 0) {
+        return error.CefBrowserHostCreationFailed;
+    }
 }
 
 pub fn initialise(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) !void {

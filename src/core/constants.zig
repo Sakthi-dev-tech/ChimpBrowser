@@ -8,6 +8,23 @@ pub const _my_app_t = struct {
 
 pub const _my_client_t = struct {
     client: cef.cef_client_t,
+    render_handler: cef.cef_render_handler_t =
+        std.mem.zeroes(cef.cef_render_handler_t),
+
     ref_count: std.atomic.Value(u32),
-    allocator: std.mem.Allocator
+    allocator: std.mem.Allocator,
+
+    // Logical view size; GTK should update these later
+    view_width: c_int = 800,
+    view_height: c_int = 600,
+
+    // Owned BGRA pixels from latest frame
+    pixels: []u8 = &.{},
+    pixel_width: c_int = 0,
+    pixel_height: c_int = 0,
+
+    // GTK will supply these callbacks
+    // CEF can notify GTK to refresh
+    redraw_context: ?*anyopaque = null,
+    request_redraw: ?*const fn (?*anyopaque) void = null,
 };

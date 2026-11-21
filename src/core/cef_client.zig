@@ -3,6 +3,7 @@ const cef = @import("cef");
 
 const Client = @import("constants.zig")._my_client_t;
 
+/// Returns pointer to a custom Client struct
 pub fn create_client(allocator: std.mem.Allocator) !*Client {
     const client = try allocator.create(Client);   
     
