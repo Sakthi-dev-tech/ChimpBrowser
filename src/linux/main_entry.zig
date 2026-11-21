@@ -21,7 +21,7 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
         adw.gtk_builder_get_object(builder, "main_window").?,
     );
 
-    const browser_view: *adw.GtkDrawingArea = @ptrCast(adw.gtk_builder_get_object(builder, "browser_view"));
+    const browser_view: *adw.GtkDrawingArea = @ptrCast(adw.gtk_builder_get_object(builder, "browser_view").?);
     adw.gtk_drawing_area_set_draw_func(browser_view, draw_browser, data, null);
 
     adw.gtk_window_set_application(window, app);
