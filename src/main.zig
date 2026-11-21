@@ -36,18 +36,19 @@ pub fn main(init: std.process.Init.Minimal) !void {
     switch (builtin.os.tag) {
         .linux => {
             std.debug.print("Running on Linux\n", .{});
+            try linux.run(client_struct);
 
-            // NOTE: Ownership of the app reference is taken by cef_initialize and we do not have to release it
-            try cef_browser.initialise(&cef_args, &app_struct.*.app);
-            defer cef_browser.shutdown();
-
-            _ = try cef_browser.create_browser(&client_struct.client);
-
-            cef.cef_run_message_loop();
-
-            // TODO: Current problem is the shutdown is not graceful when the 
-            // Chromium window is closed, and thus the following lines are never run
-            try linux.run();
+            // // NOTE: Ownership of the app reference is taken by cef_initialize and we do not have to release it
+            // try cef_browser.initialise(&cef_args, &app_struct.*.app);
+            // defer cef_browser.shutdown();
+            //
+            // _ = try cef_browser.create_browser(&client_struct.client);
+            //
+            // cef.cef_run_message_loop();
+            //
+            // // TODO: Current problem is the shutdown is not graceful when the 
+            // // Chromium window is closed, and thus the following lines are never run
+            // try linux.run(client_struct);
         },
         else => {
             std.debug.print("Unsupported Platform Detected\n", .{});
