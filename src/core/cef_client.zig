@@ -22,6 +22,8 @@ pub fn create_client(allocator: std.mem.Allocator) !*Client {
         .has_at_least_one_ref = has_at_least_one_ref,
     };
 
+    client.render_handler.get_view_rect = get_view_rect;
+
     return client;
 }
 
@@ -53,4 +55,20 @@ fn has_at_least_one_ref(
     base: [*c]cef.cef_base_ref_counted_t,
 ) callconv(.c) c_int {
     return @intFromBool(owner(base).ref_count.load(.acquire) >= 1);
+}
+
+fn get_view_rect(
+    handler: [*c]cef.cef_render_handler_t,
+    _: [*c]cef.cef_browser_t,
+    rect: [*c]cef.cef_rect_t
+    ) callconv(.c) void {
+    const handler_ptr: *cef.cef_render_handler_t = handler;
+    const client: *Client = @fieldParentPtr("render_handler", handler_ptr);
+
+    rect.* = .{
+        .x = 0,
+        .y = 0,
+        .width = @max(client.view_width, 1),
+        .height = @max(client.view_height, 1),
+    };
 }
