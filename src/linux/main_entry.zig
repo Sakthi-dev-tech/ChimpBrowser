@@ -1,4 +1,5 @@
 const adw = @import("adw");
+const cef = @import("cef");
 
 const Client = @import("../core/constants.zig").Client;
 
@@ -55,17 +56,48 @@ fn draw_browser(
    adw.cairo_paint(cr);
 }
 
+fn request_redraw(context: ?*anyopaque) void {
+   const widget: *adw.GtkWidget = @ptrCast(@alignCast(context.?));
+   adw.gtk_widget_queue_draw(widget);
+}
+
+fn disconnect_browser_view(data: adw.gpointer) callconv(.c) void {
+   const client: *Client = @ptrCast(@alignCast(data.?));
+
+   client.request_redraw = null;
+   client.redraw_context = null;
+
+   _ = client.client.base.release.?(&client.client.base);
+}
+
+fn pump_cef(_: adw.gpointer) callconv(.c) adw.gboolean {
+    cef.cef_do_message_loop_work();
+    return 1;
+}
+
 fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     const layout = @embedFile("./screens/main.ui");
     const builder = adw.gtk_builder_new_from_string(layout, layout.len);
     defer adw.g_object_unref(builder);
+
+    const client: *Client = @ptrCast(@alignCast(data.?));
+
+    client.client.base.add_ref.?(&client.client.base);
 
     const window: *adw.GtkWindow = @ptrCast(
         adw.gtk_builder_get_object(builder, "main_window").?,
     );
 
     const browser_view: *adw.GtkDrawingArea = @ptrCast(adw.gtk_builder_get_object(builder, "browser_view").?);
-    adw.gtk_drawing_area_set_draw_func(browser_view, draw_browser, data, null);
+    adw.gtk_drawing_area_set_draw_func(
+        browser_view,
+        draw_browser,
+        data,
+        disconnect_browser_view
+        );
+
+    client.redraw_context = @ptrCast(browser_view);
+    client.request_redraw = request_redraw;
 
     adw.gtk_window_set_application(window, app);
     adw.gtk_window_present(window);
@@ -79,7 +111,18 @@ pub fn run(client: *Client) !void {
     defer adw.g_object_unref(app);
 
     // Run the activate function when the GTK application starts up
-    _ = adw.g_signal_connect_data(app, "activate", adw.G_CALLBACK(activate), client, null, 0);
+    _ = adw.g_signal_connect_data(
+        app,
+        "activate",
+        adw.G_CALLBACK(activate),
+        client,
+        null,
+        0
+        );
+
+    const pump_id = adw.g_timeout_add(10, pump_cef, null);
+    defer _ = adw.g_source_remove(pump_id);
+
     const status = adw.g_application_run(@ptrCast(app), 0, null);
     if (status != 0) return error.ApplicationFailed;
 }

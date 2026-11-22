@@ -6,11 +6,21 @@ const App = @import("../constants.zig").App;
 pub fn create_app(allocator: std.mem.Allocator) !*App {
     const app = try allocator.create(App);
 
-    app.* = .{ .app = std.mem.zeroes(cef.cef_app_t), .ref_count = std.atomic.Value(u32).init(1) };
+    app.* = .{
+        .app = std.mem.zeroes(cef.cef_app_t),
+        .ref_count = std.atomic.Value(u32).init(1),
+        .allocator = allocator,
+    };
 
     // Set size and function pointers for app
-    app.app.base.size = @sizeOf(cef.cef_app_t);
-
+    app.app.base = .{
+        .size = @sizeOf(cef.cef_app_t),
+        .add_ref = add_ref,
+        .release = release,
+        .has_one_ref = has_one_ref,
+        .has_at_least_one_ref = has_at_least_one_ref
+    };
+    
     app.app.on_register_custom_schemes = on_register_custom_schemes;
 
     return app;
@@ -35,4 +45,35 @@ pub fn execute_process(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) ?u
     }
 
     return null;
+}
+
+fn owner(base: [*c]cef.cef_base_ref_counted_t) *App {
+   const base_ptr: *cef.cef_base_ref_counted_t = base;
+   const app: *cef.cef_app_t = @fieldParentPtr("base", base_ptr);
+   return @fieldParentPtr("app", app);
+}
+
+fn add_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) void {
+   _ = owner(base).ref_count.fetchAdd(1, .monotonic);
+}
+
+fn release(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
+   const app = owner(base);
+   if (app.ref_count.fetchSub(1, .acq_rel) == 1) {
+       const allocator = app.allocator;
+       allocator.destroy(app);
+       return 1;
+   }
+
+   return 0;
+}
+
+fn has_one_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
+   return @intFromBool(owner(base).ref_count.load(.acquire) == 1);
+}
+
+fn has_at_least_one_ref(
+   base: [*c]cef.cef_base_ref_counted_t,
+) callconv(.c) c_int {
+   return @intFromBool(owner(base).ref_count.load(.acquire) >= 1);
 }

@@ -1,7 +1,12 @@
 const std = @import("std");
 const cef = @import("cef");
 
-pub const App = struct { app: cef.cef_app_t, ref_count: std.atomic.Value(u32) };
+pub const App = struct {
+    app: cef.cef_app_t,
+    ref_count: std.atomic.Value(u32),
+
+    allocator: std.mem.Allocator,
+};
 
 pub const Client = struct {
     client: cef.cef_client_t,
