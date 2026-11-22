@@ -2,10 +2,10 @@ const adw = @import("adw");
 const Client = @import("../core/constants.zig").Client;
 
 fn draw_browser(
-    _: ?*adw.GtkDrawingArea,
-    cr: ?*adw.cairo_t,
-    _: c_int,
-    _: c_int,
+    _: ?*adw.GtkDrawingArea, // GtkDrawingArea to redraw
+    cr: ?*adw.cairo_t, // Context to draw to
+    _: c_int, // width
+    _: c_int, // height
     _: adw.gpointer,
 ) callconv(.c) void {
     adw.cairo_set_source_rgb(cr, 0.12, 0.12, 0.12);

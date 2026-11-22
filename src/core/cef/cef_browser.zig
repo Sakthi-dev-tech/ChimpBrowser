@@ -1,6 +1,6 @@
 const std = @import("std");
 const cef = @import("cef");
-const utils = @import("utils.zig");
+const utils = @import("../utils.zig");
 
 pub fn create_browser(client: *cef.cef_client_t) !void {
     var window_info = std.mem.zeroes(cef.cef_window_info_t);
