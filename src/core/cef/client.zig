@@ -28,6 +28,16 @@ pub fn create_client(allocator: std.mem.Allocator) !*Client {
     client.render_handler.get_view_rect = get_view_rect;
     client.render_handler.on_paint = on_paint;
 
+    client.lifespan_handler.base = .{
+        .size = @sizeOf(cef.cef_life_span_handler_t),
+        .add_ref = lifespan_add_ref,
+        .release = lifespan_release,
+        .has_one_ref = lifespan_has_one_ref,
+        .has_at_least_one_ref = lifespan_has_at_least_one_ref
+    };
+    client.lifespan_handler.on_after_created = on_after_created;
+    client.lifespan_handler.on_before_close = on_before_close;
+
     return client;
 }
 
@@ -156,6 +166,85 @@ fn on_paint(
 }
 
 // ========================================
+// Callback Functions for Lifetime 
+// ========================================
+
+fn lifespan_base_owner(
+   base: [*c]cef.cef_base_ref_counted_t,
+) *Client {
+   const base_ptr: *cef.cef_base_ref_counted_t = base;
+   const handler: *cef.cef_life_span_handler_t =
+       @fieldParentPtr("base", base_ptr);
+   return lifespan_owner(handler);
+}
+
+fn lifespan_add_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) void {
+   const client = lifespan_base_owner(base);
+   add_ref(&client.client.base);
+}
+
+fn lifespan_release(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
+   const client = lifespan_base_owner(base);
+   return release(&client.client.base);
+}
+
+fn lifespan_has_one_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
+   const client = lifespan_base_owner(base);
+   return has_one_ref(&client.client.base);
+}
+
+fn lifespan_has_at_least_one_ref(
+   base: [*c]cef.cef_base_ref_counted_t,
+) callconv(.c) c_int {
+   const client = lifespan_base_owner(base);
+   return has_at_least_one_ref(&client.client.base);
+}
+
+fn get_life_span_handler(
+   self: [*c]cef.cef_client_t,
+) callconv(.c) [*c]cef.cef_life_span_handler_t {
+   const client = owner(&self.*.base);
+   const handler = &client.lifespan_handler;
+
+   handler.base.add_ref.?(&handler.base);
+   return handler;
+}
+
+fn lifespan_owner(
+    self: [*c]cef.cef_life_span_handler_t
+    ) *Client {
+    const handler: *cef.cef_life_span_handler_t = self;
+    const client: *Client = @fieldParentPtr("lifespan_handler", handler);
+    return client;
+}
+
+fn on_after_created(
+    self: [*c]cef.cef_life_span_handler_t,
+    browser_ptr: [*c]cef.cef_browser_t
+    ) callconv(.c) void {
+    const handler: *cef.cef_life_span_handler_t = self;
+
+    const client = lifespan_owner(handler);
+    const browser: *cef.cef_browser_t = browser_ptr;
+
+    browser.base.add_ref.?(&browser.base);
+    client.browser = browser;
+}
+
+fn on_before_close (
+    self: [*c]cef.cef_life_span_handler_t,
+    _: [*c]cef.cef_browser_t
+    ) callconv(.c) void {
+    const handler: *cef.cef_life_span_handler_t = self;
+
+    const client = lifespan_owner(handler);
+    if (client.browser) |browser| {
+        client.browser = null;
+        _ = browser.base.release.?(&browser.base);
+    }
+}
+
+// ========================================
 // Client Callback Functions Tests
 // ========================================
 
@@ -219,3 +308,22 @@ test "on_paint copies pixels into owned storage" {
     try std.testing.expectEqual(@as(c_int, 1), client.pixel_width);
     try std.testing.expectEqual(@as(c_int, 1), client.pixel_height);
 }
+
+// ========================================
+// Lifetime Callback Functions Tests 
+// ========================================
+
+test "lifespan handler returns an owned reference" {
+   const client = try create_client(std.testing.allocator);
+   defer _ = client.client.base.release.?(&client.client.base);
+
+   const handler = client.client.get_life_span_handler.?(&client.client);
+   defer _ = handler.*.base.release.?(&handler.*.base);
+
+   try std.testing.expect(handler == &client.lifespan_handler);
+   try std.testing.expectEqual(
+       @as(u32, 2),
+       client.ref_count.load(.acquire),
+   );
+}
+

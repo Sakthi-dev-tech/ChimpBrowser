@@ -13,6 +13,10 @@ pub const Client = struct {
     render_handler: cef.cef_render_handler_t =
         std.mem.zeroes(cef.cef_render_handler_t),
 
+    lifespan_handler: cef.cef_life_span_handler_t = std.mem.zeroes(cef.cef_life_span_handler_t),
+
+    browser: ?*cef.cef_browser_t = null,
+
     ref_count: std.atomic.Value(u32),
     allocator: std.mem.Allocator,
 

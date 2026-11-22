@@ -60,3 +60,7 @@ test "app reference counting" {
    try std.testing.expectEqual(@as(c_int, 1), base.has_one_ref.?(base));
    try std.testing.expectEqual(@as(c_int, 1), base.release.?(base));
 }
+
+test {
+    _ = @import("core/cef/client.zig");
+}
