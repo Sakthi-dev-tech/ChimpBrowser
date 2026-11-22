@@ -16,6 +16,10 @@ pub fn create_app(allocator: std.mem.Allocator) !*App {
     return app;
 }
 
+// ========================================
+// Callback Functions for App 
+// ========================================
+
 fn on_register_custom_schemes(
     _: [*c]cef.cef_app_t,
     _: [*c]cef.cef_scheme_registrar_t,

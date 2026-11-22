@@ -34,6 +34,10 @@ pub fn create_client(allocator: std.mem.Allocator) !*Client {
     return client;
 }
 
+// ========================================
+// Callback Functions for Client 
+// ========================================
+
 fn owner(base: [*c]cef.cef_base_ref_counted_t) *Client {
     const base_ptr: *cef.cef_base_ref_counted_t = base;
     const client: *cef.cef_client_t = @fieldParentPtr("base", base_ptr);
