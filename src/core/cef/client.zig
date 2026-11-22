@@ -1,5 +1,6 @@
 const std = @import("std");
 const cef = @import("cef");
+const adw = @import("adw");
 
 const Client = @import("../constants.zig").Client;
 

@@ -34,9 +34,7 @@ fn draw_browser(
     adw.cairo_surface_flush(surface);
 
    const destination = adw.cairo_image_surface_get_data(surface);
-   const stride: usize = @intCast(
-       adw.cairo_image_surface_get_stride(surface),
-   );
+   const stride: usize = @intCast(adw.cairo_image_surface_get_stride(surface));
    const row_bytes: usize = @as(usize, @intCast(client.pixel_width)) * 4;
    const height: usize = @intCast(client.pixel_height);
 
@@ -108,6 +106,29 @@ fn release_window(data: adw.gpointer) callconv(.c) void {
    adw.g_object_unref(data);
 }
 
+
+fn resize_browser(
+    _: *adw.GtkDrawingArea,
+    width: c_int,
+    height: c_int,
+    data: adw.gpointer
+    ) callconv(.c) void {
+    const client: *Client = @ptrCast(@alignCast(data.?));
+
+    if (width <= 0 or height <= 0) return;
+    if (client.view_width == width and client.view_height == height) return;
+
+    client.view_height = height;
+    client.view_width = width;
+
+    if (client.browser) |browser| {
+        const host = browser.get_host.?(browser);
+        defer _ = host.*.base.release.?(&host.*.base);
+
+        host.*.was_resized.?(host);
+    }
+}
+
 fn browser_closed(context: ?*anyopaque) void {
    // Keep the window alive until the queued callback finishes.
    _ = adw.g_object_ref(context);
@@ -144,6 +165,15 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     );
 
     const browser_view: *adw.GtkDrawingArea = @ptrCast(adw.gtk_builder_get_object(builder, "browser_view").?);
+    _ = adw.g_signal_connect_data(
+        browser_view,
+        "resize",
+        adw.G_CALLBACK(resize_browser),
+        client,
+        null,
+        0
+        );
+
     adw.gtk_drawing_area_set_draw_func(
         browser_view,
         draw_browser,
