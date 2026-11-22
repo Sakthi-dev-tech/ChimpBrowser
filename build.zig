@@ -1,6 +1,22 @@
 const std = @import("std");
 const Translator = @import("translate_c").Translator;
 
+fn getCefRoot(b: *std.Build) []const u8 {
+   const home = b.graph.environ_map.get("HOME") orelse
+       @panic("HOME is not set");
+   const root = b.pathJoin(&.{
+       home,
+       ".local/state/ChimpBrowser/cef",
+       "cef_binary_156.0.30+g6028375+chromium-156.0.8078.96_linux64_minimal",
+   });
+
+   const dir = std.Io.Dir.openDirAbsolute(b.graph.io, root, .{}) catch
+       @panic("CEF directory is missing or inaccessible");
+   dir.close(b.graph.io);
+
+   return root;
+}
+
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
@@ -10,12 +26,8 @@ pub fn build(b: *std.Build) void {
     // ========================================
     // DECLARE CEF MODULE
     // ========================================
-    const cef_root = b.option(
-        []const u8,
-        "cef-root",
-        "Absolute path to the extracted CEF distribution",
-    ) orelse @panic("Pass -Dcef-root=/absolute/path/to/cef");
-    const cef_release = b.pathJoin(&.{ cef_root, "Release" });
+   const cef_root = getCefRoot(b);
+   const cef_release = b.pathJoin(&.{ cef_root, "Release" });
 
     const cef: Translator = .init(translate_c, .{
         .c_source_file = b.path("bindings/cef.h"),
