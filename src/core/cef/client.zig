@@ -46,8 +46,10 @@ fn add_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) void {
 
 fn release(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
     const client = owner(base);
+
     if (client.ref_count.fetchSub(1, .acq_rel) == 1) {
         const allocator = client.allocator;
+        allocator.free(client.pixels);
         allocator.destroy(client);
         return 1;
     }
@@ -151,4 +153,32 @@ test "render handler shares client reference count" {
     try std.testing.expectEqual(@as(c_int, 0), client.client.base.release.?(&client.client.base));
     try std.testing.expectEqual(@as(c_int, 1), base.has_one_ref.?(base));
     try std.testing.expectEqual(@as(c_int, 1), base.release.?(base));
+}
+
+test "on_paint copies pixels into owned storage" {
+    const client = try create_client(std.testing.allocator);
+    defer _ = client.client.base.release.?(&client.client.base);
+
+    var source = [_]u8{ 10, 20, 30, 255 };
+
+    on_paint(
+        &client.render_handler,
+        null,
+        cef.PET_VIEW,
+        0,
+        null,
+        @ptrCast(&source),
+        1,
+        1,
+    );
+
+    source[0] = 99;
+
+    try std.testing.expectEqualSlices(
+        u8,
+        &.{ 10, 20, 30, 255 },
+        client.pixels,
+    );
+    try std.testing.expectEqual(@as(c_int, 1), client.pixel_width);
+    try std.testing.expectEqual(@as(c_int, 1), client.pixel_height);
 }
