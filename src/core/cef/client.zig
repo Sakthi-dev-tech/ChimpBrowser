@@ -5,14 +5,9 @@ const Client = @import("../constants.zig").Client;
 
 /// Returns pointer to a custom Client struct
 pub fn create_client(allocator: std.mem.Allocator) !*Client {
-    const client = try allocator.create(Client);   
-    
-    client.* = .{
-        .client = std.mem.zeroes(cef.cef_client_t),
-        .ref_count = std.atomic.Value(u32).init(1),
-        .allocator = allocator
-    
-    };
+    const client = try allocator.create(Client);
+
+    client.* = .{ .client = std.mem.zeroes(cef.cef_client_t), .ref_count = std.atomic.Value(u32).init(1), .allocator = allocator };
 
     client.client.base = .{
         .size = @sizeOf(cef.cef_client_t),
@@ -35,7 +30,7 @@ pub fn create_client(allocator: std.mem.Allocator) !*Client {
 }
 
 // ========================================
-// Callback Functions for Client 
+// Callback Functions for Client
 // ========================================
 
 fn owner(base: [*c]cef.cef_base_ref_counted_t) *Client {
@@ -94,11 +89,7 @@ fn render_has_at_least_one_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c
     return has_at_least_one_ref(&client.client.base);
 }
 
-fn get_view_rect(
-    handler: [*c]cef.cef_render_handler_t,
-    _: [*c]cef.cef_browser_t,
-    rect: [*c]cef.cef_rect_t
-    ) callconv(.c) void {
+fn get_view_rect(handler: [*c]cef.cef_render_handler_t, _: [*c]cef.cef_browser_t, rect: [*c]cef.cef_rect_t) callconv(.c) void {
     const handler_ptr: *cef.cef_render_handler_t = handler;
     const client: *Client = @fieldParentPtr("render_handler", handler_ptr);
 
@@ -108,6 +99,42 @@ fn get_view_rect(
         .width = @max(client.view_width, 1),
         .height = @max(client.view_height, 1),
     };
+}
+
+fn on_paint(
+    handler: [*c]cef.cef_render_handler_t,
+    _: [*c]cef.cef_browser_t,
+    kind: cef.cef_paint_element_type_t,
+    _: usize,
+    _: [*c]const cef.cef_rect_t,
+    buffer: ?*const anyopaque,
+    width: c_int,
+    height: c_int,
+) callconv(.c) void {
+    if (kind != cef.PET_VIEW) return;
+    if (buffer == null or width < 0 or height < 0) return;
+
+    const client = render_owner(handler);
+    const pixel_count = std.math.mul(usize, @intCast(width), @intCast(height)) catch return;
+    const byte_count = std.math.mul(usize, pixel_count, 4) catch return;
+
+    if (client.pixels.len != byte_count) {
+        const resized = client.allocator.realloc(client.pixels, byte_count) catch {
+            std.debug.print("CEF: Unable to allocate frame buffer\n", .{});
+            return;
+        };
+        client.pixels = resized; // update the buffer in the client struct
+    }
+
+    const source: [*]const u8 = @ptrCast(buffer.?);
+    @memcpy(client.pixels, source[0..byte_count]); // we are copying the memory as CEF owns the original buffer, and we shld not be retaining it
+
+    client.pixel_height = height;
+    client.pixel_width = width;
+
+    if (client.request_redraw) |redraw| {
+        redraw(client.redraw_context);
+    }
 }
 
 test "render handler shares client reference count" {
@@ -124,4 +151,3 @@ test "render handler shares client reference count" {
     try std.testing.expectEqual(@as(c_int, 1), base.has_one_ref.?(base));
     try std.testing.expectEqual(@as(c_int, 1), base.release.?(base));
 }
-
