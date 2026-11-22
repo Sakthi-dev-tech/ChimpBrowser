@@ -7,7 +7,7 @@ fn getCefRoot(b: *std.Build) []const u8 {
    const root = b.pathJoin(&.{
        home,
        ".local/state/ChimpBrowser/cef",
-       "cef_binary_156.0.30+g6028375+chromium-156.0.8078.96_linux64_minimal",
+       "cef_binary_156.0.30+g6028375+chromium-156.0.8078.96_linux64_minimal", // TODO: Make sure this is not hardcoded
    });
 
    const dir = std.Io.Dir.openDirAbsolute(b.graph.io, root, .{}) catch
