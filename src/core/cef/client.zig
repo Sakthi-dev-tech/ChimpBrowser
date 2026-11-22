@@ -25,6 +25,7 @@ pub fn create_client(allocator: std.mem.Allocator) !*Client {
         .has_at_least_one_ref = render_has_at_least_one_ref,
     };
     client.render_handler.get_view_rect = get_view_rect;
+    client.render_handler.on_paint = on_paint;
 
     return client;
 }
@@ -114,7 +115,7 @@ fn on_paint(
     if (kind != cef.PET_VIEW) return;
     if (buffer == null or width < 0 or height < 0) return;
 
-    const client = render_owner(handler);
+    const client = render_owner(&handler.*.base);
     const pixel_count = std.math.mul(usize, @intCast(width), @intCast(height)) catch return;
     const byte_count = std.math.mul(usize, pixel_count, 4) catch return;
 
