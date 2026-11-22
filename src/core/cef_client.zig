@@ -1,7 +1,7 @@
 const std = @import("std");
 const cef = @import("cef");
 
-const Client = @import("constants.zig")._my_client_t;
+const Client = @import("constants.zig").Client;
 
 /// Returns pointer to a custom Client struct
 pub fn create_client(allocator: std.mem.Allocator) !*Client {

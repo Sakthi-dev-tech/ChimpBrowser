@@ -1,7 +1,7 @@
 const std = @import("std");
 const cef = @import("cef");
 
-const App = @import("constants.zig")._my_app_t;
+const App = @import("constants.zig").App;
 
 pub fn create_app(allocator: std.mem.Allocator) !*App {
     const app = try allocator.create(App);

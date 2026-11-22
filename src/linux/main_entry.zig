@@ -1,5 +1,5 @@
 const adw = @import("adw");
-const Client = @import("../core/constants.zig")._my_client_t;
+const Client = @import("../core/constants.zig").Client;
 
 fn draw_browser(
     _: ?*adw.GtkDrawingArea,
