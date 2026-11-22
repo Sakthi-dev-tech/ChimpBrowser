@@ -16,6 +16,7 @@ pub fn create_client(allocator: std.mem.Allocator) !*Client {
         .has_one_ref = has_one_ref,
         .has_at_least_one_ref = has_at_least_one_ref,
     };
+    client.client.get_render_handler = get_render_handler;
 
     client.render_handler.base = .{
         .size = @sizeOf(cef.cef_render_handler_t),
@@ -66,6 +67,20 @@ fn has_at_least_one_ref(
     return @intFromBool(owner(base).ref_count.load(.acquire) >= 1);
 }
 
+fn get_render_handler(
+    self: [*c]cef.cef_client_t,
+    ) callconv(.c) *cef.cef_render_handler_t {
+    const client = owner(&self.*.base);
+    const handler = &client.render_handler;
+
+    handler.base.add_ref.?(&handler.base);
+    return handler;
+}
+
+// ========================================
+// Callback Functions for Render 
+// ========================================
+
 fn render_owner(base: [*c]cef.cef_base_ref_counted_t) *Client {
     const base_ptr: *cef.cef_base_ref_counted_t = base;
     const handler: *cef.cef_render_handler_t = @fieldParentPtr("base", base_ptr);
@@ -115,7 +130,7 @@ fn on_paint(
     height: c_int,
 ) callconv(.c) void {
     if (kind != cef.PET_VIEW) return;
-    if (buffer == null or width < 0 or height < 0) return;
+    if (buffer == null or width <= 0 or height <= 0) return;
 
     const client = render_owner(&handler.*.base);
     const pixel_count = std.math.mul(usize, @intCast(width), @intCast(height)) catch return;
@@ -139,6 +154,28 @@ fn on_paint(
         redraw(client.redraw_context);
     }
 }
+
+// ========================================
+// Client Callback Functions Tests
+// ========================================
+
+test "get_render_handler returns an owned reference" {
+   const client = try create_client(std.testing.allocator);
+   defer _ = client.client.base.release.?(&client.client.base);
+
+   const handler = client.client.get_render_handler.?(&client.client);
+   defer _ = handler.*.base.release.?(&handler.*.base);
+
+   try std.testing.expect(handler == &client.render_handler);
+   try std.testing.expectEqual(
+       @as(u32, 2),
+       client.ref_count.load(.acquire),
+   );
+}
+
+// ========================================
+// Render Callback Functions Tests 
+// ========================================
 
 test "render handler shares client reference count" {
     const client = try create_client(std.testing.allocator);
