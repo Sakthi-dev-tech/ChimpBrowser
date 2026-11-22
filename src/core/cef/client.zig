@@ -17,6 +17,7 @@ pub fn create_client(allocator: std.mem.Allocator) !*Client {
         .has_at_least_one_ref = has_at_least_one_ref,
     };
     client.client.get_render_handler = get_render_handler;
+    client.client.get_life_span_handler = get_life_span_handler;
 
     client.render_handler.base = .{
         .size = @sizeOf(cef.cef_render_handler_t),

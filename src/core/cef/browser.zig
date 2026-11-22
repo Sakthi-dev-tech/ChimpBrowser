@@ -20,6 +20,8 @@ pub fn create_browser(client: *cef.cef_client_t) !void {
     }
     defer cef.cef_string_clear(&url);
 
+    // CEF consumes this reference; keep the caller's reference intact.
+    client.base.add_ref.?(&client.base);
     if (cef.cef_browser_host_create_browser(
         &window_info,
         client,
@@ -41,6 +43,8 @@ pub fn initialise(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) !void {
         );
     defer cef.cef_string_clear(&settings.root_cache_path);
 
+    // CEF consumes this reference; keep the caller's reference intact.
+    app.base.add_ref.?(&app.base);
     if (cef.cef_initialize(args, &settings, app, null) == 0) {
         const exit_code = cef.cef_get_exit_code();
         std.debug.print("CEF Initialisation Exit Code: {d}\n", .{exit_code});
