@@ -214,13 +214,6 @@ fn get_life_span_handler(
    return handler;
 }
 
-fn release_browser_argument(browser: [*c]cef.cef_browser_t) void {
-    // Non-self ref-counted callback arguments transfer a reference to us.
-    if (browser != null) {
-        _ = browser.*.base.release.?(&browser.*.base);
-    }
-}
-
 fn lifespan_owner(
     self: [*c]cef.cef_life_span_handler_t
     ) *Client {
@@ -250,6 +243,13 @@ fn on_after_created(
         defer _ = host.*.base.release.?(&host.*.base);
 
         host.*.close_browser.?(host, 0);
+    }
+}
+
+fn release_browser_argument(browser: [*c]cef.cef_browser_t) void {
+    // Non-self ref-counted callback arguments transfer a reference to us.
+    if (browser != null) {
+        _ = browser.*.base.release.?(&browser.*.base);
     }
 }
 
