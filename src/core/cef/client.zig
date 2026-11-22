@@ -118,7 +118,8 @@ fn render_has_at_least_one_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c
     return has_at_least_one_ref(&client.client.base);
 }
 
-fn get_view_rect(handler: [*c]cef.cef_render_handler_t, _: [*c]cef.cef_browser_t, rect: [*c]cef.cef_rect_t) callconv(.c) void {
+fn get_view_rect(handler: [*c]cef.cef_render_handler_t, browser: [*c]cef.cef_browser_t, rect: [*c]cef.cef_rect_t) callconv(.c) void {
+    defer release_browser_argument(browser);
     const handler_ptr: *cef.cef_render_handler_t = handler;
     const client: *Client = @fieldParentPtr("render_handler", handler_ptr);
 
@@ -132,7 +133,7 @@ fn get_view_rect(handler: [*c]cef.cef_render_handler_t, _: [*c]cef.cef_browser_t
 
 fn on_paint(
     handler: [*c]cef.cef_render_handler_t,
-    _: [*c]cef.cef_browser_t,
+    browser: [*c]cef.cef_browser_t,
     kind: cef.cef_paint_element_type_t,
     _: usize,
     _: [*c]const cef.cef_rect_t,
@@ -140,6 +141,7 @@ fn on_paint(
     width: c_int,
     height: c_int,
 ) callconv(.c) void {
+    defer release_browser_argument(browser);
     if (kind != cef.PET_VIEW) return;
     if (buffer == null or width <= 0 or height <= 0) return;
 
@@ -211,6 +213,13 @@ fn get_life_span_handler(
    return handler;
 }
 
+fn release_browser_argument(browser: [*c]cef.cef_browser_t) void {
+    // Non-self ref-counted callback arguments transfer a reference to us.
+    if (browser != null) {
+        _ = browser.*.base.release.?(&browser.*.base);
+    }
+}
+
 fn lifespan_owner(
     self: [*c]cef.cef_life_span_handler_t
     ) *Client {
@@ -228,20 +237,36 @@ fn on_after_created(
     const client = lifespan_owner(handler);
     const browser: *cef.cef_browser_t = browser_ptr;
 
-    browser.base.add_ref.?(&browser.base);
+    // Adopt the reference transferred by CEF; on_before_close releases it.
     client.browser = browser;
+
+    client.browser_creation_pending = false;
+
+    if (client.close_when_created) {
+        client.close_when_created = false;
+
+        const host = browser.get_host.?(browser);
+        defer _ = host.*.base.release.?(&host.*.base);
+
+        host.*.close_browser.?(host, 0);
+    }
 }
 
 fn on_before_close (
     self: [*c]cef.cef_life_span_handler_t,
-    _: [*c]cef.cef_browser_t
+    browser_arg: [*c]cef.cef_browser_t
     ) callconv(.c) void {
+    defer release_browser_argument(browser_arg);
     const handler: *cef.cef_life_span_handler_t = self;
 
     const client = lifespan_owner(handler);
     if (client.browser) |browser| {
         client.browser = null;
         _ = browser.base.release.?(&browser.base);
+    }
+
+    if (client.browser_closed) |notify| {
+        notify(client.browser_closed_context);
     }
 }
 
@@ -313,6 +338,45 @@ test "on_paint copies pixels into owned storage" {
 // ========================================
 // Lifetime Callback Functions Tests 
 // ========================================
+
+test "browser callback references are consumed including skipped frames" {
+    const MockBrowser = struct {
+        browser: cef.cef_browser_t = std.mem.zeroes(cef.cef_browser_t),
+        references: usize = 5,
+
+        fn release(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
+            const base_ptr: *cef.cef_base_ref_counted_t = base;
+            const browser: *cef.cef_browser_t = @fieldParentPtr("base", base_ptr);
+            const self: *@This() = @fieldParentPtr("browser", browser);
+            std.debug.assert(self.references > 0);
+            self.references -= 1;
+            return @intFromBool(self.references == 0);
+        }
+    };
+    var mock: MockBrowser = .{};
+    mock.browser.base.release = MockBrowser.release;
+
+    const client = try create_client(std.testing.allocator);
+    defer _ = client.client.base.release.?(&client.client.base);
+
+    on_after_created(&client.lifespan_handler, &mock.browser);
+    try std.testing.expect(client.browser == &mock.browser);
+    try std.testing.expectEqual(@as(usize, 5), mock.references);
+
+    var rect: cef.cef_rect_t = undefined;
+    get_view_rect(&client.render_handler, &mock.browser, &rect);
+    try std.testing.expectEqual(@as(usize, 4), mock.references);
+
+    const pixels = [_]u8{ 1, 2, 3, 255 };
+    on_paint(&client.render_handler, &mock.browser, cef.PET_VIEW, 0, null, &pixels, 1, 1);
+    try std.testing.expectEqual(@as(usize, 3), mock.references);
+    on_paint(&client.render_handler, &mock.browser, cef.PET_POPUP, 0, null, null, 0, 0);
+    try std.testing.expectEqual(@as(usize, 2), mock.references);
+
+    on_before_close(&client.lifespan_handler, &mock.browser);
+    try std.testing.expect(client.browser == null);
+    try std.testing.expectEqual(@as(usize, 0), mock.references);
+}
 
 test "lifespan handler returns an owned reference" {
    const client = try create_client(std.testing.allocator);

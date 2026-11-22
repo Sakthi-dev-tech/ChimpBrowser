@@ -1,3 +1,6 @@
+const std = @import("std");
+const Browser = @import("../core/cef/browser.zig");
+
 const adw = @import("adw");
 const cef = @import("cef");
 
@@ -38,13 +41,13 @@ fn draw_browser(
    const height: usize = @intCast(client.pixel_height);
 
    for (0..height) |row| {
-       const source_offset = row * row_bytes;
-       const destination_offset = row * stride;
+    const source_offset = row * row_bytes;
+    const destination_offset = row * stride;
 
-       @memcpy(
-           destination[destination_offset..][0..row_bytes],
-           client.pixels[source_offset..][0..row_bytes] 
-        );
+    @memcpy(
+       destination[destination_offset..][0..row_bytes],
+       client.pixels[source_offset..][0..row_bytes] 
+    );
    }
 
    adw.cairo_surface_mark_dirty(surface);
@@ -67,7 +70,54 @@ fn disconnect_browser_view(data: adw.gpointer) callconv(.c) void {
    client.request_redraw = null;
    client.redraw_context = null;
 
+   client.browser_closed = null;
+   client.browser_closed_context = null;
+
    _ = client.client.base.release.?(&client.client.base);
+}
+
+fn close_requested(
+   _: *adw.GtkWindow,
+   data: adw.gpointer,
+) callconv(.c) adw.gboolean {
+    const client: *Client = @ptrCast(@alignCast(data.?));
+
+    if (client.browser) |browser| {
+        const host = browser.get_host.?(browser);
+        defer _ = host.*.base.release.?(&host.*.base);
+
+        host.*.close_browser.?(host, 0);
+        return 1; // Keep GTK alive while CEF processes closing.
+    }
+
+    if (client.browser_creation_pending) {
+        client.close_when_created = true;
+        return 1; // Keep GTK and the CEF pump alive
+    }
+
+    return 0; // No browser: allow normal GTK closing.
+}
+
+fn destroy_window_idle(data: adw.gpointer) callconv(.c) adw.gboolean {
+   const window: *adw.GtkWindow = @ptrCast(@alignCast(data.?));
+   adw.gtk_window_destroy(window);
+   return 0; // Run only once.
+}
+
+fn release_window(data: adw.gpointer) callconv(.c) void {
+   adw.g_object_unref(data);
+}
+
+fn browser_closed(context: ?*anyopaque) void {
+   // Keep the window alive until the queued callback finishes.
+   _ = adw.g_object_ref(context);
+
+    _ = adw.g_idle_add_full(
+       adw.G_PRIORITY_DEFAULT_IDLE,
+       destroy_window_idle,
+       context,
+       release_window,
+   );
 }
 
 fn pump_cef(_: adw.gpointer) callconv(.c) adw.gboolean {
@@ -76,6 +126,11 @@ fn pump_cef(_: adw.gpointer) callconv(.c) adw.gboolean {
 }
 
 fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
+    if (adw.gtk_application_get_active_window(app)) |window| {
+        adw.gtk_window_present(window);
+        return;
+    }
+
     const layout = @embedFile("./screens/main.ui");
     const builder = adw.gtk_builder_new_from_string(layout, layout.len);
     defer adw.g_object_unref(builder);
@@ -99,8 +154,30 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     client.redraw_context = @ptrCast(browser_view);
     client.request_redraw = request_redraw;
 
+    client.browser_closed_context = @ptrCast(window);
+    client.browser_closed = browser_closed;
+
+    _ = adw.g_signal_connect_data(
+        window,
+        "close-request",
+        adw.G_CALLBACK(close_requested),
+        client,
+        null,
+        0
+    );
+
     adw.gtk_window_set_application(window, app);
     adw.gtk_window_present(window);
+
+    client.browser_creation_pending = true;
+    client.close_when_created = false;
+
+    Browser.create_browser(&client.client) catch |err| {
+        client.browser_creation_pending = false;
+        std.debug.print("Browser creation failed: {s}\n", .{@errorName(err)});
+        adw.gtk_window_destroy(window);
+        return;
+    };
 }
 
 /// Function to run the GTK Application
