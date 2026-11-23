@@ -4,7 +4,7 @@ const Client = @import("../../core/constants.zig").Client;
 const adw = @import("adw");
 const cef = @import("cef");
 
-fn draw_browser(
+pub fn draw_browser(
     _: ?*adw.GtkDrawingArea, // GtkDrawingArea to redraw
     cr: ?*adw.cairo_t, // Context to draw to
     _: c_int, // width
@@ -55,12 +55,12 @@ fn draw_browser(
    adw.cairo_paint(cr);
 }
 
-fn request_redraw(context: ?*anyopaque) void {
+pub fn request_redraw(context: ?*anyopaque) void {
    const widget: *adw.GtkWidget = @ptrCast(@alignCast(context.?));
    adw.gtk_widget_queue_draw(widget);
 }
 
-fn disconnect_browser_view(data: adw.gpointer) callconv(.c) void {
+pub fn disconnect_browser_view(data: adw.gpointer) callconv(.c) void {
    const client: *Client = @ptrCast(@alignCast(data.?));
 
    client.request_redraw = null;
@@ -72,7 +72,7 @@ fn disconnect_browser_view(data: adw.gpointer) callconv(.c) void {
    _ = client.client.base.release.?(&client.client.base);
 }
 
-fn close_requested(
+pub fn close_requested(
    _: *adw.GtkWindow,
    data: adw.gpointer,
 ) callconv(.c) adw.gboolean {
@@ -105,7 +105,7 @@ fn release_window(data: adw.gpointer) callconv(.c) void {
 }
 
 
-fn resize_browser(
+pub fn resize_browser(
     _: *adw.GtkDrawingArea,
     width: c_int,
     height: c_int,
@@ -127,7 +127,7 @@ fn resize_browser(
     }
 }
 
-fn browser_closed(context: ?*anyopaque) void {
+pub fn browser_closed(context: ?*anyopaque) void {
    // Keep the window alive until the queued callback finishes.
    _ = adw.g_object_ref(context);
 
@@ -139,7 +139,7 @@ fn browser_closed(context: ?*anyopaque) void {
    );
 }
 
-fn pump_cef(_: adw.gpointer) callconv(.c) adw.gboolean {
+pub fn pump_cef(_: adw.gpointer) callconv(.c) adw.gboolean {
     cef.cef_do_message_loop_work();
     return 1;
 }

@@ -5,6 +5,7 @@ const adw = @import("adw");
 const cef = @import("cef");
 
 const RenderCallbacks = @import("callback_funcs/render_callbacks.zig");
+const InputCallbacks = @import("callback_funcs/input_callbacks.zig");
 
 const Client = @import("../core/constants.zig").Client;
 
@@ -27,6 +28,11 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     );
 
     const browser_view: *adw.GtkDrawingArea = @ptrCast(adw.gtk_builder_get_object(builder, "browser_view").?);
+    
+    // ========================================
+    // Browser Callback Functions 
+    // ========================================
+    
     _ = adw.g_signal_connect_data(
         browser_view,
         "resize",
@@ -70,6 +76,40 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
         adw.gtk_window_destroy(window);
         return;
     };
+
+    // ========================================
+    // Input Callback Functions 
+    // ========================================
+
+    const click = adw.gtk_gesture_click_new();
+
+    // Zero means listen to every mouse button
+    adw.gtk_gesture_single_set_button(@ptrCast(click), 0);
+
+    _ = adw.g_signal_connect_data(
+        click,
+        "pressed",
+        adw.G_CALLBACK(InputCallbacks.mouse_pressed),
+        client,
+        null,
+        0
+        );
+
+
+    _ = adw.g_signal_connect_data(
+        click,
+        "released",
+        adw.G_CALLBACK(InputCallbacks.mouse_released),
+        client,
+        null,
+        0
+        );
+
+    // Widget takes ownership of the controller
+    adw.gtk_widget_add_controller(
+        @ptrCast(browser_view),
+        @ptrCast(click),
+        );
 }
 
 /// Function to run the GTK Application
