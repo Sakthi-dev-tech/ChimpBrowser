@@ -26,8 +26,8 @@ pub const Client = struct {
     allocator: std.mem.Allocator,
 
     // Logical view size; GTK should update these later
-    view_width: c_int = 800,
-    view_height: c_int = 600,
+    view_width: c_int = 0,
+    view_height: c_int = 0,
 
     // Owned BGRA pixels from latest frame
     pixels: []u8 = &.{},
