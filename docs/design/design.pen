@@ -1,5 +1,5 @@
 {
-  "version": "2.21",
+  "version": "2.25",
   "children": [
     {
       "type": "frame",
@@ -5824,53 +5824,6 @@
                           ]
                         }
                       ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "xkyeh",
-                      "name": "Edit address hint",
-                      "fill": "#11151B55",
-                      "cornerRadius": 7,
-                      "stroke": "#FFFFFF20",
-                      "strokeWidth": 1,
-                      "padding": [
-                        5,
-                        7
-                      ],
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "PZ0Wu",
-                          "name": "Shortcut",
-                          "fill": "#CDD3DC",
-                          "content": "⌘ L",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "ti2B1",
-                      "name": "More browser actions",
-                      "width": 36,
-                      "height": 40,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "b6bZW",
-                          "name": "More",
-                          "width": 18,
-                          "height": 18,
-                          "icon": "ellipsis",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -5899,7 +5852,6 @@
                       "type": "frame",
                       "id": "YPs7S",
                       "name": "Current mode · left",
-                      "theme": {},
                       "fill": "#12171C70",
                       "cornerRadius": 8,
                       "stroke": "#DCE8F333",
@@ -5912,28 +5864,6 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "frame",
-                          "id": "fK5Ki",
-                          "name": "Chimp · mode mark",
-                          "width": 18,
-                          "height": 18,
-                          "children": [
-                            {
-                              "type": "rectangle",
-                              "id": "q1obB",
-                              "name": "Chimp logo · original image",
-                              "fill": {
-                                "type": "image",
-                                "enabled": true,
-                                "url": "image-import.png",
-                                "mode": "contain"
-                              },
-                              "width": 18,
-                              "height": 18
-                            }
-                          ]
-                        },
-                        {
                           "type": "text",
                           "id": "lTxG6",
                           "name": "Keyboard mode",
@@ -5943,75 +5873,6 @@
                           "fontFamily": "$type-browser-ui",
                           "fontSize": 12,
                           "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "Xvb75",
-                      "name": "Glanceable page metrics",
-                      "gap": 18,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "t1k8n",
-                          "name": "12 tabs telemetry",
-                          "gap": 5,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "K6Xx5M",
-                              "name": "12 tabs icon",
-                              "width": 12,
-                              "height": 12,
-                              "icon": "layers",
-                              "library": "lucide",
-                              "fill": "#CDD3DC"
-                            },
-                            {
-                              "type": "text",
-                              "id": "lcgVo",
-                              "name": "12 tabs",
-                              "fill": "#CDD3DC",
-                              "content": "12 tabs",
-                              "lineHeight": 1.4,
-                              "fontFamily": "$type-browser-ui",
-                              "fontSize": 12,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "lselp",
-                          "name": "8 blocked telemetry",
-                          "gap": 5,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "WEgg2",
-                              "name": "8 blocked icon",
-                              "width": 12,
-                              "height": 12,
-                              "icon": "shield-check",
-                              "library": "lucide",
-                              "fill": "#A6D9BE"
-                            },
-                            {
-                              "type": "text",
-                              "id": "R5sxP",
-                              "name": "8 blocked",
-                              "fill": "#C2DCD4",
-                              "content": "8 blocked",
-                              "lineHeight": 1.4,
-                              "fontFamily": "$type-browser-ui",
-                              "fontSize": 12,
-                              "fontWeight": "500"
-                            }
-                          ]
                         }
                       ]
                     },
@@ -7562,53 +7423,6 @@
                           ]
                         }
                       ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "qUlhW",
-                      "name": "Edit address hint",
-                      "fill": "#11151B55",
-                      "cornerRadius": 7,
-                      "stroke": "#FFFFFF20",
-                      "strokeWidth": 1,
-                      "padding": [
-                        5,
-                        7
-                      ],
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "HzCdD",
-                          "name": "Shortcut",
-                          "fill": "#CDD3DC",
-                          "content": "⌘ L",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "ZbIr6",
-                      "name": "More browser actions",
-                      "width": 36,
-                      "height": 40,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "SznGw",
-                          "name": "More",
-                          "width": 18,
-                          "height": 18,
-                          "icon": "ellipsis",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -7637,7 +7451,6 @@
                       "type": "frame",
                       "id": "UgpOC",
                       "name": "Current mode · left",
-                      "theme": {},
                       "fill": "#12171C70",
                       "cornerRadius": 8,
                       "stroke": "#DCE8F333",
@@ -7650,28 +7463,6 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "frame",
-                          "id": "rDp0y",
-                          "name": "Chimp · mode mark",
-                          "width": 18,
-                          "height": 18,
-                          "children": [
-                            {
-                              "type": "rectangle",
-                              "id": "FMpwm",
-                              "name": "Chimp logo · original image",
-                              "fill": {
-                                "type": "image",
-                                "enabled": true,
-                                "url": "image-import.png",
-                                "mode": "contain"
-                              },
-                              "width": 18,
-                              "height": 18
-                            }
-                          ]
-                        },
-                        {
                           "type": "text",
                           "id": "b7ibw",
                           "name": "Keyboard mode",
@@ -7681,75 +7472,6 @@
                           "fontFamily": "$type-browser-ui",
                           "fontSize": 12,
                           "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "t6tCR",
-                      "name": "Glanceable page metrics",
-                      "gap": 18,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "rJ7S4",
-                          "name": "12 tabs telemetry",
-                          "gap": 5,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "QDK9V",
-                              "name": "12 tabs icon",
-                              "width": 12,
-                              "height": 12,
-                              "icon": "layers",
-                              "library": "lucide",
-                              "fill": "#CDD3DC"
-                            },
-                            {
-                              "type": "text",
-                              "id": "h4i0D",
-                              "name": "12 tabs",
-                              "fill": "#CDD3DC",
-                              "content": "12 tabs",
-                              "lineHeight": 1.4,
-                              "fontFamily": "$type-browser-ui",
-                              "fontSize": 12,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "tTTBc",
-                          "name": "8 blocked telemetry",
-                          "gap": 5,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "cX9VO",
-                              "name": "8 blocked icon",
-                              "width": 12,
-                              "height": 12,
-                              "icon": "shield-check",
-                              "library": "lucide",
-                              "fill": "#A6D9BE"
-                            },
-                            {
-                              "type": "text",
-                              "id": "N0UXU",
-                              "name": "8 blocked",
-                              "fill": "#C2DCD4",
-                              "content": "8 blocked",
-                              "lineHeight": 1.4,
-                              "fontFamily": "$type-browser-ui",
-                              "fontSize": 12,
-                              "fontWeight": "500"
-                            }
-                          ]
                         }
                       ]
                     },
@@ -9222,53 +8944,6 @@
                           ]
                         }
                       ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "x9ZiGP",
-                      "name": "Edit address hint",
-                      "fill": "#11151B55",
-                      "cornerRadius": 7,
-                      "stroke": "#FFFFFF20",
-                      "strokeWidth": 1,
-                      "padding": [
-                        5,
-                        7
-                      ],
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "ZxRn3",
-                          "name": "Shortcut",
-                          "fill": "#CDD3DC",
-                          "content": "⌘ L",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "J3RMiZ",
-                      "name": "More browser actions",
-                      "width": 36,
-                      "height": 40,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "bgww3",
-                          "name": "More",
-                          "width": 18,
-                          "height": 18,
-                          "icon": "ellipsis",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -9297,7 +8972,6 @@
                       "type": "frame",
                       "id": "vAnsI",
                       "name": "Current mode · left",
-                      "theme": {},
                       "fill": "#12171C70",
                       "cornerRadius": 8,
                       "stroke": "#DCE8F333",
@@ -9310,28 +8984,6 @@
                       "alignItems": "center",
                       "children": [
                         {
-                          "type": "frame",
-                          "id": "PnURM",
-                          "name": "Chimp · mode mark",
-                          "width": 18,
-                          "height": 18,
-                          "children": [
-                            {
-                              "type": "rectangle",
-                              "id": "cEtWI",
-                              "name": "Chimp logo · original image",
-                              "fill": {
-                                "type": "image",
-                                "enabled": true,
-                                "url": "image-import.png",
-                                "mode": "contain"
-                              },
-                              "width": 18,
-                              "height": 18
-                            }
-                          ]
-                        },
-                        {
                           "type": "text",
                           "id": "f4aKwE",
                           "name": "Keyboard mode",
@@ -9341,75 +8993,6 @@
                           "fontFamily": "$type-browser-ui",
                           "fontSize": 12,
                           "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "OmJfW",
-                      "name": "Glanceable page metrics",
-                      "gap": 18,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "iwRxm",
-                          "name": "12 tabs telemetry",
-                          "gap": 5,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "tg311",
-                              "name": "12 tabs icon",
-                              "width": 12,
-                              "height": 12,
-                              "icon": "layers",
-                              "library": "lucide",
-                              "fill": "#CDD3DC"
-                            },
-                            {
-                              "type": "text",
-                              "id": "GU6jQ",
-                              "name": "12 tabs",
-                              "fill": "#CDD3DC",
-                              "content": "12 tabs",
-                              "lineHeight": 1.4,
-                              "fontFamily": "$type-browser-ui",
-                              "fontSize": 12,
-                              "fontWeight": "500"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "NWC9U",
-                          "name": "8 blocked telemetry",
-                          "gap": 5,
-                          "alignItems": "center",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "vywWy",
-                              "name": "8 blocked icon",
-                              "width": 12,
-                              "height": 12,
-                              "icon": "shield-check",
-                              "library": "lucide",
-                              "fill": "#A6D9BE"
-                            },
-                            {
-                              "type": "text",
-                              "id": "S6Mb3W",
-                              "name": "8 blocked",
-                              "fill": "#C2DCD4",
-                              "content": "8 blocked",
-                              "lineHeight": 1.4,
-                              "fontFamily": "$type-browser-ui",
-                              "fontSize": 12,
-                              "fontWeight": "500"
-                            }
-                          ]
                         }
                       ]
                     },
@@ -10383,53 +9966,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "frame",
-                  "id": "qrbHq",
-                  "name": "Edit address hint",
-                  "fill": "#11151B55",
-                  "cornerRadius": 7,
-                  "stroke": "#FFFFFF20",
-                  "strokeWidth": 1,
-                  "padding": [
-                    5,
-                    7
-                  ],
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "pOIeA",
-                      "name": "Shortcut",
-                      "fill": "#CDD3DC",
-                      "content": "⌘ L",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "X3QCG",
-                  "name": "More browser actions",
-                  "width": 36,
-                  "height": 40,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "Lqopt",
-                      "name": "More",
-                      "width": 18,
-                      "height": 18,
-                      "icon": "ellipsis",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    }
-                  ]
                 }
               ]
             },
@@ -10458,7 +9994,6 @@
                   "type": "frame",
                   "id": "UKGVQ",
                   "name": "Current mode · left",
-                  "theme": {},
                   "fill": "#12171C70",
                   "cornerRadius": 8,
                   "stroke": "#DCE8F333",
@@ -10471,28 +10006,6 @@
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "frame",
-                      "id": "KLfiV",
-                      "name": "Chimp · mode mark",
-                      "width": 18,
-                      "height": 18,
-                      "children": [
-                        {
-                          "type": "rectangle",
-                          "id": "Bo41D",
-                          "name": "Chimp logo · original image",
-                          "fill": {
-                            "type": "image",
-                            "enabled": true,
-                            "url": "image-import.png",
-                            "mode": "contain"
-                          },
-                          "width": 18,
-                          "height": 18
-                        }
-                      ]
-                    },
-                    {
                       "type": "text",
                       "id": "Qr8L3",
                       "name": "Keyboard mode",
@@ -10502,75 +10015,6 @@
                       "fontFamily": "$type-browser-ui",
                       "fontSize": 12,
                       "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "lDnow",
-                  "name": "Glanceable page metrics",
-                  "gap": 18,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "iOtAk",
-                      "name": "12 tabs telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "lKwxf",
-                          "name": "12 tabs icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "layers",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "gLgwJ",
-                          "name": "12 tabs",
-                          "fill": "#CDD3DC",
-                          "content": "12 tabs",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "lEORM",
-                      "name": "8 blocked telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "Y7P56",
-                          "name": "8 blocked icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "shield-check",
-                          "library": "lucide",
-                          "fill": "#A6D9BE"
-                        },
-                        {
-                          "type": "text",
-                          "id": "N1KBds",
-                          "name": "8 blocked",
-                          "fill": "#C2DCD4",
-                          "content": "8 blocked",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -11754,53 +11198,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "frame",
-                  "id": "IklAh",
-                  "name": "Edit address hint",
-                  "fill": "#11151B55",
-                  "cornerRadius": 7,
-                  "stroke": "#FFFFFF20",
-                  "strokeWidth": 1,
-                  "padding": [
-                    5,
-                    7
-                  ],
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "f0pC63",
-                      "name": "Shortcut",
-                      "fill": "#CDD3DC",
-                      "content": "⌘ L",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "w9D3u",
-                  "name": "More browser actions",
-                  "width": 36,
-                  "height": 40,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "rSRPu",
-                      "name": "More",
-                      "width": 18,
-                      "height": 18,
-                      "icon": "ellipsis",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    }
-                  ]
                 }
               ]
             },
@@ -11829,7 +11226,6 @@
                   "type": "frame",
                   "id": "f8skdA",
                   "name": "Current mode · left",
-                  "theme": {},
                   "fill": "#12171C70",
                   "cornerRadius": 8,
                   "stroke": "#DCE8F333",
@@ -11842,28 +11238,6 @@
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "frame",
-                      "id": "k7CjC7",
-                      "name": "Chimp · mode mark",
-                      "width": 18,
-                      "height": 18,
-                      "children": [
-                        {
-                          "type": "rectangle",
-                          "id": "rVyno",
-                          "name": "Chimp logo · original image",
-                          "fill": {
-                            "type": "image",
-                            "enabled": true,
-                            "url": "image-import.png",
-                            "mode": "contain"
-                          },
-                          "width": 18,
-                          "height": 18
-                        }
-                      ]
-                    },
-                    {
                       "type": "text",
                       "id": "O87gX",
                       "name": "Keyboard mode",
@@ -11873,75 +11247,6 @@
                       "fontFamily": "$type-browser-ui",
                       "fontSize": 12,
                       "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "R56KEC",
-                  "name": "Glanceable page metrics",
-                  "gap": 18,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "Z8ARPV",
-                      "name": "12 tabs telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "rMUoi",
-                          "name": "12 tabs icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "layers",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "HbsJr",
-                          "name": "12 tabs",
-                          "fill": "#CDD3DC",
-                          "content": "12 tabs",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "x2smk",
-                      "name": "8 blocked telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "Ux9pT",
-                          "name": "8 blocked icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "shield-check",
-                          "library": "lucide",
-                          "fill": "#A6D9BE"
-                        },
-                        {
-                          "type": "text",
-                          "id": "a9bt8Z",
-                          "name": "8 blocked",
-                          "fill": "#C2DCD4",
-                          "content": "8 blocked",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -35645,53 +34950,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "frame",
-                  "id": "mxzia",
-                  "name": "Edit address hint",
-                  "fill": "#11151B55",
-                  "cornerRadius": 7,
-                  "stroke": "#FFFFFF20",
-                  "strokeWidth": 1,
-                  "padding": [
-                    5,
-                    7
-                  ],
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "eo0t4",
-                      "name": "Shortcut",
-                      "fill": "#CDD3DC",
-                      "content": "⌘ L",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "vXLEX",
-                  "name": "More browser actions",
-                  "width": 36,
-                  "height": 40,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "hg4IN",
-                      "name": "More",
-                      "width": 18,
-                      "height": 18,
-                      "icon": "ellipsis",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    }
-                  ]
                 }
               ]
             },
@@ -35720,7 +34978,6 @@
                   "type": "frame",
                   "id": "h3gnR",
                   "name": "Current mode · left",
-                  "theme": {},
                   "fill": "#12171C70",
                   "cornerRadius": 8,
                   "stroke": "#DCE8F333",
@@ -35733,28 +34990,6 @@
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "frame",
-                      "id": "ggf4V",
-                      "name": "Chimp · mode mark",
-                      "width": 18,
-                      "height": 18,
-                      "children": [
-                        {
-                          "type": "rectangle",
-                          "id": "P6XGn",
-                          "name": "Chimp logo · original image",
-                          "fill": {
-                            "type": "image",
-                            "enabled": true,
-                            "url": "image-import.png",
-                            "mode": "contain"
-                          },
-                          "width": 18,
-                          "height": 18
-                        }
-                      ]
-                    },
-                    {
                       "type": "text",
                       "id": "rXVj1",
                       "name": "Keyboard mode",
@@ -35764,74 +34999,6 @@
                       "fontFamily": "$type-browser-ui",
                       "fontSize": 12,
                       "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "m9fW8U",
-                  "name": "Glanceable page metrics",
-                  "gap": 18,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "W8jTS",
-                      "name": "12 tabs telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "M1zT4",
-                          "name": "12 tabs icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "layers",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "k9wPvT",
-                          "name": "12 tabs",
-                          "fill": "#CDD3DC",
-                          "content": "12 tabs",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "PmuOv",
-                      "name": "8 blocked telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "RRI3Y",
-                          "name": "8 blocked icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "loader",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "b7uMEb",
-                          "name": "8 blocked",
-                          "fill": "#CDD3DC",
-                          "content": "Loading · 65%",
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 11,
-                          "fontWeight": "normal"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -36479,53 +35646,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "frame",
-                  "id": "XYp5a",
-                  "name": "Edit address hint",
-                  "fill": "#11151B55",
-                  "cornerRadius": 7,
-                  "stroke": "#FFFFFF20",
-                  "strokeWidth": 1,
-                  "padding": [
-                    5,
-                    7
-                  ],
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "I52jH",
-                      "name": "Shortcut",
-                      "fill": "#CDD3DC",
-                      "content": "⌘ L",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "AtkKZ",
-                  "name": "More browser actions",
-                  "width": 36,
-                  "height": 40,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "OGoGb",
-                      "name": "More",
-                      "width": 18,
-                      "height": 18,
-                      "icon": "ellipsis",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    }
-                  ]
                 }
               ]
             },
@@ -36554,7 +35674,6 @@
                   "type": "frame",
                   "id": "N72iXi",
                   "name": "Current mode · left",
-                  "theme": {},
                   "fill": "#12171C70",
                   "cornerRadius": 8,
                   "stroke": "#DCE8F333",
@@ -36567,28 +35686,6 @@
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "frame",
-                      "id": "uWHsY",
-                      "name": "Chimp · mode mark",
-                      "width": 18,
-                      "height": 18,
-                      "children": [
-                        {
-                          "type": "rectangle",
-                          "id": "XRymO",
-                          "name": "Chimp logo · original image",
-                          "fill": {
-                            "type": "image",
-                            "enabled": true,
-                            "url": "image-import.png",
-                            "mode": "contain"
-                          },
-                          "width": 18,
-                          "height": 18
-                        }
-                      ]
-                    },
-                    {
                       "type": "text",
                       "id": "mGzZq",
                       "name": "Keyboard mode",
@@ -36598,74 +35695,6 @@
                       "fontFamily": "$type-browser-ui",
                       "fontSize": 12,
                       "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "nwFtm",
-                  "name": "Glanceable page metrics",
-                  "gap": 18,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "bCDWl",
-                      "name": "12 tabs telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "G3WFD",
-                          "name": "12 tabs icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "layers",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "IPODm",
-                          "name": "12 tabs",
-                          "fill": "#CDD3DC",
-                          "content": "12 tabs",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "u49eBh",
-                      "name": "8 blocked telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "Pw2l3",
-                          "name": "8 blocked icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "check",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "V5aKOD",
-                          "name": "8 blocked",
-                          "fill": "#CDD3DC",
-                          "content": "Page ready",
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 11,
-                          "fontWeight": "normal"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -36938,53 +35967,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "frame",
-                  "id": "GPSmB",
-                  "name": "Edit address hint",
-                  "fill": "#11151B55",
-                  "cornerRadius": 7,
-                  "stroke": "#FFFFFF20",
-                  "strokeWidth": 1,
-                  "padding": [
-                    5,
-                    7
-                  ],
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "SXsPL",
-                      "name": "Shortcut",
-                      "fill": "#CDD3DC",
-                      "content": "⌘ L",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "cMYNI",
-                  "name": "More browser actions",
-                  "width": 36,
-                  "height": 40,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "RDmJe",
-                      "name": "More",
-                      "width": 18,
-                      "height": 18,
-                      "icon": "ellipsis",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    }
-                  ]
                 }
               ]
             },
@@ -37013,7 +35995,6 @@
                   "type": "frame",
                   "id": "e4KNp",
                   "name": "Current mode · left",
-                  "theme": {},
                   "fill": "#12171C70",
                   "cornerRadius": 8,
                   "stroke": "#DCE8F333",
@@ -37026,28 +36007,6 @@
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "frame",
-                      "id": "CNWMm",
-                      "name": "Chimp · mode mark",
-                      "width": 18,
-                      "height": 18,
-                      "children": [
-                        {
-                          "type": "rectangle",
-                          "id": "fvxwf",
-                          "name": "Chimp logo · original image",
-                          "fill": {
-                            "type": "image",
-                            "enabled": true,
-                            "url": "image-import.png",
-                            "mode": "contain"
-                          },
-                          "width": 18,
-                          "height": 18
-                        }
-                      ]
-                    },
-                    {
                       "type": "text",
                       "id": "OiGGd",
                       "name": "Keyboard mode",
@@ -37057,75 +36016,6 @@
                       "fontFamily": "$type-browser-ui",
                       "fontSize": 12,
                       "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "Axy1n",
-                  "name": "Glanceable page metrics",
-                  "gap": 18,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "lBIeo",
-                      "name": "12 tabs telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "j1l1F",
-                          "name": "12 tabs icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "layers",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "bPEeG",
-                          "name": "12 tabs",
-                          "fill": "#CDD3DC",
-                          "content": "12 tabs",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "zdyNh",
-                      "name": "8 blocked telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "w40Xy",
-                          "name": "8 blocked icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "shield-check",
-                          "library": "lucide",
-                          "fill": "#A6D9BE"
-                        },
-                        {
-                          "type": "text",
-                          "id": "C3iLK",
-                          "name": "8 blocked",
-                          "fill": "#C2DCD4",
-                          "content": "8 blocked",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -37292,53 +36182,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "frame",
-                  "id": "r0xB2",
-                  "name": "Edit address hint",
-                  "fill": "#11151B55",
-                  "cornerRadius": 7,
-                  "stroke": "#FFFFFF20",
-                  "strokeWidth": 1,
-                  "padding": [
-                    5,
-                    7
-                  ],
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "XyqnM",
-                      "name": "Shortcut",
-                      "fill": "#CDD3DC",
-                      "content": "⌘ L",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "xv1HL",
-                  "name": "More browser actions",
-                  "width": 36,
-                  "height": 40,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "rY9HH",
-                      "name": "More",
-                      "width": 18,
-                      "height": 18,
-                      "icon": "ellipsis",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    }
-                  ]
                 }
               ]
             },
@@ -37367,7 +36210,6 @@
                   "type": "frame",
                   "id": "hfsww",
                   "name": "Current mode · left",
-                  "theme": {},
                   "fill": "#12171C70",
                   "cornerRadius": 8,
                   "stroke": "#DCE8F333",
@@ -37380,28 +36222,6 @@
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "frame",
-                      "id": "XqSU4",
-                      "name": "Chimp · mode mark",
-                      "width": 18,
-                      "height": 18,
-                      "children": [
-                        {
-                          "type": "rectangle",
-                          "id": "DiYS1",
-                          "name": "Chimp logo · original image",
-                          "fill": {
-                            "type": "image",
-                            "enabled": true,
-                            "url": "image-import.png",
-                            "mode": "contain"
-                          },
-                          "width": 18,
-                          "height": 18
-                        }
-                      ]
-                    },
-                    {
                       "type": "text",
                       "id": "amDVX",
                       "name": "Keyboard mode",
@@ -37411,74 +36231,6 @@
                       "fontFamily": "$type-browser-ui",
                       "fontSize": 12,
                       "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "ai20d",
-                  "name": "Glanceable page metrics",
-                  "gap": 18,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "KhBaK",
-                      "name": "12 tabs telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "wfpA0",
-                          "name": "12 tabs icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "layers",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "wN6kd",
-                          "name": "12 tabs",
-                          "fill": "#CDD3DC",
-                          "content": "12 tabs",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "PiWdF",
-                      "name": "8 blocked telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "M24Osu",
-                          "name": "8 blocked icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "loader",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "XTyyw",
-                          "name": "8 blocked",
-                          "fill": "#CDD3DC",
-                          "content": "Loading · 65%",
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 11,
-                          "fontWeight": "normal"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -37666,53 +36418,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "frame",
-                  "id": "A2qPF",
-                  "name": "Edit address hint",
-                  "fill": "#11151B55",
-                  "cornerRadius": 7,
-                  "stroke": "#FFFFFF20",
-                  "strokeWidth": 1,
-                  "padding": [
-                    5,
-                    7
-                  ],
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "W34Ok",
-                      "name": "Shortcut",
-                      "fill": "#CDD3DC",
-                      "content": "⌘ L",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "wqTxm",
-                  "name": "More browser actions",
-                  "width": 36,
-                  "height": 40,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "REFwE",
-                      "name": "More",
-                      "width": 18,
-                      "height": 18,
-                      "icon": "ellipsis",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    }
-                  ]
                 }
               ]
             },
@@ -37741,7 +36446,6 @@
                   "type": "frame",
                   "id": "z9T5yq",
                   "name": "Current mode · left",
-                  "theme": {},
                   "fill": "#12171C70",
                   "cornerRadius": 8,
                   "stroke": "#DCE8F333",
@@ -37754,28 +36458,6 @@
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "frame",
-                      "id": "nLQx2",
-                      "name": "Chimp · mode mark",
-                      "width": 18,
-                      "height": 18,
-                      "children": [
-                        {
-                          "type": "rectangle",
-                          "id": "LJpob",
-                          "name": "Chimp logo · original image",
-                          "fill": {
-                            "type": "image",
-                            "enabled": true,
-                            "url": "image-import.png",
-                            "mode": "contain"
-                          },
-                          "width": 18,
-                          "height": 18
-                        }
-                      ]
-                    },
-                    {
                       "type": "text",
                       "id": "lpSzA",
                       "name": "Keyboard mode",
@@ -37785,74 +36467,6 @@
                       "fontFamily": "$type-browser-ui",
                       "fontSize": 12,
                       "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "H4WKWg",
-                  "name": "Glanceable page metrics",
-                  "gap": 18,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "j4leCN",
-                      "name": "12 tabs telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "f1RXX",
-                          "name": "12 tabs icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "layers",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "ozdVl",
-                          "name": "12 tabs",
-                          "fill": "#CDD3DC",
-                          "content": "12 tabs",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "ALR5r",
-                      "name": "8 blocked telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "ZJscH",
-                          "name": "8 blocked icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "check",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "G2rV9l",
-                          "name": "8 blocked",
-                          "fill": "#CDD3DC",
-                          "content": "Page ready",
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 11,
-                          "fontWeight": "normal"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -38211,53 +36825,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "frame",
-                  "id": "T7FGNS",
-                  "name": "Edit address hint",
-                  "fill": "#11151B55",
-                  "cornerRadius": 7,
-                  "stroke": "#FFFFFF20",
-                  "strokeWidth": 1,
-                  "padding": [
-                    5,
-                    7
-                  ],
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "gLEOd",
-                      "name": "Shortcut",
-                      "fill": "#CDD3DC",
-                      "content": "⌘ L",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "lsHyf",
-                  "name": "More browser actions",
-                  "width": 36,
-                  "height": 40,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "GLK0X",
-                      "name": "More",
-                      "width": 18,
-                      "height": 18,
-                      "icon": "ellipsis",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    }
-                  ]
                 }
               ]
             },
@@ -38286,7 +36853,6 @@
                   "type": "frame",
                   "id": "zEg8D",
                   "name": "Current mode · left",
-                  "theme": {},
                   "fill": "#12171C70",
                   "cornerRadius": 8,
                   "stroke": "#DCE8F333",
@@ -38299,28 +36865,6 @@
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "frame",
-                      "id": "ECh4F",
-                      "name": "Chimp · mode mark",
-                      "width": 18,
-                      "height": 18,
-                      "children": [
-                        {
-                          "type": "rectangle",
-                          "id": "qo78q",
-                          "name": "Chimp logo · original image",
-                          "fill": {
-                            "type": "image",
-                            "enabled": true,
-                            "url": "image-import.png",
-                            "mode": "contain"
-                          },
-                          "width": 18,
-                          "height": 18
-                        }
-                      ]
-                    },
-                    {
                       "type": "text",
                       "id": "fSOup",
                       "name": "Keyboard mode",
@@ -38330,74 +36874,6 @@
                       "fontFamily": "$type-browser-ui",
                       "fontSize": 12,
                       "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "xkcum",
-                  "name": "Glanceable page metrics",
-                  "gap": 18,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "SmDb7",
-                      "name": "12 tabs telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "eZhZt",
-                          "name": "12 tabs icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "layers",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "p25tCB",
-                          "name": "12 tabs",
-                          "fill": "#CDD3DC",
-                          "content": "12 tabs",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "dWvHQ",
-                      "name": "8 blocked telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "i4r7b",
-                          "name": "8 blocked icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "loader",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "L6jc3",
-                          "name": "8 blocked",
-                          "fill": "#CDD3DC",
-                          "content": "Loading · 50%",
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 11,
-                          "fontWeight": "normal"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -39045,53 +37521,6 @@
                       ]
                     }
                   ]
-                },
-                {
-                  "type": "frame",
-                  "id": "hNJtT",
-                  "name": "Edit address hint",
-                  "fill": "#11151B55",
-                  "cornerRadius": 7,
-                  "stroke": "#FFFFFF20",
-                  "strokeWidth": 1,
-                  "padding": [
-                    5,
-                    7
-                  ],
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "e1BJ1",
-                      "name": "Shortcut",
-                      "fill": "#CDD3DC",
-                      "content": "⌘ L",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "Z6gk2j",
-                  "name": "More browser actions",
-                  "width": 36,
-                  "height": 40,
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "MX0Dn",
-                      "name": "More",
-                      "width": 18,
-                      "height": 18,
-                      "icon": "ellipsis",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    }
-                  ]
                 }
               ]
             },
@@ -39120,7 +37549,6 @@
                   "type": "frame",
                   "id": "b8S5n",
                   "name": "Current mode · left",
-                  "theme": {},
                   "fill": "#12171C70",
                   "cornerRadius": 8,
                   "stroke": "#DCE8F333",
@@ -39133,28 +37561,6 @@
                   "alignItems": "center",
                   "children": [
                     {
-                      "type": "frame",
-                      "id": "pBmYf",
-                      "name": "Chimp · mode mark",
-                      "width": 18,
-                      "height": 18,
-                      "children": [
-                        {
-                          "type": "rectangle",
-                          "id": "q4f2NH",
-                          "name": "Chimp logo · original image",
-                          "fill": {
-                            "type": "image",
-                            "enabled": true,
-                            "url": "image-import.png",
-                            "mode": "contain"
-                          },
-                          "width": 18,
-                          "height": 18
-                        }
-                      ]
-                    },
-                    {
                       "type": "text",
                       "id": "Gmzjm",
                       "name": "Keyboard mode",
@@ -39164,75 +37570,6 @@
                       "fontFamily": "$type-browser-ui",
                       "fontSize": 12,
                       "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "Gz1e2",
-                  "name": "Glanceable page metrics",
-                  "gap": 18,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "Po3Mz",
-                      "name": "12 tabs telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "LPN3M",
-                          "name": "12 tabs icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "layers",
-                          "library": "lucide",
-                          "fill": "#CDD3DC"
-                        },
-                        {
-                          "type": "text",
-                          "id": "LvZzC",
-                          "name": "12 tabs",
-                          "fill": "#CDD3DC",
-                          "content": "12 tabs",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "IyKAZ",
-                      "name": "8 blocked telemetry",
-                      "gap": 5,
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "icon",
-                          "id": "y7y9cp",
-                          "name": "8 blocked icon",
-                          "width": 12,
-                          "height": 12,
-                          "icon": "shield-check",
-                          "library": "lucide",
-                          "fill": "#A6D9BE"
-                        },
-                        {
-                          "type": "text",
-                          "id": "pXmmw",
-                          "name": "8 blocked",
-                          "fill": "#C2DCD4",
-                          "content": "8 blocked",
-                          "lineHeight": 1.4,
-                          "fontFamily": "$type-browser-ui",
-                          "fontSize": 12,
-                          "fontWeight": "500"
-                        }
-                      ]
                     }
                   ]
                 },
@@ -39361,53 +37698,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "frame",
-              "id": "CPB5M",
-              "name": "Edit address hint",
-              "fill": "#11151B55",
-              "cornerRadius": 7,
-              "stroke": "#FFFFFF20",
-              "strokeWidth": 1,
-              "padding": [
-                5,
-                7
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "id": "CfjtN",
-                  "name": "Shortcut",
-                  "fill": "#CDD3DC",
-                  "content": "⌘ L",
-                  "lineHeight": 1.4,
-                  "fontFamily": "$type-browser-ui",
-                  "fontSize": 12,
-                  "fontWeight": "500"
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "xX8Jb",
-              "name": "More browser actions",
-              "width": 36,
-              "height": 40,
-              "justifyContent": "center",
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "icon",
-                  "id": "FfsNr",
-                  "name": "More",
-                  "width": 18,
-                  "height": 18,
-                  "icon": "ellipsis",
-                  "library": "lucide",
-                  "fill": "#CDD3DC"
-                }
-              ]
             }
           ]
         },
@@ -39436,7 +37726,6 @@
               "type": "frame",
               "id": "GBjmU",
               "name": "Current mode · left",
-              "theme": {},
               "fill": "#12171C70",
               "cornerRadius": 8,
               "stroke": "#DCE8F333",
@@ -39449,28 +37738,6 @@
               "alignItems": "center",
               "children": [
                 {
-                  "type": "frame",
-                  "id": "RAHOc",
-                  "name": "Chimp · mode mark",
-                  "width": 18,
-                  "height": 18,
-                  "children": [
-                    {
-                      "type": "rectangle",
-                      "id": "e4JvKG",
-                      "name": "Chimp logo · original image",
-                      "fill": {
-                        "type": "image",
-                        "enabled": true,
-                        "url": "image-import.png",
-                        "mode": "contain"
-                      },
-                      "width": 18,
-                      "height": 18
-                    }
-                  ]
-                },
-                {
                   "type": "text",
                   "id": "SOSWD",
                   "name": "Keyboard mode",
@@ -39480,75 +37747,6 @@
                   "fontFamily": "$type-browser-ui",
                   "fontSize": 12,
                   "fontWeight": "500"
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "b0HSX",
-              "name": "Glanceable page metrics",
-              "gap": 18,
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "JfzMh",
-                  "name": "12 tabs telemetry",
-                  "gap": 5,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "p48tuK",
-                      "name": "12 tabs icon",
-                      "width": 12,
-                      "height": 12,
-                      "icon": "layers",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    },
-                    {
-                      "type": "text",
-                      "id": "YKIvm",
-                      "name": "12 tabs",
-                      "fill": "#CDD3DC",
-                      "content": "12 tabs",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "q8BBB",
-                  "name": "8 blocked telemetry",
-                  "gap": 5,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "E9E7U",
-                      "name": "8 blocked icon",
-                      "width": 12,
-                      "height": 12,
-                      "icon": "shield-check",
-                      "library": "lucide",
-                      "fill": "#A6D9BE"
-                    },
-                    {
-                      "type": "text",
-                      "id": "O2BIA7",
-                      "name": "8 blocked",
-                      "fill": "#C2DCD4",
-                      "content": "8 blocked",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
                 }
               ]
             },
@@ -39580,7 +37778,7 @@
       "type": "frame",
       "id": "WGkee",
       "x": 1716,
-      "y": -1151.5,
+      "y": -1162,
       "name": "Pill / Glass · LOADING",
       "clip": true,
       "width": 700,
@@ -39675,53 +37873,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "frame",
-              "id": "v3Va0",
-              "name": "Edit address hint",
-              "fill": "#11151B55",
-              "cornerRadius": 7,
-              "stroke": "#FFFFFF20",
-              "strokeWidth": 1,
-              "padding": [
-                5,
-                7
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "id": "atpAF",
-                  "name": "Shortcut",
-                  "fill": "#CDD3DC",
-                  "content": "⌘ L",
-                  "lineHeight": 1.4,
-                  "fontFamily": "$type-browser-ui",
-                  "fontSize": 12,
-                  "fontWeight": "500"
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "m0hXLY",
-              "name": "More browser actions",
-              "width": 36,
-              "height": 40,
-              "justifyContent": "center",
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "icon",
-                  "id": "DlMnh",
-                  "name": "More",
-                  "width": 18,
-                  "height": 18,
-                  "icon": "ellipsis",
-                  "library": "lucide",
-                  "fill": "#CDD3DC"
-                }
-              ]
             }
           ]
         },
@@ -39750,7 +37901,6 @@
               "type": "frame",
               "id": "SxfLi",
               "name": "Current mode · left",
-              "theme": {},
               "fill": "#12171C70",
               "cornerRadius": 8,
               "stroke": "#DCE8F333",
@@ -39763,28 +37913,6 @@
               "alignItems": "center",
               "children": [
                 {
-                  "type": "frame",
-                  "id": "t6WND",
-                  "name": "Chimp · mode mark",
-                  "width": 18,
-                  "height": 18,
-                  "children": [
-                    {
-                      "type": "rectangle",
-                      "id": "H8eeKp",
-                      "name": "Chimp logo · original image",
-                      "fill": {
-                        "type": "image",
-                        "enabled": true,
-                        "url": "image-import.png",
-                        "mode": "contain"
-                      },
-                      "width": 18,
-                      "height": 18
-                    }
-                  ]
-                },
-                {
                   "type": "text",
                   "id": "c4I3EP",
                   "name": "Keyboard mode",
@@ -39794,74 +37922,6 @@
                   "fontFamily": "$type-browser-ui",
                   "fontSize": 12,
                   "fontWeight": "500"
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "Vcsb1",
-              "name": "Glanceable page metrics",
-              "gap": 18,
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "M36aHx",
-                  "name": "12 tabs telemetry",
-                  "gap": 5,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "uFul1",
-                      "name": "12 tabs icon",
-                      "width": 12,
-                      "height": 12,
-                      "icon": "layers",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    },
-                    {
-                      "type": "text",
-                      "id": "Bgk8l",
-                      "name": "12 tabs",
-                      "fill": "#CDD3DC",
-                      "content": "12 tabs",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "u3N6Fe",
-                  "name": "8 blocked telemetry",
-                  "gap": 5,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "R3ZC5",
-                      "name": "8 blocked icon",
-                      "width": 12,
-                      "height": 12,
-                      "icon": "loader",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    },
-                    {
-                      "type": "text",
-                      "id": "JJnAz",
-                      "name": "8 blocked",
-                      "fill": "#CDD3DC",
-                      "content": "Loading · 65%",
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 11,
-                      "fontWeight": "normal"
-                    }
-                  ]
                 }
               ]
             },
@@ -40009,53 +38069,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "frame",
-              "id": "z4SWCq",
-              "name": "Edit address hint",
-              "fill": "#11151B55",
-              "cornerRadius": 7,
-              "stroke": "#FFFFFF20",
-              "strokeWidth": 1,
-              "padding": [
-                5,
-                7
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "id": "l6gUY",
-                  "name": "Shortcut",
-                  "fill": "#CDD3DC",
-                  "content": "⌘ L",
-                  "lineHeight": 1.4,
-                  "fontFamily": "$type-browser-ui",
-                  "fontSize": 12,
-                  "fontWeight": "500"
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "m4qtvW",
-              "name": "More browser actions",
-              "width": 36,
-              "height": 40,
-              "justifyContent": "center",
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "icon",
-                  "id": "m7nwN0",
-                  "name": "More",
-                  "width": 18,
-                  "height": 18,
-                  "icon": "ellipsis",
-                  "library": "lucide",
-                  "fill": "#CDD3DC"
-                }
-              ]
             }
           ]
         },
@@ -40084,7 +38097,6 @@
               "type": "frame",
               "id": "bgggQ",
               "name": "Current mode · left",
-              "theme": {},
               "fill": "#12171C70",
               "cornerRadius": 8,
               "stroke": "#DCE8F333",
@@ -40097,28 +38109,6 @@
               "alignItems": "center",
               "children": [
                 {
-                  "type": "frame",
-                  "id": "aBkAl",
-                  "name": "Chimp · mode mark",
-                  "width": 18,
-                  "height": 18,
-                  "children": [
-                    {
-                      "type": "rectangle",
-                      "id": "eQjVg",
-                      "name": "Chimp logo · original image",
-                      "fill": {
-                        "type": "image",
-                        "enabled": true,
-                        "url": "image-import.png",
-                        "mode": "contain"
-                      },
-                      "width": 18,
-                      "height": 18
-                    }
-                  ]
-                },
-                {
                   "type": "text",
                   "id": "aTQV0",
                   "name": "Keyboard mode",
@@ -40128,74 +38118,6 @@
                   "fontFamily": "$type-browser-ui",
                   "fontSize": 12,
                   "fontWeight": "500"
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "zyLJ4",
-              "name": "Glanceable page metrics",
-              "gap": 18,
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "k401rQ",
-                  "name": "12 tabs telemetry",
-                  "gap": 5,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "Qa5uf",
-                      "name": "12 tabs icon",
-                      "width": 12,
-                      "height": 12,
-                      "icon": "layers",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    },
-                    {
-                      "type": "text",
-                      "id": "KH0SP",
-                      "name": "12 tabs",
-                      "fill": "#CDD3DC",
-                      "content": "12 tabs",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "aU0SA",
-                  "name": "8 blocked telemetry",
-                  "gap": 5,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "wa4a4",
-                      "name": "8 blocked icon",
-                      "width": 12,
-                      "height": 12,
-                      "icon": "check",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    },
-                    {
-                      "type": "text",
-                      "id": "Smagb",
-                      "name": "8 blocked",
-                      "fill": "#CDD3DC",
-                      "content": "Page ready",
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 11,
-                      "fontWeight": "normal"
-                    }
-                  ]
                 }
               ]
             },
@@ -40227,7 +38149,7 @@
       "type": "frame",
       "id": "v8Tzv",
       "x": 1716,
-      "y": -2871.5,
+      "y": -2897,
       "name": "Pill / Glass · Expanded footer",
       "clip": true,
       "width": 700,
@@ -40322,53 +38244,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "frame",
-              "id": "pWYN4",
-              "name": "Edit address hint",
-              "fill": "#11151B55",
-              "cornerRadius": 7,
-              "stroke": "#FFFFFF20",
-              "strokeWidth": 1,
-              "padding": [
-                5,
-                7
-              ],
-              "children": [
-                {
-                  "type": "text",
-                  "id": "tLghZ",
-                  "name": "Shortcut",
-                  "fill": "#CDD3DC",
-                  "content": "⌘ L",
-                  "lineHeight": 1.4,
-                  "fontFamily": "$type-browser-ui",
-                  "fontSize": 12,
-                  "fontWeight": "500"
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "d87lDi",
-              "name": "More browser actions",
-              "width": 36,
-              "height": 40,
-              "justifyContent": "center",
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "icon",
-                  "id": "BA8oF",
-                  "name": "More",
-                  "width": 18,
-                  "height": 18,
-                  "icon": "ellipsis",
-                  "library": "lucide",
-                  "fill": "#CDD3DC"
-                }
-              ]
             }
           ]
         },
@@ -40397,7 +38272,6 @@
               "type": "frame",
               "id": "NYutt",
               "name": "Current mode · left",
-              "theme": {},
               "fill": "#12171C70",
               "cornerRadius": 8,
               "stroke": "#DCE8F333",
@@ -40410,28 +38284,6 @@
               "alignItems": "center",
               "children": [
                 {
-                  "type": "frame",
-                  "id": "teP8Y",
-                  "name": "Chimp · mode mark",
-                  "width": 18,
-                  "height": 18,
-                  "children": [
-                    {
-                      "type": "rectangle",
-                      "id": "nx3WH",
-                      "name": "Chimp logo · original image",
-                      "fill": {
-                        "type": "image",
-                        "enabled": true,
-                        "url": "image-import.png",
-                        "mode": "contain"
-                      },
-                      "width": 18,
-                      "height": 18
-                    }
-                  ]
-                },
-                {
                   "type": "text",
                   "id": "o4uj41",
                   "name": "Keyboard mode",
@@ -40441,75 +38293,6 @@
                   "fontFamily": "$type-browser-ui",
                   "fontSize": 12,
                   "fontWeight": "500"
-                }
-              ]
-            },
-            {
-              "type": "frame",
-              "id": "xct9X",
-              "name": "Glanceable page metrics",
-              "gap": 18,
-              "alignItems": "center",
-              "children": [
-                {
-                  "type": "frame",
-                  "id": "g1zVT",
-                  "name": "12 tabs telemetry",
-                  "gap": 5,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "lQ0f7",
-                      "name": "12 tabs icon",
-                      "width": 12,
-                      "height": 12,
-                      "icon": "layers",
-                      "library": "lucide",
-                      "fill": "#CDD3DC"
-                    },
-                    {
-                      "type": "text",
-                      "id": "NuB4c",
-                      "name": "12 tabs",
-                      "fill": "#CDD3DC",
-                      "content": "12 tabs",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "nQsZZ",
-                  "name": "8 blocked telemetry",
-                  "gap": 5,
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "r6wKc",
-                      "name": "8 blocked icon",
-                      "width": 12,
-                      "height": 12,
-                      "icon": "shield-check",
-                      "library": "lucide",
-                      "fill": "#A6D9BE"
-                    },
-                    {
-                      "type": "text",
-                      "id": "xqLWZ",
-                      "name": "8 blocked",
-                      "fill": "#C2DCD4",
-                      "content": "8 blocked",
-                      "lineHeight": 1.4,
-                      "fontFamily": "$type-browser-ui",
-                      "fontSize": 12,
-                      "fontWeight": "500"
-                    }
-                  ]
                 }
               ]
             },
@@ -40585,6 +38368,1871 @@
           "fontFamily": "$type-ui",
           "fontSize": 16,
           "fontWeight": "normal"
+        }
+      ]
+    },
+    {
+      "type": "browser",
+      "id": "rrIXL",
+      "x": -1393,
+      "y": -5866,
+      "name": "Pill / Idle collapse · live loop",
+      "width": 1440,
+      "height": 900,
+      "url": "http://localhost:8765/pill-motion.html"
+    },
+    {
+      "type": "frame",
+      "id": "NjKsj",
+      "x": 122,
+      "y": -5866,
+      "name": "Pill / Tape · Pull to rewind",
+      "clip": true,
+      "width": 1440,
+      "height": 900,
+      "fill": "#f5f2e9ff",
+      "cornerRadius": 24,
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "wLYe2",
+          "name": "Edge-to-edge web content",
+          "opacity": 0.22,
+          "clip": true,
+          "width": "fill_container",
+          "height": "fill_container",
+          "fill": "#f5f2e9ff",
+          "layout": "vertical",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "UeIRN",
+              "name": "Website navigation",
+              "clip": true,
+              "width": "fill_container",
+              "height": 90,
+              "gap": 24,
+              "padding": [
+                0,
+                48
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CyOJf",
+                  "name": "Publication",
+                  "clip": true,
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "V24B6w",
+                      "name": "Icon/book-open",
+                      "clip": true,
+                      "width": 22,
+                      "height": 22,
+                      "fill": {
+                        "type": "color",
+                        "color": "#ffffffff",
+                        "enabled": false
+                      },
+                      "layout": "none",
+                      "children": [
+                        {
+                          "type": "path",
+                          "id": "ujKnr",
+                          "x": 11,
+                          "y": 4.5833330154418945,
+                          "name": "Vector",
+                          "geometry": "M0 0l0 16",
+                          "width": 0,
+                          "height": 14.666666030883789,
+                          "stroke": "#abafa4ff",
+                          "strokeWidth": 2,
+                          "strokeLinejoin": "round",
+                          "strokeLinecap": "round"
+                        },
+                        {
+                          "type": "path",
+                          "id": "iefJb",
+                          "x": 1.8333332538604736,
+                          "y": 2.75,
+                          "name": "Vector",
+                          "geometry": "M18.001 16c0.53026-0.00027 1.03871-0.2111 1.41357-0.58614 0.37486-0.37504 0.58543-0.8836 0.58543-1.41386l0-12c0-0.53026-0.21057-1.03882-0.58543-1.41386-0.37486-0.37504-0.88331-0.58587-1.41357-0.58614l-4.001 0.002c-0.77606-0.00023-1.54151 0.18018-2.23578 0.52697-0.69426 0.34679-1.29828 0.85042-1.76422 1.47103-0.46574-0.62098-1.06966-1.125-1.76393-1.47214-0.69428-0.34714-1.45984-0.52786-2.23607-0.52786l-4 0c-0.53043 0-1.03914 0.21071-1.41421 0.58579-0.37507 0.37507-0.58579 0.88378-0.58579 1.41421l0 12c0 0.53026 0.21058 1.03882 0.58543 1.41386 0.37486 0.37504 0.88331 0.58587 1.41357 0.58614l4.001 0c0.77623 0 1.54179 0.18072 2.23607 0.52786 0.69428 0.34714 1.2982 0.85115 1.76393 1.47214 0.46574-0.62098 1.06965-1.125 1.76393-1.47214 0.69428-0.34714 1.45984-0.52786 2.23607-0.52786l4.001 0z",
+                          "width": 18.333332061767578,
+                          "height": 16.5,
+                          "stroke": "#abafa4ff",
+                          "strokeWidth": 2,
+                          "strokeLinejoin": "round",
+                          "strokeLinecap": "round"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "l3DJk2",
+                      "name": "fieldnotes",
+                      "fill": "#252c27ff",
+                      "content": "fieldnotes",
+                      "lineHeight": 1.399999976158142,
+                      "fontFamily": "$type-editorial",
+                      "fontSize": 27,
+                      "fontWeight": "normal",
+                      "letterSpacing": -0.4
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "TKChj",
+                  "name": "Journal",
+                  "fill": "#252c27ff",
+                  "content": "Journal",
+                  "lineHeight": 1.399999976158142,
+                  "fontFamily": "$type-ui",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "bnw5W",
+                  "name": "Collections",
+                  "fill": "#72796fff",
+                  "content": "Collections",
+                  "lineHeight": 1.399999976158142,
+                  "fontFamily": "$type-ui",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "text",
+                  "id": "L8XWj1",
+                  "name": "About",
+                  "fill": "#72796fff",
+                  "content": "About",
+                  "lineHeight": 1.399999976158142,
+                  "fontFamily": "$type-ui",
+                  "fontSize": 13,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "Qds39",
+                  "name": "Subscribe",
+                  "clip": true,
+                  "fill": "#252c27ff",
+                  "cornerRadius": 24,
+                  "gap": 8,
+                  "padding": [
+                    8,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "BiHOi",
+                      "name": "Subscribe",
+                      "fill": "#f5f2e9ff",
+                      "content": "Subscribe",
+                      "lineHeight": 1.399999976158142,
+                      "fontFamily": "$type-ui",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "E2M061",
+              "name": "Rectangle",
+              "fill": "#dddcd2ff",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "P5SY1",
+              "name": "Article",
+              "clip": true,
+              "width": 880,
+              "layout": "vertical",
+              "gap": 20,
+              "padding": [
+                24,
+                0,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "k86gLS",
+                  "name": "Article metadata",
+                  "clip": true,
+                  "gap": 16,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "T4kEQ5",
+                      "name": "ESSAYS / SLOW LIVING",
+                      "fill": "#72796fff",
+                      "content": "ESSAYS / SLOW LIVING",
+                      "lineHeight": 1.399999976158142,
+                      "fontFamily": "$type-mono",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "KRIXg",
+                      "name": "Rectangle",
+                      "fill": "#dddcd2ff",
+                      "width": 40,
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "xt7lU",
+                      "name": "08 MIN READ",
+                      "fill": "#72796fff",
+                      "content": "08 MIN READ",
+                      "lineHeight": 1.399999976158142,
+                      "fontFamily": "$type-mono",
+                      "fontSize": 10,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "LUS2n",
+                  "name": "The art of\npaying attention.",
+                  "fill": "#252c27ff",
+                  "content": "Leave a little\nunfinished.",
+                  "lineHeight": 0.98,
+                  "fontFamily": "$type-editorial",
+                  "fontSize": 68,
+                  "fontWeight": "normal",
+                  "letterSpacing": -1.2
+                },
+                {
+                  "type": "text",
+                  "id": "y6Epo",
+                  "name": "On noticing more, doing less, and finding your way back",
+                  "fill": "#72796fff",
+                  "content": "Not every open end is a loose end.\nOn the pleasure of coming back to something.",
+                  "lineHeight": 1.399999976158142,
+                  "fontFamily": "$type-ui",
+                  "fontSize": 18,
+                  "fontWeight": "normal"
+                },
+                {
+                  "type": "frame",
+                  "id": "i1Prm3",
+                  "name": "Byline",
+                  "clip": true,
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "J3H0y1",
+                      "name": "Author",
+                      "clip": true,
+                      "width": 30,
+                      "height": 30,
+                      "fill": "#547364ff",
+                      "cornerRadius": 16,
+                      "gap": 8,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "GvxbF",
+                          "name": "EM",
+                          "fill": "#f5f2e9ff",
+                          "content": "EM",
+                          "lineHeight": 1.399999976158142,
+                          "fontFamily": "$type-ui",
+                          "fontSize": 10,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "aIuAl",
+                      "name": "Elliot Morgan",
+                      "fill": "#252c27ff",
+                      "content": "Elliot Morgan",
+                      "lineHeight": 1.399999976158142,
+                      "fontFamily": "$type-ui",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    },
+                    {
+                      "type": "text",
+                      "id": "v40drS",
+                      "name": "·   Fieldnotes, issue 028",
+                      "fill": "#72796fff",
+                      "content": "·   Fieldnotes, issue 028",
+                      "lineHeight": 1.399999976158142,
+                      "fontFamily": "$type-ui",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PcyBW",
+                  "name": "Editorial/Landscape",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": 270,
+                  "fill": {
+                    "type": "color",
+                    "color": "#ffffffff",
+                    "enabled": false
+                  },
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "eVTOW",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Vector",
+                      "geometry": "M14 0l852 0c7.73199 0 14 6.26801 14 14l0 242c0 7.73199-6.26801 14-14 14l-852 0c-7.73199 0-14-6.26801-14-14l0-242c0-7.73199 6.26801-14 14-14z",
+                      "fill": "#d9d9b9ff",
+                      "width": 880,
+                      "height": 270
+                    },
+                    {
+                      "type": "path",
+                      "id": "V4shDM",
+                      "x": 593,
+                      "y": 36,
+                      "name": "Vector",
+                      "geometry": "M114 57c0 31.48023-25.51977 57-57 57-31.48023 0-57-25.51977-57-57 0-31.48023 25.51977-57 57-57 31.48023 0 57 25.51977 57 57z",
+                      "fill": "#c49a16ff",
+                      "width": 114,
+                      "height": 114
+                    },
+                    {
+                      "type": "path",
+                      "id": "STHKE",
+                      "x": 0,
+                      "y": 97,
+                      "name": "Vector",
+                      "geometry": "M0 80l108-76 149 106 163-110 143 91 178-53 139 71 0 64-880 0 0-93z",
+                      "fill": "#98a794ff",
+                      "width": 880,
+                      "height": 173
+                    },
+                    {
+                      "type": "path",
+                      "id": "i5uFcb",
+                      "x": 0,
+                      "y": 136,
+                      "name": "Vector",
+                      "geometry": "M0 84l155-45 150 49 205-88 201 92 169-60 0 102-880 0 0-50z",
+                      "fill": "#587265ff",
+                      "width": 880,
+                      "height": 134
+                    },
+                    {
+                      "type": "path",
+                      "id": "lWyNT",
+                      "x": 0,
+                      "y": 207,
+                      "name": "Vector",
+                      "geometry": "M0 56l183-39 134 34 260-51 303 44 0 19-880 0 0-7z",
+                      "fill": "#2f4d42ff",
+                      "width": 880,
+                      "height": 63
+                    },
+                    {
+                      "type": "path",
+                      "id": "n451Q",
+                      "x": 414,
+                      "y": 218,
+                      "name": "Vector",
+                      "geometry": "M0 52l70-32 47-11 34-9",
+                      "width": 151,
+                      "height": 52,
+                      "stroke": "#ddd7b4ff",
+                      "strokeWidth": 5,
+                      "strokeLinecap": "round"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "v5rBK5",
+                  "name": "Reading text",
+                  "clip": true,
+                  "width": "fill_container",
+                  "gap": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ztl06",
+                      "name": "Text column",
+                      "clip": true,
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "r7gHn",
+                          "name": "A quieter kind of discovery",
+                          "fill": "#252c27ff",
+                          "content": "A quieter kind of discovery",
+                          "lineHeight": 1.1,
+                          "fontFamily": "$type-editorial",
+                          "fontSize": 28,
+                          "fontWeight": "normal",
+                          "letterSpacing": -0.2
+                        },
+                        {
+                          "type": "text",
+                          "id": "yaLFo",
+                          "name": "There is a particular kind of clarity that comes when w",
+                          "fill": "#72796fff",
+                          "content": "There is a particular kind of clarity that comes when we stop\ntrying to take everything in. A walk without a destination.\nA page read slowly. A little room to think.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$type-ui",
+                          "fontSize": 15,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ouvsr",
+                      "name": "Margin note",
+                      "clip": true,
+                      "width": 190,
+                      "layout": "vertical",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "ykAk5",
+                          "name": "IN THIS ESSAY",
+                          "fill": "#72796fff",
+                          "content": "IN THIS ESSAY",
+                          "lineHeight": 1.399999976158142,
+                          "fontFamily": "$type-mono",
+                          "fontSize": 10,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FWxNe",
+                          "name": "01   Making room",
+                          "fill": "#252c27ff",
+                          "content": "01   Making room",
+                          "lineHeight": 1.399999976158142,
+                          "fontFamily": "$type-ui",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "BeDDl",
+                          "name": "02   Looking closer",
+                          "fill": "#72796fff",
+                          "content": "02   Looking closer",
+                          "lineHeight": 1.399999976158142,
+                          "fontFamily": "$type-ui",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "PHNYp",
+                          "name": "03   Finding a rhythm",
+                          "fill": "#72796fff",
+                          "content": "03   Finding a rhythm",
+                          "lineHeight": 1.399999976158142,
+                          "fontFamily": "$type-ui",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "z7gcFS",
+          "layoutPosition": "absolute",
+          "x": 370,
+          "y": 766,
+          "name": "Unified glass pill · two rows",
+          "enabled": false,
+          "clip": true,
+          "width": 700,
+          "fill": {
+            "type": "shader",
+            "enabled": true,
+            "url": "shaders/pill-liquid-glass.glsl",
+            "uniforms": {
+              "u_radius": 28,
+              "u_density": 0.85,
+              "u_refraction": 7,
+              "u_frost": 3
+            }
+          },
+          "cornerRadius": 28,
+          "stroke": "#DCE8F329",
+          "strokeWidth": 0.5,
+          "strokeAlignment": "inner",
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#11151B50",
+            "offset": {
+              "x": 0,
+              "y": 12
+            },
+            "blur": 28
+          },
+          "layout": "vertical",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "GURDH",
+              "name": "Address row",
+              "width": "fill_container",
+              "height": 60,
+              "gap": 12,
+              "padding": [
+                8,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "gSUxl",
+                  "name": "URL · click to edit",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "V76Miu",
+                      "name": "Secure connection",
+                      "width": 13,
+                      "height": 13,
+                      "icon": "lock-keyhole",
+                      "library": "lucide",
+                      "fill": "#A6D9BE"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DUq3j",
+                      "name": "Domain and path",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "M24K0",
+                          "name": "Domain",
+                          "fill": "#F5F7FA",
+                          "content": "fieldnotes.design",
+                          "lineHeight": 1.4,
+                          "fontFamily": "$type-browser-ui",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "YtBY0",
+                          "name": "Path",
+                          "fill": "#BAC2CE",
+                          "content": "/journal/attention",
+                          "lineHeight": 1.4,
+                          "fontFamily": "$type-browser-ui",
+                          "fontSize": 14,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "FNUqz",
+              "name": "Faint row divider",
+              "fill": "#DCE8F318",
+              "width": "fill_container",
+              "height": 1
+            },
+            {
+              "type": "frame",
+              "id": "m8MwIu",
+              "name": "Status row",
+              "width": "fill_container",
+              "height": 38,
+              "padding": [
+                0,
+                24
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "U08Fqj",
+                  "name": "Current mode · left",
+                  "fill": "#12171C70",
+                  "cornerRadius": 8,
+                  "stroke": "#DCE8F333",
+                  "strokeWidth": 0.5,
+                  "gap": 6,
+                  "padding": [
+                    3,
+                    7
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "LDKq2",
+                      "name": "Keyboard mode",
+                      "fill": "#CDD3DC",
+                      "content": "NORMAL",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$type-browser-ui",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Tan4p",
+                  "name": "Workspace label · Research",
+                  "gap": 6,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "e9snSo",
+                      "name": "Workspace · editorial italic",
+                      "fill": "#E1E6EC",
+                      "content": "Research",
+                      "lineHeight": 1.4,
+                      "fontFamily": "$type-browser-ui",
+                      "fontSize": 12,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Y2XJB",
+          "layoutPosition": "absolute",
+          "x": 48,
+          "y": 126,
+          "name": "Tape / Interaction guide",
+          "width": 196,
+          "layout": "vertical",
+          "gap": 18,
+          "children": [
+            {
+              "type": "text",
+              "id": "rIHUy",
+              "name": "Iteration label",
+              "fill": "#1b2025",
+              "content": "02 / TAPE",
+              "fontFamily": "IBM Plex Mono",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "VB3Qu",
+              "name": "Concept title",
+              "fill": "#1b2025",
+              "content": "Your mode.\nWith a memory.",
+              "lineHeight": 0.98,
+              "fontFamily": "Instrument Serif",
+              "fontSize": 34,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "x4Sjoz",
+              "name": "Gesture instructions",
+              "fill": "#1b2025",
+              "content": "Pull NORMAL upward.\nOne stop per page.\nRelease to return.",
+              "lineHeight": 1.6,
+              "fontFamily": "IBM Plex Mono",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "m0MtPX",
+          "layoutPosition": "absolute",
+          "x": 597,
+          "y": 490,
+          "name": "History / Retractable measuring tape",
+          "width": 246,
+          "height": 370,
+          "fill": "#F3F4F1",
+          "stroke": "#1B2025",
+          "strokeWidth": {
+            "right": 1,
+            "left": 1
+          },
+          "effect": {
+            "type": "shadow",
+            "shadowType": "outer",
+            "color": "#11151B12",
+            "offset": {
+              "x": 10,
+              "y": 0
+            },
+            "blur": 28
+          },
+          "children": [
+            {
+              "type": "frame",
+              "id": "X1AHX",
+              "name": "Ruler / Left ticks",
+              "width": 12,
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 7,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "XfDeI",
+                  "name": "Ruler tick 0",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "AfSof",
+                  "name": "Ruler tick 1",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "IGrSK",
+                  "name": "Ruler tick 2",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "JtlZc",
+                  "name": "Ruler tick 3",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "L0qGKs",
+                  "name": "Ruler tick 4",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Cj4fE",
+                  "name": "Ruler tick 5",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "kAKIM",
+                  "name": "Ruler tick 6",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Tdjv4",
+                  "name": "Ruler tick 7",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "MXy93",
+                  "name": "Ruler tick 8",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "A0jMJ",
+                  "name": "Ruler tick 9",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "l715GX",
+                  "name": "Ruler tick 10",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "riQEJ",
+                  "name": "Ruler tick 11",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "pQIlh",
+                  "name": "Ruler tick 12",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "v6OzUs",
+                  "name": "Ruler tick 13",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ZGF8A",
+                  "name": "Ruler tick 14",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Y7xy5t",
+                  "name": "Ruler tick 15",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "mtjfp",
+                  "name": "Ruler tick 16",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "akt31",
+                  "name": "Ruler tick 17",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "HYJYF",
+                  "name": "Ruler tick 18",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "bYfE6",
+                  "name": "Ruler tick 19",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "v1KoW",
+                  "name": "Ruler tick 20",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "JNDS5",
+                  "name": "Ruler tick 21",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "z21LS5",
+                  "name": "Ruler tick 22",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ax5p2",
+                  "name": "Ruler tick 23",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "YH9oR",
+                  "name": "Ruler tick 24",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "d0QWIT",
+                  "name": "Ruler tick 25",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "rJLIC",
+                  "name": "Ruler tick 26",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "bAoVd",
+                  "name": "Ruler tick 27",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "uAJeP",
+                  "name": "Ruler tick 28",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "O0xoV",
+                  "name": "Ruler tick 29",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "zFqQz",
+                  "name": "Ruler tick 30",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "zUVPD",
+                  "name": "Ruler tick 31",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "It8jJ",
+                  "name": "Ruler tick 32",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "E2Qg25",
+                  "name": "Ruler tick 33",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ZNMPK",
+                  "name": "Ruler tick 34",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "T6EPL",
+                  "name": "Ruler tick 35",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "d2SMqJ",
+                  "name": "Ruler tick 36",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Lpr6s",
+                  "name": "Ruler tick 37",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "pIudi",
+                  "name": "Ruler tick 38",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "dT1bm",
+                  "name": "Ruler tick 39",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "RIShN",
+                  "name": "Ruler tick 40",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "RAGZv",
+                  "name": "Ruler tick 41",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "WlE5r",
+                  "name": "Ruler tick 42",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "C400KH",
+                  "name": "Ruler tick 43",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "cSiOS",
+                  "name": "Ruler tick 44",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "tDO4w",
+                  "name": "Ruler tick 45",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "zRjWZ",
+                  "name": "Ruler tick 46",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "aDEYq",
+              "name": "History / Page stops",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                18,
+                9,
+                0,
+                9
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "AaC8E",
+                  "name": "History stop / Leave it unfinished",
+                  "width": "fill_container",
+                  "height": 88,
+                  "stroke": "#1B2025",
+                  "strokeWidth": {
+                    "top": 2
+                  },
+                  "gap": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "MCMsO",
+                      "name": "Page offset",
+                      "fill": "#101416",
+                      "content": "03",
+                      "fontFamily": "Inter",
+                      "fontSize": 34,
+                      "fontWeight": "650",
+                      "letterSpacing": -2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "imVG0",
+                      "name": "Page identity",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 5,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "qFhTO",
+                          "name": "Visited time",
+                          "fill": "#60686C",
+                          "content": "12 MIN AGO",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 8,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "P1bBgS",
+                          "name": "Page title",
+                          "fill": "#101416",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Leave it unfinished",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pFreq",
+                  "name": "History stop / A slower internet",
+                  "width": "fill_container",
+                  "height": 88,
+                  "stroke": "#A8AEAF",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "gap": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "c0GRE",
+                      "name": "Page offset",
+                      "fill": "#60686C",
+                      "content": "02",
+                      "fontFamily": "Inter",
+                      "fontSize": 34,
+                      "letterSpacing": -2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "jAUgQ",
+                      "name": "Page identity",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 5,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Epiky",
+                          "name": "Visited time",
+                          "fill": "#60686C",
+                          "content": "7 MIN AGO",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 8,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "X4vQ9w",
+                          "name": "Page title",
+                          "fill": "#60686C",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "A slower internet",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZFN5f",
+                  "name": "History stop / The quiet interface",
+                  "width": "fill_container",
+                  "height": 88,
+                  "stroke": "#A8AEAF",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "gap": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "dBKht",
+                      "name": "Page offset",
+                      "fill": "#60686C",
+                      "content": "01",
+                      "fontFamily": "Inter",
+                      "fontSize": 34,
+                      "letterSpacing": -2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vDKG7",
+                      "name": "Page identity",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 5,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "AxT1r",
+                          "name": "Visited time",
+                          "fill": "#60686C",
+                          "content": "2 MIN AGO",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 8,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "kusPQ",
+                          "name": "Page title",
+                          "fill": "#60686C",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "The quiet interface",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "rwbXt",
+                  "name": "History stop / Paying attention",
+                  "width": "fill_container",
+                  "height": 88,
+                  "stroke": "#A8AEAF",
+                  "strokeWidth": {
+                    "top": 1
+                  },
+                  "gap": 14,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vMWpt",
+                      "name": "Page offset",
+                      "fill": "#60686C",
+                      "content": "00",
+                      "fontFamily": "Inter",
+                      "fontSize": 34,
+                      "letterSpacing": -2
+                    },
+                    {
+                      "type": "frame",
+                      "id": "j7JBgX",
+                      "name": "Page identity",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 5,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "Nt6q2",
+                          "name": "Visited time",
+                          "fill": "#60686C",
+                          "content": "NOW",
+                          "fontFamily": "IBM Plex Mono",
+                          "fontSize": 8,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Wv1LI",
+                          "name": "Page title",
+                          "fill": "#60686C",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Paying attention",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "Wc2lZ",
+              "name": "Ruler / Right ticks",
+              "width": 12,
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 7,
+              "children": [
+                {
+                  "type": "rectangle",
+                  "id": "yNVK8",
+                  "name": "Ruler tick 0",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "cMgBM",
+                  "name": "Ruler tick 1",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "pt2kU",
+                  "name": "Ruler tick 2",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "LvlUQ",
+                  "name": "Ruler tick 3",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "FcclY",
+                  "name": "Ruler tick 4",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "l7zPv",
+                  "name": "Ruler tick 5",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "d5mcrt",
+                  "name": "Ruler tick 6",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "wcFiJ",
+                  "name": "Ruler tick 7",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "bXyl0",
+                  "name": "Ruler tick 8",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "e4wNU",
+                  "name": "Ruler tick 9",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "cId6e",
+                  "name": "Ruler tick 10",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "z27fZ6",
+                  "name": "Ruler tick 11",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "n6vLQq",
+                  "name": "Ruler tick 12",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "U503j0",
+                  "name": "Ruler tick 13",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "S4csC",
+                  "name": "Ruler tick 14",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "web6g",
+                  "name": "Ruler tick 15",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "c1S4x",
+                  "name": "Ruler tick 16",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "cP71K",
+                  "name": "Ruler tick 17",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Lcf1Y",
+                  "name": "Ruler tick 18",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Z5jpXk",
+                  "name": "Ruler tick 19",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "x23pz",
+                  "name": "Ruler tick 20",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ytEVI",
+                  "name": "Ruler tick 21",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "L8R43",
+                  "name": "Ruler tick 22",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "vSsNe",
+                  "name": "Ruler tick 23",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "NWb7f",
+                  "name": "Ruler tick 24",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "QO30W",
+                  "name": "Ruler tick 25",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "CWymp",
+                  "name": "Ruler tick 26",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "pQ0fj",
+                  "name": "Ruler tick 27",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "whFE1",
+                  "name": "Ruler tick 28",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "z3wQn",
+                  "name": "Ruler tick 29",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "zLGSF",
+                  "name": "Ruler tick 30",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "WZWDf",
+                  "name": "Ruler tick 31",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Eb4MY",
+                  "name": "Ruler tick 32",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "ByViL",
+                  "name": "Ruler tick 33",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "Ukme3",
+                  "name": "Ruler tick 34",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "CQhPS",
+                  "name": "Ruler tick 35",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "HY6Nf",
+                  "name": "Ruler tick 36",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "z0qYI4",
+                  "name": "Ruler tick 37",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "h1LVit",
+                  "name": "Ruler tick 38",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "IvlEj",
+                  "name": "Ruler tick 39",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "HWPAV",
+                  "name": "Ruler tick 40",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "M38v1J",
+                  "name": "Ruler tick 41",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "cEPyL",
+                  "name": "Ruler tick 42",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "HSInz",
+                  "name": "Ruler tick 43",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "QS05H",
+                  "name": "Ruler tick 44",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "EXxpV",
+                  "name": "Ruler tick 45",
+                  "fill": "#1b2025",
+                  "width": 12,
+                  "height": 1
+                },
+                {
+                  "type": "rectangle",
+                  "id": "lreMX",
+                  "name": "Ruler tick 46",
+                  "fill": "#1b2025",
+                  "width": 6,
+                  "height": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "YKoUo",
+          "layoutPosition": "absolute",
+          "x": 664,
+          "y": 474,
+          "name": "Mode selector / History pull handle",
+          "width": 112,
+          "height": 32,
+          "fill": "#1B2025",
+          "cornerRadius": 4,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "text",
+              "id": "U8Mpbh",
+              "name": "Current mode · no icon",
+              "fill": "#E1E6EC",
+              "content": "NORMAL",
+              "fontFamily": "Inter",
+              "fontSize": 12,
+              "fontWeight": "500"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "mruIc",
+          "layoutPosition": "absolute",
+          "x": 664,
+          "y": 864,
+          "name": "History / Retraction slot",
+          "width": 112,
+          "height": 12,
+          "fill": "#252B30",
+          "cornerRadius": 6
+        },
+        {
+          "type": "frame",
+          "id": "cNlxD",
+          "layoutPosition": "absolute",
+          "x": 871,
+          "y": 643,
+          "name": "History / Release destination",
+          "width": 220,
+          "fill": "#F5F2E9",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": 16,
+          "children": [
+            {
+              "type": "text",
+              "id": "lxqpV",
+              "name": "Selected page offset",
+              "fill": "#1b2025",
+              "content": "03 / PAGES BACK",
+              "fontFamily": "IBM Plex Mono",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            },
+            {
+              "type": "text",
+              "id": "fP3RG",
+              "name": "Return destination",
+              "fill": "#1b2025",
+              "content": "Leave it\nunfinished",
+              "lineHeight": 0.95,
+              "fontFamily": "Instrument Serif",
+              "fontSize": 48,
+              "fontWeight": "normal",
+              "letterSpacing": -1
+            },
+            {
+              "type": "text",
+              "id": "uNIBI",
+              "name": "Release instructions",
+              "fill": "#1b2025",
+              "content": "End of this trail.\nRelease here to return.",
+              "lineHeight": 1.6,
+              "fontFamily": "IBM Plex Mono",
+              "fontSize": 10,
+              "fontWeight": "normal"
+            }
+          ]
         }
       ]
     }
