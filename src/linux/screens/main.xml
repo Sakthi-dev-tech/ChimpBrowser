@@ -32,16 +32,38 @@
                         <child>
                             <object class="GtkLabel">
                                 <property name="label">fieldnotes.design/journal/attention</property>
+                                <property name="xalign">0</property>
+                                <property name="ellipsize">end</property>
+                                <style>
+                                    <class name="pill-address"/>
+                                </style>
                             </object>
                         </child>
 
                         <child>
-                            <object class="GtkSeparator"/>
+                            <object class="GtkSeparator" />
                         </child>
 
                         <child>
-                            <object class="GtkLabel">
-                                <property name="label">NORMAL · 12 tabs · Research</property>
+                            <object class="GtkBox">
+                                <style>
+                                    <class name="pill-status"/>
+                                </style>
+                                <child>
+                                    <object class="GtkLabel">
+                                        <property name="label">NORMAL</property>
+                                        <style>
+                                            <class name="pill-mode"/>
+                                        </style>
+                                    </object>
+                                </child>
+                                <child>
+                                    <object class="GtkLabel">
+                                        <property name="label">Research</property>
+                                        <property name="hexpand">true</property>
+                                        <property name="xalign">1</property>
+                                    </object>
+                                </child>
                             </object>
                         </child>
                     </object>
