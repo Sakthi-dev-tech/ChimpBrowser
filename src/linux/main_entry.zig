@@ -15,9 +15,22 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
         return;
     }
 
-    const layout = @embedFile("./screens/main.ui");
-    const builder = adw.gtk_builder_new_from_string(layout, layout.len);
+    const builder = adw.gtk_builder_new_from_file("src/linux/screens/main.xml");
     defer adw.g_object_unref(builder);
+
+    const css = adw.gtk_css_provider_new();
+    defer adw.g_object_unref(css);
+
+    adw.gtk_css_provider_load_from_path(
+        css,
+        "src/linux/screens/styles/main.css"
+        );
+
+    adw.gtk_style_context_add_provider_for_display(
+        adw.gdk_display_get_default().?,
+        @ptrCast(css),
+        adw.GTK_STYLE_PROVIDER_PRIORITY_APPLICATION
+        );
 
     const client: *Client = @ptrCast(@alignCast(data.?));
 

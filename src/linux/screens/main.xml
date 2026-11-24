@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+    <object class="GtkApplicationWindow" id="main_window">
+        <property name="title">Chimp Browser</property>
+        <property name="default-width">600</property>
+        <property name="default-height">400</property>
+
+        <property name="child">
+            <object class="GtkOverlay">
+                <property name="child">
+                    <object class="GtkDrawingArea" id="browser_view">
+                        <property name="hexpand">true</property>
+                        <property name="vexpand">true</property>
+                        <property name="focusable">true</property>
+                    </object>
+                </property>
+
+                <child type="overlay">
+                    <object class="GtkBox" id="pill">
+                        <property name="orientation">vertical</property>
+                        <property name="halign">center</property>
+                        <property name="valign">end</property>
+
+                        <!-- TODO: Figure out how to not hard code these numbers later -->
+                        <property name="width-request">500</property>
+                        <property name="margin-bottom">35</property>
+
+                        <style>
+                            <class name="pill-style"/>
+                        </style>
+
+                        <child>
+                            <object class="GtkLabel">
+                                <property name="label">fieldnotes.design/journal/attention</property>
+                            </object>
+                        </child>
+
+                        <child>
+                            <object class="GtkSeparator"/>
+                        </child>
+
+                        <child>
+                            <object class="GtkLabel">
+                                <property name="label">NORMAL · 12 tabs · Research</property>
+                            </object>
+                        </child>
+                    </object>
+                </child>
+            </object>
+        </property>
+    </object>
+</interface>
