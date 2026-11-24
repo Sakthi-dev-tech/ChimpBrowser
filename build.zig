@@ -77,6 +77,16 @@ pub fn build(b: *std.Build) void {
 
     b.installArtifact(exe);
 
+    // CEF loads runtime data and helper libraries beside the executable.
+    for ([_][]const u8{ "Release", "Resources" }) |directory| {
+        const runtime_files = b.addInstallDirectory(.{
+            .source_dir = .{ .cwd_relative = b.pathJoin(&.{ cef_root, directory }) },
+            .install_dir = .bin,
+            .install_subdir = "",
+        });
+        b.getInstallStep().dependOn(&runtime_files.step);
+    }
+
     const run_step = b.step("run", "Run the app");
     const run_cmd = b.addRunArtifact(exe);
     run_step.dependOn(&run_cmd.step);
