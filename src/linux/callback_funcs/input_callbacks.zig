@@ -8,30 +8,9 @@ const Client = @import("../../core/constants.zig").Client;
 // Mouse Click Events 
 // ========================================
 
-fn forward_click(
-    gesture: *adw.GtkGestureClick,
-    count: c_int,
-    x: f64,
-    y: f64,
-    data: adw.gpointer,
-    mouse_up: bool
-    ) void {
-    const client: *Client = @ptrCast(@alignCast(data.?));
-    const browser = client.browser orelse return;
-
-    const button = adw.gtk_gesture_single_get_current_button(
-        @ptrCast(gesture)
-        );
-
-    const cef_button: cef.cef_mouse_button_type_t = switch (button) {
-        1 => cef.MBT_LEFT,
-        2 => cef.MBT_MIDDLE,
-        3 => cef.MBT_RIGHT,
-        else => return
-    };
-
+fn get_mouse_event_modifier(controller: ?*adw.GtkEventController, button: u32, mouse_up: bool) u32 {
     const state = adw.gtk_event_controller_get_current_event_state(
-        @ptrCast(gesture)
+        @ptrCast(controller)
         );
 
     var modifiers: u32 = 0;
@@ -62,6 +41,33 @@ fn forward_click(
     } else {
         modifiers |= button_flag;
     }
+
+    return modifiers;
+}
+
+fn forward_click(
+    gesture: *adw.GtkGestureClick,
+    count: c_int,
+    x: f64,
+    y: f64,
+    data: adw.gpointer,
+    mouse_up: bool
+    ) void {
+    const client: *Client = @ptrCast(@alignCast(data.?));
+    const browser = client.browser orelse return;
+
+    const button = adw.gtk_gesture_single_get_current_button(
+        @ptrCast(gesture)
+        );
+
+    const cef_button: cef.cef_mouse_button_type_t = switch (button) {
+        1 => cef.MBT_LEFT,
+        2 => cef.MBT_MIDDLE,
+        3 => cef.MBT_RIGHT,
+        else => return
+    };
+
+    const modifiers = get_mouse_event_modifier(@ptrCast(gesture), button, mouse_up);
 
     var event = std.mem.zeroes(cef.cef_mouse_event_t);
     event.x = @intFromFloat(@floor(x));
@@ -128,9 +134,12 @@ pub fn mouse_scrolled(
     _: *adw.GtkEventControllerScroll,
     dx: f64,
     dy: f64,
-    _: adw.gpointer
+    data: adw.gpointer
     ) callconv(.c) adw.gboolean {
     // Forward to CEF here
+    const client: *Client = @ptrCast(@alignCast(data.?));
+    defer _ = client;
+
     std.debug.print("Scroll detected => dx = {d}, dy = {d}\n", .{dx, dy});
     return 1; //  Event handled
 }
