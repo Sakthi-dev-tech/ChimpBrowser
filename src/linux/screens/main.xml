@@ -50,9 +50,9 @@
                                 </style>
                                 <child>
                                     <object class="GtkImage">
-                                        <property name="icon-name">preferences-system-symbolic</property>
+                                        <property name="icon-name">channel-secure-symbolic</property>
                                         <property name="pixel-size">16</property>
-                                        <property name="tooltip-text">Site controls (placeholder)</property>
+                                        <property name="tooltip-text">Secure connection (placeholder)</property>
                                     </object>
                                 </child>
                                 <child>
