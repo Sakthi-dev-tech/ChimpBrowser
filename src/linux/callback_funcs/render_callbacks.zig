@@ -1,6 +1,7 @@
 const Browser = @import("../../core/cef/browser.zig");
 const Client = @import("../../core/constants.zig").Client;
 
+const assert = @import("std").debug.assert;
 const adw = @import("adw");
 const cef = @import("cef");
 
@@ -35,6 +36,10 @@ pub fn draw_browser(
    const stride: usize = @intCast(adw.cairo_image_surface_get_stride(surface));
    const row_bytes: usize = @as(usize, @intCast(client.pixel_width)) * 4;
    const height: usize = @intCast(client.pixel_height);
+
+   assert(destination != null);
+   assert(stride >= row_bytes);
+   assert(client.pixels.len == row_bytes * height);
 
    for (0..height) |row| {
     const source_offset = row * row_bytes;

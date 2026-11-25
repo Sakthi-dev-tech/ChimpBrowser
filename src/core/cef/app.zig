@@ -1,5 +1,6 @@
 const std = @import("std");
 const cef = @import("cef");
+const assert = @import("std").debug.assert;
 
 const App = @import("../constants.zig").App;
 
@@ -68,12 +69,15 @@ fn owner(base: [*c]cef.cef_base_ref_counted_t) *App {
 }
 
 fn add_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) void {
-   _ = owner(base).ref_count.fetchAdd(1, .monotonic);
+   const previous = owner(base).ref_count.fetchAdd(1, .monotonic);
+   assert(previous > 0 and previous < std.math.maxInt(u32));
 }
 
 fn release(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
    const app = owner(base);
-   if (app.ref_count.fetchSub(1, .acq_rel) == 1) {
+   const previous = app.ref_count.fetchSub(1, .acq_rel);
+   assert(previous > 0);
+   if (previous == 1) {
        const allocator = app.allocator;
        allocator.destroy(app);
        return 1;

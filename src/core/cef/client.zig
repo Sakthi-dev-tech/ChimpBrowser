@@ -1,6 +1,7 @@
 const std = @import("std");
 const cef = @import("cef");
 const adw = @import("adw");
+const assert = @import("std").debug.assert;
 
 const Client = @import("../constants.zig").Client;
 
@@ -54,13 +55,16 @@ fn owner(base: [*c]cef.cef_base_ref_counted_t) *Client {
 }
 
 fn add_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) void {
-    _ = owner(base).ref_count.fetchAdd(1, .monotonic);
+    const previous = owner(base).ref_count.fetchAdd(1, .monotonic);
+    assert(previous > 0 and previous < std.math.maxInt(u32));
 }
 
 fn release(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
     const client = owner(base);
 
-    if (client.ref_count.fetchSub(1, .acq_rel) == 1) {
+    const previous = client.ref_count.fetchSub(1, .acq_rel);
+    assert(previous > 0);
+    if (previous == 1) {
         const allocator = client.allocator;
         allocator.free(client.pixels);
         allocator.destroy(client);
@@ -231,6 +235,9 @@ fn on_after_created(
     const client = lifespan_owner(handler);
     const browser: *cef.cef_browser_t = browser_ptr;
 
+    assert(client.browser == null);
+    assert(client.browser_creation_pending);
+
     // Adopt the reference transferred by CEF; on_before_close releases it.
     client.browser = browser;
 
@@ -261,6 +268,9 @@ fn on_before_close (
     const handler: *cef.cef_life_span_handler_t = self;
 
     const client = lifespan_owner(handler);
+    assert(client.browser != null);
+    assert(client.browser == browser_arg);
+    assert(!client.browser_creation_pending);
     if (client.browser) |browser| {
         client.browser = null;
         _ = browser.base.release.?(&browser.base);
@@ -349,7 +359,7 @@ test "browser callback references are consumed including skipped frames" {
             const base_ptr: *cef.cef_base_ref_counted_t = base;
             const browser: *cef.cef_browser_t = @fieldParentPtr("base", base_ptr);
             const self: *@This() = @fieldParentPtr("browser", browser);
-            std.debug.assert(self.references > 0);
+            assert(self.references > 0);
             self.references -= 1;
             return @intFromBool(self.references == 0);
         }
@@ -360,7 +370,9 @@ test "browser callback references are consumed including skipped frames" {
     const client = try create_client(std.testing.allocator);
     defer _ = client.client.base.release.?(&client.client.base);
 
+    client.browser_creation_pending = true;
     on_after_created(&client.lifespan_handler, &mock.browser);
+    try std.testing.expect(!client.browser_creation_pending);
     try std.testing.expect(client.browser == &mock.browser);
     try std.testing.expectEqual(@as(usize, 5), mock.references);
 
