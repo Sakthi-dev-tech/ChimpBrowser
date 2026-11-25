@@ -17,12 +17,15 @@
 
                 <child type="overlay">
                     <object class="GtkBox" id="pill">
-                        <property name="orientation">vertical</property>
+                        <property name="orientation">horizontal</property>
+                        <property name="spacing">12</property>
                         <property name="halign">center</property>
                         <property name="valign">end</property>
 
-                        <!-- TODO: Figure out how to not hard code these numbers later -->
                         <property name="width-request">500</property>
+                        <property name="height-request">40</property>
+                        <property name="margin-start">24</property>
+                        <property name="margin-end">24</property>
                         <property name="margin-bottom">35</property>
 
                         <style>
@@ -30,21 +33,32 @@
                         </style>
 
                         <child>
+                            <object class="GtkLabel">
+                                <property name="label">NORMAL</property>
+                                <style>
+                                    <class name="pill-mode"/>
+                                </style>
+                            </object>
+                        </child>
+
+                        <child>
                             <object class="GtkBox">
-                                <property name="spacing">8</property>
+                                <property name="spacing">12</property>
+                                <property name="hexpand">true</property>
                                 <style>
                                     <class name="pill-address"/>
                                 </style>
                                 <child>
                                     <object class="GtkImage">
-                                        <property name="icon-name">channel-secure-symbolic</property>
-                                        <property name="pixel-size">14</property>
-                                        <property name="tooltip-text">Connection security (placeholder)</property>
+                                        <property name="icon-name">preferences-system-symbolic</property>
+                                        <property name="pixel-size">16</property>
+                                        <property name="tooltip-text">Site controls (placeholder)</property>
                                     </object>
                                 </child>
                                 <child>
                                     <object class="GtkLabel">
-                                        <property name="label">fieldnotes.design/journal/attention</property>
+                                        <property name="use-markup">true</property>
+                                        <property name="label">&lt;span weight="medium" foreground="#F1F1F0"&gt;fieldnotes.design&lt;/span&gt;&lt;span foreground="#9D9D9C"&gt;/journal/attention&lt;/span&gt;</property>
                                         <property name="xalign">0</property>
                                         <property name="hexpand">true</property>
                                         <property name="ellipsize">end</property>
@@ -54,36 +68,21 @@
                         </child>
 
                         <child>
-                            <object class="GtkSeparator" />
+                            <object class="GtkSeparator">
+                                <property name="orientation">vertical</property>
+                                <property name="height-request">20</property>
+                                <property name="valign">center</property>
+                            </object>
                         </child>
 
                         <child>
-                            <object class="GtkBox">
+                            <object class="GtkLabel">
+                                <property name="label">1</property>
+                                <property name="valign">center</property>
+                                <property name="tooltip-text">1 tab (placeholder)</property>
                                 <style>
-                                    <class name="pill-status"/>
+                                    <class name="pill-tabs"/>
                                 </style>
-                                <child>
-                                    <object class="GtkLabel">
-                                        <property name="label">NORMAL</property>
-                                        <style>
-                                            <class name="pill-mode"/>
-                                        </style>
-                                    </object>
-                                </child>
-                                <child>
-                                    <object class="GtkLabel">
-                                        <property name="label">1</property>
-                                        <property name="xalign">0.5</property>
-                                        <property name="yalign">0.5</property>
-                                        <property name="hexpand">true</property>
-                                        <property name="halign">end</property>
-                                        <property name="valign">center</property>
-                                        <property name="tooltip-text">1 tab (placeholder)</property>
-                                        <style>
-                                            <class name="pill-tabs"/>
-                                        </style>
-                                    </object>
-                                </child>
                             </object>
                         </child>
                     </object>
