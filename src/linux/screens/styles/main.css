@@ -32,6 +32,16 @@
     font-size: 11px;
 }
 
+.pill-tabs {
+    min-width: 16px;
+    min-height: 16px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 10px;
+    font-weight: normal;
+}
+
 .pill-mode {
     padding: 3px 8px;
     border-radius: 6px;
