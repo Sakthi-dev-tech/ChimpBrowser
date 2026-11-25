@@ -119,3 +119,19 @@ pub fn mouse_released(
         true
         );
 }
+
+// ========================================
+// Mouse Scroll Event 
+// ========================================
+
+pub fn mouse_scrolled(
+    _: *adw.GtkEventControllerScroll,
+    dx: f64,
+    dy: f64,
+    _: adw.gpointer
+    ) callconv(.c) adw.gboolean {
+    // Forward to CEF here
+    std.debug.print("Scroll detected => dx = {d}, dy = {d}\n", .{dx, dy});
+    return 1; //  Event handled
+}
+

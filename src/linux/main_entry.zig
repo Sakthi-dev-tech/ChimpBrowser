@@ -123,6 +123,24 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
         @ptrCast(browser_view),
         @ptrCast(click),
         );
+
+    const scroll = adw.gtk_event_controller_scroll_new(
+        adw.GTK_EVENT_CONTROLLER_SCROLL_BOTH_AXES
+        );
+
+    _ = adw.g_signal_connect_data(
+        scroll,
+        "scroll",
+        adw.G_CALLBACK(InputCallbacks.mouse_scrolled),
+        client,
+        null,
+        0
+        );
+
+    adw.gtk_widget_add_controller(
+        @ptrCast(browser_view),
+        scroll
+        );
 }
 
 /// Function to run the GTK Application
