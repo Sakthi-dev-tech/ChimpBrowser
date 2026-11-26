@@ -1,168 +1,139 @@
 const std = @import("std");
-const Browser = @import("../core/cef/browser.zig");
-
-const adw = @import("adw");
+const ui = @import("ui");
 const cef = @import("cef");
 
-const RenderCallbacks = @import("callback_funcs/render_callbacks.zig");
-const InputCallbacks = @import("callback_funcs/input_callbacks.zig");
-
+const Browser = @import("../core/cef/browser.zig");
 const Client = @import("../core/constants.zig").Client;
+const Render = @import("callback_funcs/render_callbacks.zig");
+const Input = @import("callback_funcs/input_callbacks.zig");
+const Ui = @import("screens/ui.zig").Ui;
 
-fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
-    if (adw.gtk_application_get_active_window(app)) |window| {
-        adw.gtk_window_present(window);
-        return;
-    }
+const State = struct {
+    dirty: bool = true,
+    closed: bool = false,
+};
 
-    const builder = adw.gtk_builder_new_from_file("src/linux/screens/main.xml");
-    defer adw.g_object_unref(builder);
-
-    const css = adw.gtk_css_provider_new();
-    defer adw.g_object_unref(css);
-
-    adw.gtk_css_provider_load_from_path(
-        css,
-        "src/linux/screens/styles/main.css"
-        );
-
-    adw.gtk_style_context_add_provider_for_display(
-        adw.gdk_display_get_default().?,
-        @ptrCast(css),
-        adw.GTK_STYLE_PROVIDER_PRIORITY_APPLICATION
-        );
-
-    const client: *Client = @ptrCast(@alignCast(data.?));
-
-    client.client.base.add_ref.?(&client.client.base);
-
-    const window: *adw.GtkWindow = @ptrCast(
-        adw.gtk_builder_get_object(builder, "main_window").?,
-    );
-
-    const browser_view: *adw.GtkDrawingArea = @ptrCast(adw.gtk_builder_get_object(builder, "browser_view").?);
-    
-    // ========================================
-    // Browser Callback Functions 
-    // ========================================
-    
-    _ = adw.g_signal_connect_data(
-        browser_view,
-        "resize",
-        adw.G_CALLBACK(RenderCallbacks.resize_browser),
-        client,
-        null,
-        0
-        );
-
-    adw.gtk_drawing_area_set_draw_func(
-        browser_view,
-        RenderCallbacks.draw_browser,
-        data,
-        RenderCallbacks.disconnect_browser_view
-        );
-
-    client.redraw_context = @ptrCast(browser_view);
-    client.request_redraw = RenderCallbacks.request_redraw;
-
-    client.browser_closed_context = @ptrCast(window);
-    client.browser_closed = RenderCallbacks.browser_closed;
-
-    _ = adw.g_signal_connect_data(
-        window,
-        "close-request",
-        adw.G_CALLBACK(RenderCallbacks.close_requested),
-        client,
-        null,
-        0
-    );
-
-    adw.gtk_window_set_application(window, app);
-    adw.gtk_window_present(window);
-
-    client.browser_creation_pending = true;
-    client.close_when_created = false;
-
-    Browser.create_browser(&client.client) catch |err| {
-        client.browser_creation_pending = false;
-        std.debug.print("Browser creation failed: {s}\n", .{@errorName(err)});
-        adw.gtk_window_destroy(window);
-        return;
-    };
-
-    // ========================================
-    // Input Callback Functions 
-    // ========================================
-
-    const click = adw.gtk_gesture_click_new();
-
-    // Zero means listen to every mouse button
-    adw.gtk_gesture_single_set_button(@ptrCast(click), 0);
-
-    _ = adw.g_signal_connect_data(
-        click,
-        "pressed",
-        adw.G_CALLBACK(InputCallbacks.mouse_pressed),
-        client,
-        null,
-        0
-        );
-
-
-    _ = adw.g_signal_connect_data(
-        click,
-        "released",
-        adw.G_CALLBACK(InputCallbacks.mouse_released),
-        client,
-        null,
-        0
-        );
-
-    // Widget takes ownership of the controller
-    adw.gtk_widget_add_controller(
-        @ptrCast(browser_view),
-        @ptrCast(click),
-        );
-
-    const scroll = adw.gtk_event_controller_scroll_new(
-        adw.GTK_EVENT_CONTROLLER_SCROLL_BOTH_AXES
-        );
-
-    _ = adw.g_signal_connect_data(
-        scroll,
-        "scroll",
-        adw.G_CALLBACK(InputCallbacks.mouse_scrolled),
-        client,
-        null,
-        0
-        );
-
-    adw.gtk_widget_add_controller(
-        @ptrCast(browser_view),
-        scroll
-        );
+fn redraw(context: ?*anyopaque) void {
+    const state: *State = @ptrCast(@alignCast(context.?));
+    state.dirty = true;
 }
 
-/// Function to run the GTK Application
+fn closed(context: ?*anyopaque) void {
+    const state: *State = @ptrCast(@alignCast(context.?));
+    state.closed = true;
+}
+
 pub fn run(client: *Client) !void {
-    adw.adw_init();
+    if (!ui.SDL_Init(ui.SDL_INIT_VIDEO)) return error.SdlInitFailed;
+    defer ui.SDL_Quit();
 
-    const app = adw.gtk_application_new("org.adormantsakthi.chimpbrowser", adw.G_APPLICATION_DEFAULT_FLAGS);
-    defer adw.g_object_unref(app);
+    const window = ui.SDL_CreateWindow("Chimp Browser", 600, 400, ui.SDL_WINDOW_RESIZABLE) orelse return error.WindowCreationFailed;
+    defer ui.SDL_DestroyWindow(window);
 
-    // Run the activate function when the GTK application starts up
-    _ = adw.g_signal_connect_data(
-        app,
-        "activate",
-        adw.G_CALLBACK(activate),
-        client,
-        null,
-        0
-        );
+    const renderer = ui.SDL_CreateRenderer(window, null) orelse return error.RendererCreationFailed;
+    defer ui.SDL_DestroyRenderer(renderer);
 
-    const pump_id = adw.g_timeout_add(10, RenderCallbacks.pump_cef, null);
-    defer _ = adw.g_source_remove(pump_id);
+    var screen = try Ui.init(renderer);
+    defer screen.deinit();
 
-    const status = adw.g_application_run(@ptrCast(app), 0, null);
-    if (status != 0) return error.ApplicationFailed;
+    _ = ui.SDL_StartTextInput(window);
+    defer _ = ui.SDL_StopTextInput(window);
+
+    var state = State{};
+    client.redraw_context = &state;
+    client.request_redraw = redraw;
+    client.browser_closed_context = &state;
+    client.browser_closed = closed;
+    defer {
+        client.redraw_context = null;
+        client.request_redraw = null;
+        client.browser_closed_context = null;
+        client.browser_closed = null;
+    }
+
+    Render.resize_browser(client, 600, 400);
+    client.browser_creation_pending = true;
+    client.close_when_created = false;
+    Browser.create_browser(&client.client) catch |err| {
+        client.browser_creation_pending = false;
+        return err;
+    };
+
+    var texture: ?*ui.SDL_Texture = null;
+    defer if (texture) |value| ui.SDL_DestroyTexture(value);
+    var texture_width: c_int = 0;
+    var texture_height: c_int = 0;
+    var failure: ?anyerror = null;
+    var pill_buttons: u32 = 0;
+
+    while (!state.closed) {
+        cef.cef_do_message_loop_work();
+
+        var event: ui.SDL_Event = undefined;
+        while (ui.SDL_PollEvent(&event)) {
+            switch (event.type) {
+                ui.SDL_EVENT_QUIT, ui.SDL_EVENT_WINDOW_CLOSE_REQUESTED => Render.close_requested(client),
+                ui.SDL_EVENT_WINDOW_RESIZED => Render.resize_browser(client, event.window.data1, event.window.data2),
+                ui.SDL_EVENT_MOUSE_BUTTON_DOWN, ui.SDL_EVENT_MOUSE_BUTTON_UP => {
+                    const mask = @as(u32, 1) << @as(u5, @intCast(@min(event.button.button, 31)));
+                    if (event.type == ui.SDL_EVENT_MOUSE_BUTTON_DOWN and screen.contains(event.button.x, event.button.y)) {
+                        pill_buttons |= mask;
+                    } else if (event.type == ui.SDL_EVENT_MOUSE_BUTTON_UP and pill_buttons & mask != 0) {
+                        pill_buttons &= ~mask;
+                    } else Input.forward(client, &event);
+                },
+                ui.SDL_EVENT_MOUSE_WHEEL => {
+                    if (!screen.contains(event.wheel.mouse_x, event.wheel.mouse_y)) Input.forward(client, &event);
+                },
+                else => Input.forward(client, &event),
+            }
+        }
+
+        if (state.closed) break;
+        if (failure != null) {
+            ui.SDL_Delay(10);
+            continue;
+        }
+
+        draw(renderer, client, &state, &screen, &texture, &texture_width, &texture_height) catch |err| {
+            std.debug.print("SDL render failed: {s}\n", .{ui.SDL_GetError()});
+            failure = err;
+            Render.close_requested(client);
+        };
+
+        ui.SDL_Delay(10);
+    }
+
+    if (failure) |err| return err;
+}
+
+fn draw(renderer: *ui.SDL_Renderer, client: *Client, state: *State, screen: *Ui, texture: *?*ui.SDL_Texture, width: *c_int, height: *c_int) !void {
+    if (state.dirty and client.pixels.len > 0) {
+        if (texture.* == null or width.* != client.pixel_width or height.* != client.pixel_height) {
+            if (texture.*) |old| ui.SDL_DestroyTexture(old);
+            texture.* = ui.SDL_CreateTexture(renderer, ui.SDL_PIXELFORMAT_BGRA32, ui.SDL_TEXTUREACCESS_STREAMING, client.pixel_width, client.pixel_height);
+            if (texture.* == null) return error.TextureCreationFailed;
+
+            width.* = client.pixel_width;
+            height.* = client.pixel_height;
+        }
+
+        if (!ui.SDL_UpdateTexture(texture.*, null, client.pixels.ptr, client.pixel_width * 4)) return error.TextureUploadFailed;
+        state.dirty = false;
+    }
+
+    _ = ui.SDL_SetRenderDrawColor(renderer, 30, 30, 30, 255);
+    if (!ui.SDL_RenderClear(renderer)) return error.RenderFailed;
+
+    if (texture.*) |value| {
+        if (!ui.SDL_RenderTexture(renderer, value, null, null)) return error.RenderFailed;
+    }
+
+    try screen.draw(renderer, client.view_width, client.view_height);
+    if (!ui.SDL_RenderPresent(renderer)) return error.RenderFailed;
+}
+
+test {
+    _ = Input;
+    _ = @import("screens/ui.zig");
 }

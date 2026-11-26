@@ -21,8 +21,6 @@ pub fn create_app(allocator: std.mem.Allocator) !*App {
         .has_one_ref = has_one_ref,
         .has_at_least_one_ref = has_at_least_one_ref
     };
-    
-    app.app.on_register_custom_schemes = on_register_custom_schemes;
 
     return app;
 }
@@ -30,13 +28,6 @@ pub fn create_app(allocator: std.mem.Allocator) !*App {
 // ========================================
 // Callback Functions for App 
 // ========================================
-
-fn on_register_custom_schemes(
-    _: [*c]cef.cef_app_t,
-    _: [*c]cef.cef_scheme_registrar_t,
-) callconv(.c) void {
-    // TODO: Register custom URL schemes.
-}
 
 pub fn execute_process(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) ?u8 {
     // CEF consumes a reference passed across the C API boundary.

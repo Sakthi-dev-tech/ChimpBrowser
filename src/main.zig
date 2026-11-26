@@ -63,4 +63,5 @@ test "app reference counting" {
 
 test {
     _ = @import("core/cef/client.zig");
+    _ = linux;
 }

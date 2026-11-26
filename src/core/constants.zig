@@ -17,7 +17,7 @@ pub const Client = struct {
 
     browser: ?*cef.cef_browser_t = null,
     browser_closed_context: ?*anyopaque = null,
-    browser_closed: ?*const fn(?*anyopaque) void = null,
+    browser_closed: ?*const fn (?*anyopaque) void = null,
     browser_creation_pending: bool = false,
 
     close_when_created: bool = false,
@@ -25,7 +25,7 @@ pub const Client = struct {
     ref_count: std.atomic.Value(u32),
     allocator: std.mem.Allocator,
 
-    // Logical view size; GTK should update these later
+    // Logical view size supplied by the UI.
     view_width: c_int = 0,
     view_height: c_int = 0,
 
@@ -34,8 +34,7 @@ pub const Client = struct {
     pixel_width: c_int = 0,
     pixel_height: c_int = 0,
 
-    // GTK will supply these callbacks
-    // CEF can notify GTK to refresh
+    // UI callbacks keep the CEF client independent of the windowing backend.
     redraw_context: ?*anyopaque = null,
     request_redraw: ?*const fn (?*anyopaque) void = null,
 };
