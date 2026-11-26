@@ -1,25 +1,27 @@
 const std = @import("std");
-const c = @import("ui");
+const sdl = @import("sdl");
+const clay = @import("clay");
+const fc = @import("fontconfig");
 const Pill = @import("pill.zig");
 
 pub const Ui = struct {
     arena: []u8,
-    engine: *c.TTF_TextEngine,
-    fonts: [4]?*c.TTF_Font = @splat(null),
-    texts: [9]?*c.TTF_Text = @splat(null),
+    engine: *sdl.TTF_TextEngine,
+    fonts: [4]?*sdl.TTF_Font = @splat(null),
+    texts: [9]?*sdl.TTF_Text = @splat(null),
     url_width: f32 = -1,
-    pill: c.Clay_BoundingBox = std.mem.zeroes(c.Clay_BoundingBox),
+    pill: clay.Clay_BoundingBox = std.mem.zeroes(clay.Clay_BoundingBox),
 
-    pub fn init(renderer: *c.SDL_Renderer) !Ui {
-        if (!c.TTF_Init()) return error.FontInitFailed;
-        errdefer c.TTF_Quit();
+    pub fn init(renderer: *sdl.SDL_Renderer) !Ui {
+        if (!sdl.TTF_Init()) return error.FontInitFailed;
+        errdefer sdl.TTF_Quit();
 
-        const memory = try std.heap.page_allocator.alloc(u8, c.Clay_MinMemorySize());
+        const memory = try std.heap.page_allocator.alloc(u8, clay.Clay_MinMemorySize());
         errdefer std.heap.page_allocator.free(memory);
-        _ = c.Clay_Initialize(c.Clay_CreateArenaWithCapacityAndMemory(memory.len, memory.ptr), .{ .width = 600, .height = 400 }, .{ .errorHandlerFunction = layoutError, .userData = null });
-        errdefer c.Clay_SetCurrentContext(null);
+        _ = clay.Clay_Initialize(clay.Clay_CreateArenaWithCapacityAndMemory(memory.len, memory.ptr), .{ .width = 600, .height = 400 }, .{ .errorHandlerFunction = layoutError, .userData = null });
+        errdefer clay.Clay_SetCurrentContext(null);
 
-        const engine = c.TTF_CreateRendererTextEngine(renderer) orelse return error.TextEngineFailed;
+        const engine = sdl.TTF_CreateRendererTextEngine(renderer) orelse return error.TextEngineFailed;
         var self = Ui{ .arena = memory, .engine = engine };
         errdefer self.releaseText();
 
@@ -29,14 +31,14 @@ pub const Ui = struct {
 
         for ("NORMAL", 0..) |letter, i| {
             const value = [1]u8{letter};
-            self.texts[i] = c.TTF_CreateText(engine, self.fonts[0], &value, 1) orelse return error.TextCreationFailed;
+            self.texts[i] = sdl.TTF_CreateText(engine, self.fonts[0], &value, 1) orelse return error.TextCreationFailed;
             try textColor(self.texts[i], Pill.rgba(167, 196, 181, 255));
         }
 
-        self.texts[6] = c.TTF_CreateText(engine, self.fonts[1], "fieldnotes.design", 0) orelse return error.TextCreationFailed;
-        self.texts[7] = c.TTF_CreateText(engine, self.fonts[2], "/journal/attention", 0) orelse return error.TextCreationFailed;
+        self.texts[6] = sdl.TTF_CreateText(engine, self.fonts[1], "fieldnotes.design", 0) orelse return error.TextCreationFailed;
+        self.texts[7] = sdl.TTF_CreateText(engine, self.fonts[2], "/journal/attention", 0) orelse return error.TextCreationFailed;
         self.fonts[3] = try openFont("sans-serif:weight=medium", 12);
-        self.texts[8] = c.TTF_CreateText(engine, self.fonts[3], "1", 0) orelse return error.TextCreationFailed;
+        self.texts[8] = sdl.TTF_CreateText(engine, self.fonts[3], "1", 0) orelse return error.TextCreationFailed;
         try textColor(self.texts[6], Pill.foreground);
         try textColor(self.texts[7], Pill.rgba(157, 157, 156, 255));
         try textColor(self.texts[8], Pill.foreground);
@@ -45,15 +47,15 @@ pub const Ui = struct {
     }
 
     fn releaseText(self: *Ui) void {
-        for (self.texts) |text| if (text) |value| c.TTF_DestroyText(value);
-        for (self.fonts) |font| if (font) |value| c.TTF_CloseFont(value);
-        c.TTF_DestroyRendererTextEngine(self.engine);
+        for (self.texts) |text| if (text) |value| sdl.TTF_DestroyText(value);
+        for (self.fonts) |font| if (font) |value| sdl.TTF_CloseFont(value);
+        sdl.TTF_DestroyRendererTextEngine(self.engine);
     }
 
     pub fn deinit(self: *Ui) void {
         self.releaseText();
-        c.TTF_Quit();
-        c.Clay_SetCurrentContext(null);
+        sdl.TTF_Quit();
+        clay.Clay_SetCurrentContext(null);
         std.heap.page_allocator.free(self.arena);
     }
 
@@ -61,12 +63,12 @@ pub const Ui = struct {
         return x >= self.pill.x and y >= self.pill.y and x < self.pill.x + self.pill.width and y < self.pill.y + self.pill.height;
     }
 
-    pub fn draw(self: *Ui, renderer: *c.SDL_Renderer, width: c_int, height: c_int) !void {
+    pub fn draw(self: *Ui, renderer: *sdl.SDL_Renderer, width: c_int, height: c_int) !void {
         if (width <= 0 or height <= 0) return;
 
         var commands = Pill.layout(width, height);
         self.pill = bounds("pill");
-        if (!c.SDL_SetRenderDrawBlendMode(renderer, c.SDL_BLENDMODE_BLEND)) return error.UiBlendFailed;
+        if (!sdl.SDL_SetRenderDrawBlendMode(renderer, sdl.SDL_BLENDMODE_BLEND)) return error.UiBlendFailed;
 
         // Layered translucent geometry approximates the original CSS shadow.
         var spread: f32 = 16;
@@ -76,8 +78,8 @@ pub const Ui = struct {
 
         var i: c_int = 0;
         while (i < commands.length) : (i += 1) {
-            const command = c.Clay_RenderCommandArray_Get(&commands, i).*;
-            if (command.commandType != c.CLAY_RENDER_COMMAND_TYPE_RECTANGLE) continue;
+            const command = clay.Clay_RenderCommandArray_Get(&commands, i).*;
+            if (command.commandType != clay.CLAY_RENDER_COMMAND_TYPE_RECTANGLE) continue;
 
             const data = command.renderData.rectangle;
             try rounded(renderer, command.boundingBox, data.cornerRadius.topLeft, data.backgroundColor, 0);
@@ -107,14 +109,14 @@ pub const Ui = struct {
             self.url_width = url.width;
         }
 
-        const clip = c.SDL_Rect{ .x = @intFromFloat(url.x), .y = @intFromFloat(url.y), .w = @intFromFloat(url.width), .h = @intFromFloat(url.height) };
-        if (!c.SDL_SetRenderClipRect(renderer, &clip)) return error.UiClipFailed;
-        defer _ = c.SDL_SetRenderClipRect(renderer, null);
+        const clip = sdl.SDL_Rect{ .x = @intFromFloat(url.x), .y = @intFromFloat(url.y), .w = @intFromFloat(url.width), .h = @intFromFloat(url.height) };
+        if (!sdl.SDL_SetRenderClipRect(renderer, &clip)) return error.UiClipFailed;
+        defer _ = sdl.SDL_SetRenderClipRect(renderer, null);
         const domain = try textSize(self.texts[6]);
         const path = try textSize(self.texts[7]);
         try drawText(self.texts[6], url.x, url.y + (url.height - domain.y) / 2);
         try drawText(self.texts[7], url.x + domain.x, url.y + (url.height - path.y) / 2);
-        if (!c.SDL_SetRenderClipRect(renderer, null)) return error.UiClipFailed;
+        if (!sdl.SDL_SetRenderClipRect(renderer, null)) return error.UiClipFailed;
 
         const tabs = bounds("tabs");
         try rounded(renderer, tabs, 5, Pill.rgba(236, 236, 235, 255), 1.5);
@@ -124,47 +126,47 @@ pub const Ui = struct {
     }
 };
 
-fn openFont(pattern: [:0]const u8, size: f32) !*c.TTF_Font {
+fn openFont(pattern: [:0]const u8, size: f32) !*sdl.TTF_Font {
     const filename = if (std.mem.startsWith(u8, pattern, "monospace")) "mono.ttf" else if (std.mem.indexOf(u8, pattern, "medium") != null) "medium.ttf" else "regular.ttf";
-    const base = c.SDL_GetBasePath();
+    const base = sdl.SDL_GetBasePath();
     if (base != null) {
         var buffer: [4096]u8 = undefined;
         const path = try std.fmt.bufPrintSentinel(&buffer, "{s}fonts/{s}", .{ std.mem.span(base), filename }, 0);
-        if (c.TTF_OpenFont(path.ptr, size)) |font| return font;
+        if (sdl.TTF_OpenFont(path.ptr, size)) |font| return font;
     }
 
     // Build-cache tests do not have packaged assets; use installed fonts there.
-    const request = c.FcNameParse(pattern.ptr) orelse return error.FontMatchFailed;
-    defer c.FcPatternDestroy(request);
-    _ = c.FcConfigSubstitute(null, request, c.FcMatchPattern);
-    c.FcDefaultSubstitute(request);
+    const request = fc.FcNameParse(pattern.ptr) orelse return error.FontMatchFailed;
+    defer fc.FcPatternDestroy(request);
+    _ = fc.FcConfigSubstitute(null, request, fc.FcMatchPattern);
+    fc.FcDefaultSubstitute(request);
 
-    var result: c.FcResult = undefined;
-    const match = c.FcFontMatch(null, request, &result) orelse return error.FontMatchFailed;
-    defer c.FcPatternDestroy(match);
-    var path: [*c]c.FcChar8 = null;
-    if (c.FcPatternGetString(match, c.FC_FILE, 0, &path) != c.FcResultMatch) return error.FontMatchFailed;
+    var result: fc.FcResult = undefined;
+    const match = fc.FcFontMatch(null, request, &result) orelse return error.FontMatchFailed;
+    defer fc.FcPatternDestroy(match);
+    var path: [*c]fc.FcChar8 = null;
+    if (fc.FcPatternGetString(match, fc.FC_FILE, 0, &path) != fc.FcResultMatch) return error.FontMatchFailed;
 
-    return c.TTF_OpenFont(path, size) orelse error.FontOpenFailed;
+    return sdl.TTF_OpenFont(path, size) orelse error.FontOpenFailed;
 }
 
-fn textColor(text: ?*c.TTF_Text, ink: c.Clay_Color) !void {
-    if (!c.TTF_SetTextColor(text, @intFromFloat(ink.r), @intFromFloat(ink.g), @intFromFloat(ink.b), @intFromFloat(ink.a))) return error.TextColorFailed;
+fn textColor(text: ?*sdl.TTF_Text, ink: clay.Clay_Color) !void {
+    if (!sdl.TTF_SetTextColor(text, @intFromFloat(ink.r), @intFromFloat(ink.g), @intFromFloat(ink.b), @intFromFloat(ink.a))) return error.TextColorFailed;
 }
 
-fn textSize(text: ?*c.TTF_Text) !c.SDL_FPoint {
+fn textSize(text: ?*sdl.TTF_Text) !sdl.SDL_FPoint {
     var width: c_int = 0;
     var height: c_int = 0;
-    if (!c.TTF_GetTextSize(text, &width, &height)) return error.TextMeasureFailed;
+    if (!sdl.TTF_GetTextSize(text, &width, &height)) return error.TextMeasureFailed;
     return .{ .x = @floatFromInt(width), .y = @floatFromInt(height) };
 }
 
-fn drawText(text: ?*c.TTF_Text, x: f32, y: f32) !void {
-    if (!c.TTF_DrawRendererText(text, x, y)) return error.TextDrawFailed;
+fn drawText(text: ?*sdl.TTF_Text, x: f32, y: f32) !void {
+    if (!sdl.TTF_DrawRendererText(text, x, y)) return error.TextDrawFailed;
 }
 
-fn fitText(text: ?*c.TTF_Text, value: []const u8, width: f32) !void {
-    if (!c.TTF_SetTextString(text, value.ptr, value.len)) return error.TextUpdateFailed;
+fn fitText(text: ?*sdl.TTF_Text, value: []const u8, width: f32) !void {
+    if (!sdl.TTF_SetTextString(text, value.ptr, value.len)) return error.TextUpdateFailed;
     if ((try textSize(text)).x <= width) return;
 
     var buffer: [128]u8 = undefined;
@@ -176,27 +178,27 @@ fn fitText(text: ?*c.TTF_Text, value: []const u8, width: f32) !void {
         if (length > 0 and value[length] & 0xc0 == 0x80) continue;
         @memcpy(buffer[0..length], value[0..length]);
         @memcpy(buffer[length..][0..3], "…");
-        if (!c.TTF_SetTextString(text, &buffer, length + 3)) return error.TextUpdateFailed;
+        if (!sdl.TTF_SetTextString(text, &buffer, length + 3)) return error.TextUpdateFailed;
         if ((try textSize(text)).x <= width) return;
     }
 
-    if (!c.TTF_SetTextString(text, "", 0)) return error.TextUpdateFailed;
+    if (!sdl.TTF_SetTextString(text, "", 0)) return error.TextUpdateFailed;
 }
 
-fn bounds(name: []const u8) c.Clay_BoundingBox {
-    return c.Clay_GetElementData(Pill.id(name)).boundingBox;
+fn bounds(name: []const u8) clay.Clay_BoundingBox {
+    return clay.Clay_GetElementData(Pill.id(name)).boundingBox;
 }
 
-fn layoutError(data: c.Clay_ErrorData) callconv(.c) void {
+fn layoutError(data: clay.Clay_ErrorData) callconv(.c) void {
     std.debug.print("Clay: {s}\n", .{data.errorText.chars[0..@intCast(data.errorText.length)]});
 }
 
 // Rounded fills and outlines are triangle meshes submitted directly to SDL.
-fn rounded(renderer: *c.SDL_Renderer, box: c.Clay_BoundingBox, corner: f32, ink: c.Clay_Color, stroke: f32) !void {
+fn rounded(renderer: *sdl.SDL_Renderer, box: clay.Clay_BoundingBox, corner: f32, ink: clay.Clay_Color, stroke: f32) !void {
     if (box.width <= 0 or box.height <= 0 or ink.a == 0) return;
     const r = @max(0, @min(corner, @min(box.width, box.height) / 2));
-    const color = c.SDL_FColor{ .r = ink.r / 255, .g = ink.g / 255, .b = ink.b / 255, .a = ink.a / 255 };
-    var vertices: [72]c.SDL_Vertex = undefined;
+    const color = sdl.SDL_FColor{ .r = ink.r / 255, .g = ink.g / 255, .b = ink.b / 255, .a = ink.a / 255 };
+    var vertices: [72]sdl.SDL_Vertex = undefined;
     var indices: [216]c_int = undefined;
 
     for (0..36) |i| {
@@ -213,7 +215,7 @@ fn rounded(renderer: *c.SDL_Renderer, box: c.Clay_BoundingBox, corner: f32, ink:
         indices[i * 6 ..][0..6].* = .{ current, next, current + 36, next, next + 36, current + 36 };
     }
 
-    if (!c.SDL_RenderGeometry(renderer, null, &vertices, vertices.len, &indices, indices.len)) return error.UiGeometryFailed;
+    if (!sdl.SDL_RenderGeometry(renderer, null, &vertices, vertices.len, &indices, indices.len)) return error.UiGeometryFailed;
 
     // Fade the outer pixel so rounded edges stay smooth without a CPU rasterizer.
     for (0..36) |i| {
@@ -225,14 +227,14 @@ fn rounded(renderer: *c.SDL_Renderer, box: c.Clay_BoundingBox, corner: f32, ink:
         vertices[i + 36].color.a = 0;
     }
 
-    if (!c.SDL_RenderGeometry(renderer, null, &vertices, vertices.len, &indices, indices.len)) return error.UiGeometryFailed;
+    if (!sdl.SDL_RenderGeometry(renderer, null, &vertices, vertices.len, &indices, indices.len)) return error.UiGeometryFailed;
 }
 
 test "pill preserves original placement, sizing and narrow window margins" {
-    const memory = try std.testing.allocator.alloc(u8, c.Clay_MinMemorySize());
+    const memory = try std.testing.allocator.alloc(u8, clay.Clay_MinMemorySize());
     defer std.testing.allocator.free(memory);
-    _ = c.Clay_Initialize(c.Clay_CreateArenaWithCapacityAndMemory(memory.len, memory.ptr), .{ .width = 600, .height = 400 }, .{ .errorHandlerFunction = layoutError, .userData = null });
-    defer c.Clay_SetCurrentContext(null);
+    _ = clay.Clay_Initialize(clay.Clay_CreateArenaWithCapacityAndMemory(memory.len, memory.ptr), .{ .width = 600, .height = 400 }, .{ .errorHandlerFunction = layoutError, .userData = null });
+    defer clay.Clay_SetCurrentContext(null);
 
     _ = Pill.layout(600, 400);
     const pill = bounds("pill");
@@ -248,13 +250,13 @@ test "pill preserves original placement, sizing and narrow window margins" {
 }
 
 test "SDL text engine draws the pill and fits Unicode labels" {
-    if (!c.SDL_Init(0)) return error.SdlInitFailed;
-    defer c.SDL_Quit();
+    if (!sdl.SDL_Init(0)) return error.SdlInitFailed;
+    defer sdl.SDL_Quit();
 
-    const surface = c.SDL_CreateSurface(600, 400, c.SDL_PIXELFORMAT_RGBA32) orelse return error.SurfaceFailed;
-    defer c.SDL_DestroySurface(surface);
-    const renderer = c.SDL_CreateSoftwareRenderer(surface) orelse return error.RendererFailed;
-    defer c.SDL_DestroyRenderer(renderer);
+    const surface = sdl.SDL_CreateSurface(600, 400, sdl.SDL_PIXELFORMAT_RGBA32) orelse return error.SurfaceFailed;
+    defer sdl.SDL_DestroySurface(surface);
+    const renderer = sdl.SDL_CreateSoftwareRenderer(surface) orelse return error.RendererFailed;
+    defer sdl.SDL_DestroyRenderer(renderer);
 
     var screen = try Ui.init(renderer);
     defer screen.deinit();

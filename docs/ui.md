@@ -7,7 +7,15 @@ The UI stays in Zig:
 - `src/linux/main_entry.zig`: window, event routing, and CEF coordination.
 - `src/linux/callback_funcs`: browser input translation and lifecycle callbacks.
 
-Clay's upstream implementation is compiled by `vendor/clay/clay.c`.
+C bindings are translated into separate Zig modules:
+
+- `bindings/clay.h` → `@import("clay")`
+- `bindings/sdl.h` → `@import("sdl")` (SDL3 and SDL3_ttf share SDL types)
+- `bindings/fontconfig.h` → `@import("fontconfig")`
+- `bindings/cef.h` → `@import("cef")`
+
+Clay's upstream implementation is compiled by `vendor/clay/clay.c` as part of
+its binding module.
 
 ## Dependencies
 
