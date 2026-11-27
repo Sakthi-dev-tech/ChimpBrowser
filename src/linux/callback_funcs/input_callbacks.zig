@@ -5,31 +5,36 @@ const adw = @import("adw");
 const Client = @import("../../core/constants.zig").Client;
 
 // ========================================
-// Mouse Click Events 
+// Mouse Events
 // ========================================
-
-fn get_mouse_event_modifier(state: c_uint, button: c_uint, mouse_up: bool) u32 {
+fn get_base_modifiers(state: c_uint) u32 {
     var modifiers: u32 = 0;
 
     if (state & adw.GDK_SHIFT_MASK != 0)
-       modifiers |= cef.EVENTFLAG_SHIFT_DOWN;
+        modifiers |= cef.EVENTFLAG_SHIFT_DOWN;
     if (state & adw.GDK_CONTROL_MASK != 0)
-       modifiers |= cef.EVENTFLAG_CONTROL_DOWN;
+        modifiers |= cef.EVENTFLAG_CONTROL_DOWN;
     if (state & adw.GDK_ALT_MASK != 0)
-       modifiers |= cef.EVENTFLAG_ALT_DOWN;
+        modifiers |= cef.EVENTFLAG_ALT_DOWN;
 
     if (state & adw.GDK_BUTTON1_MASK != 0)
-       modifiers |= cef.EVENTFLAG_LEFT_MOUSE_BUTTON;
+        modifiers |= cef.EVENTFLAG_LEFT_MOUSE_BUTTON;
     if (state & adw.GDK_BUTTON2_MASK != 0)
-       modifiers |= cef.EVENTFLAG_MIDDLE_MOUSE_BUTTON;
+        modifiers |= cef.EVENTFLAG_MIDDLE_MOUSE_BUTTON;
     if (state & adw.GDK_BUTTON3_MASK != 0)
-       modifiers |= cef.EVENTFLAG_RIGHT_MOUSE_BUTTON;
+        modifiers |= cef.EVENTFLAG_RIGHT_MOUSE_BUTTON;
+
+    return modifiers;
+}
+
+fn get_mouse_event_modifier(state: c_uint, button: c_uint, mouse_up: bool) u32 {
+    var modifiers: u32 = get_base_modifiers(state);
 
     const button_flag: u32 = switch (button) {
         1 => cef.EVENTFLAG_LEFT_MOUSE_BUTTON,
         2 => cef.EVENTFLAG_MIDDLE_MOUSE_BUTTON,
         3 => cef.EVENTFLAG_RIGHT_MOUSE_BUTTON,
-        else => unreachable
+        else => unreachable,
     };
 
     if (mouse_up) {
@@ -41,31 +46,20 @@ fn get_mouse_event_modifier(state: c_uint, button: c_uint, mouse_up: bool) u32 {
     return modifiers;
 }
 
-fn forward_click(
-    gesture: *adw.GtkGestureClick,
-    count: c_int,
-    x: f64,
-    y: f64,
-    data: adw.gpointer,
-    mouse_up: bool
-    ) void {
+fn forward_click(gesture: *adw.GtkGestureClick, count: c_int, x: f64, y: f64, data: adw.gpointer, mouse_up: bool) void {
     const client: *Client = @ptrCast(@alignCast(data.?));
     const browser = client.browser orelse return;
 
-    const button = adw.gtk_gesture_single_get_current_button(
-        @ptrCast(gesture)
-        );
+    const button = adw.gtk_gesture_single_get_current_button(@ptrCast(gesture));
 
     const cef_button: cef.cef_mouse_button_type_t = switch (button) {
         1 => cef.MBT_LEFT,
         2 => cef.MBT_MIDDLE,
         3 => cef.MBT_RIGHT,
-        else => return
+        else => return,
     };
 
-    const state = adw.gtk_event_controller_get_current_event_state(
-        @ptrCast(gesture)
-        );
+    const state = adw.gtk_event_controller_get_current_event_state(@ptrCast(gesture));
 
     const modifiers: u32 = get_mouse_event_modifier(state, button, mouse_up);
 
@@ -75,7 +69,7 @@ fn forward_click(
     event.modifiers = modifiers;
 
     std.debug.print("button={d}, up={}, browser=({d}, {d})\n", .{
-           button, mouse_up, event.x, event.y,
+        button, mouse_up, event.x, event.y,
     });
 
     const host = browser.get_host.?(browser);
@@ -83,45 +77,22 @@ fn forward_click(
 
     if (!mouse_up) host.*.set_focus.?(host, 1);
 
-    host.*.send_mouse_click_event.?(
-        host,
-        &event,
-        cef_button,
-        @intFromBool(mouse_up),
-        count
-        );
+    host.*.send_mouse_click_event.?(host, &event, cef_button, @intFromBool(mouse_up), count);
 }
 
-pub fn mouse_pressed(
-    gesture: *adw.GtkGestureClick,
-    count: c_int,
-    x: f64,
-    y: f64,
-    data: adw.gpointer
-    ) callconv(.c) void {
-    forward_click(
-        gesture,
-        count,
-        x,
-        y,
-        data,
-        false
-        );
+pub fn mouse_pressed(gesture: *adw.GtkGestureClick, count: c_int, x: f64, y: f64, data: adw.gpointer) callconv(.c) void {
+    forward_click(gesture, count, x, y, data, false);
 }
 
-pub fn mouse_released(
-    gesture: *adw.GtkGestureClick,
-    count: c_int,
-    x: f64,
-    y: f64,
-    data: adw.gpointer
-    ) callconv(.c) void {
-    forward_click(
-        gesture,
-        count,
-        x,
-        y,
-        data,
-        true
-        );
+pub fn mouse_released(gesture: *adw.GtkGestureClick, count: c_int, x: f64, y: f64, data: adw.gpointer) callconv(.c) void {
+    forward_click(gesture, count, x, y, data, true);
+}
+
+pub fn mouse_scrolled_vert(_: *adw.GtkEventControllerScroll, dx: f64, dy: f64, data: adw.gpointer) callconv(.c) adw.gboolean {
+    std.debug.print("Mouse scroll vert event triggered\n", .{});
+    const client: *Client = @ptrCast(@alignCast(data.?));
+    _ = client.browser orelse return 0;
+
+    std.debug.print("Mouse scroll dx: {}, dy: {}\n", .{dx, dy});
+    return 1;
 }
