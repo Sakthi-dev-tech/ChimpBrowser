@@ -23,9 +23,6 @@ pub fn main(init: std.process.Init.Minimal) !void {
     const App = try cef_app.create_app(gpa);
     defer _ = App.app.base.release.?(&App.app.base);
 
-    const Client = try cef_client.create_client(gpa);
-    defer _ =  Client.client.base.release.?(&Client.client.base);
-
     if (cef.cef_api_hash(cef.CEF_API_VERSION, 0) == null) {
         return error.CefApiVersionUnsupported;
     }
@@ -34,6 +31,9 @@ pub fn main(init: std.process.Init.Minimal) !void {
     if (cef_app.execute_process(&cef_args, &App.*.app)) |exit_code| {
         std.process.exit(exit_code);
     }
+
+    const Client = try cef_client.create_client(gpa);
+    defer _ =  Client.client.base.release.?(&Client.client.base);
 
     // Run the UI
     switch (builtin.os.tag) {

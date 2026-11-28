@@ -148,9 +148,11 @@ fn release_browser_argument(browser: [*c]cef.cef_browser_t) void {
 fn on_before_close(self: [*c]cef.cef_life_span_handler_t, browser_arg: [*c]cef.cef_browser_t) callconv(.c) void {
     defer release_browser_argument(browser_arg);
     const client = ClientRef("lifespan_handler").getOwner(self);
+
     assert(client.browser != null);
     assert(client.browser == browser_arg);
     assert(!client.browser_creation_pending);
+
     if (client.browser) |browser| {
         client.browser = null;
         _ = browser.base.release.?(&browser.base);
