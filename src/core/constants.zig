@@ -34,6 +34,10 @@ pub const Client = struct {
     pixel_width: c_int = 0,
     pixel_height: c_int = 0,
 
+    // Cursor position
+    cursor_x: c_int = 0,
+    cursor_y: c_int = 0,
+
     // GTK will supply these callbacks
     // CEF can notify GTK to refresh
     redraw_context: ?*anyopaque = null,

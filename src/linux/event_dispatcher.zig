@@ -126,6 +126,31 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
         @ptrCast(click),
         );
 
+    const mouse_motion = adw.gtk_event_controller_motion_new();
+
+    _ = adw.g_signal_connect_data(
+        mouse_motion,
+        "enter",
+        adw.G_CALLBACK(InputCallbacks.mouse_moved),
+        client,
+        null,
+        0
+        );
+
+    _ = adw.g_signal_connect_data(
+        mouse_motion,
+        "motion",
+        adw.G_CALLBACK(InputCallbacks.mouse_moved),
+        client,
+        null,
+        0
+        );
+
+    adw.gtk_widget_add_controller(
+        @ptrCast(browser_view),
+        mouse_motion
+        );
+
     const scroll_vert = adw.gtk_event_controller_scroll_new(
         adw.GTK_EVENT_CONTROLLER_SCROLL_VERTICAL
         );

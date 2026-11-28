@@ -90,6 +90,25 @@ pub fn mouse_released(gesture: *adw.GtkGestureClick, count: c_int, x: f64, y: f6
     forward_click(gesture, count, x, y, data, true);
 }
 
+pub fn mouse_moved(controller: *adw.GtkEventControllerMotion, x: f64, y: f64, data: adw.gpointer) callconv(.c) void {
+    const client: *Client = @ptrCast(@alignCast(data.?));
+    client.cursor_x = @intFromFloat(@floor(x));
+    client.cursor_y = @intFromFloat(@floor(y));
+
+    const browser = client.browser orelse return;
+    const host = browser.get_host.?(browser);
+    defer _ = host.*.base.release.?(&host.*.base);
+
+    const state = adw.gtk_event_controller_get_current_event_state(@ptrCast(controller));
+    const event: cef.cef_mouse_event_t = .{
+        .x = client.cursor_x,
+        .y = client.cursor_y,
+        .modifiers = get_base_modifiers(state)
+    };
+
+    host.*.send_mouse_move_event.?(host, &event, 0);
+}
+
 pub fn mouse_scrolled_vert(_: *adw.GtkEventControllerScroll, dx: f64, dy: f64, data: adw.gpointer) callconv(.c) adw.gboolean {
     const client: *Client = @ptrCast(@alignCast(data.?));
     const browser = client.browser orelse return 0;
@@ -97,8 +116,14 @@ pub fn mouse_scrolled_vert(_: *adw.GtkEventControllerScroll, dx: f64, dy: f64, d
     const host = browser.get_host.?(browser);
     defer _ = host.*.base.release.?(&host.*.base);
 
-    const mouse_event: cef.cef_mouse_event_t = .{ .x = 600, .y = 600, .modifiers = 0 };
-    const wheel_dx: c_int = @intFromFloat(-dx * 120.0); // Negative for dx and dy as cef and GTK handles the scroll direction differently
+    const mouse_event: cef.cef_mouse_event_t = .{
+        .x = client.cursor_x,
+        .y = client.cursor_y,
+        .modifiers = 0 
+    };
+
+    // Negative for dx and dy as cef and GTK handles the scroll direction differently
+    const wheel_dx: c_int = @intFromFloat(-dx * 120.0);
     const wheel_dy: c_int = @intFromFloat(-dy * 120.0);
 
     host.*.send_mouse_wheel_event.?(host, &mouse_event, wheel_dx, wheel_dy);
