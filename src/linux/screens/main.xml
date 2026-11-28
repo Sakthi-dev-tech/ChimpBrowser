@@ -57,14 +57,14 @@
                                     </object>
                                 </child>
                                 <child>
-                                    <object class="GtkLabel">
-                                        <property name="use-markup">true</property>
-                                        <property name="label">&lt;span weight="medium"
-                                            foreground="#F1F1F0"&gt;fieldnotes.design&lt;/span&gt;&lt;span
-                                            foreground="#9D9D9C"&gt;/journal/attention&lt;/span&gt;</property>
-                                        <property name="xalign">0</property>
+                                    <object class="GtkEntry" id="url-text">
+                                        <property name="text">https://www.google.com</property>
+                                        <property name="placeholder-text">Enter a URL</property>
+                                        <property name="has-frame">false</property>
                                         <property name="hexpand">true</property>
-                                        <property name="ellipsize">end</property>
+                                        <style>
+                                            <class name="url-entry" />
+                                        </style>
                                     </object>
                                 </child>
                             </object>

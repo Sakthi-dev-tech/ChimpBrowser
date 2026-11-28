@@ -8,6 +8,7 @@ const cef = @import("cef");
 
 const RenderCallbacks = @import("callback_funcs/render_callbacks.zig");
 const InputCallbacks = @import("callback_funcs/input_callbacks.zig");
+const PillCallbacks = @import("callback_funcs/pill_callbacks.zig");
 
 const Client = @import("../core/constants.zig").Client;
 
@@ -168,6 +169,36 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
         @ptrCast(browser_view),
         scroll_vert
         );
+
+    // ========================================
+    // Pill Callback Funtions 
+    // ========================================
+    const url_entry = adw.gtk_builder_get_object(builder, "url-text").?;
+    _ = adw.g_signal_connect_data(
+        url_entry,
+        "activate",
+        adw.G_CALLBACK(PillCallbacks.url_entry_activated),
+        client,
+        null,
+        0
+        );
+
+    const keys = adw.gtk_event_controller_key_new();
+    adw.gtk_event_controller_set_propagation_phase(
+        keys,
+        adw.GTK_PHASE_CAPTURE
+        );
+
+    _ = adw.g_signal_connect_data(
+        keys,
+        "key-pressed",
+        adw.G_CALLBACK(PillCallbacks.jump_to_edit_url),
+        url_entry,
+        null,
+        0
+        );
+
+    adw.gtk_widget_add_controller(@ptrCast(window), keys);
 }
 
 /// Function to run the GTK Application
