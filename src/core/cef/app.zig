@@ -1,8 +1,10 @@
 const std = @import("std");
 const cef = @import("cef");
-const assert = @import("std").debug.assert;
 
 const App = @import("../constants.zig").App;
+const RefCounted = @import("ref_count.zig").RefCounted;
+
+const AppRef = RefCounted(App, "app", null);
 
 /// Returns a pointer to an initialised App struct
 ///
@@ -16,15 +18,7 @@ pub fn create_app(allocator: std.mem.Allocator) !*App {
         .allocator = allocator,
     };
 
-    // Set size and function pointers for app
-    app.app.base = .{
-        .size = @sizeOf(cef.cef_app_t),
-        .add_ref = add_ref,
-        .release = release,
-        .has_one_ref = has_one_ref,
-        .has_at_least_one_ref = has_at_least_one_ref
-    };
-    
+    app.app.base = AppRef.initBase();
     app.app.on_register_custom_schemes = on_register_custom_schemes;
 
     return app;
@@ -63,38 +57,4 @@ test "execute_process preserves the caller app reference" {
     try std.testing.expect(execute_process(&args, &app.app) == null);
     try std.testing.expectEqual(@sizeOf(cef.cef_app_t), app.app.base.size);
     try std.testing.expectEqual(@as(u32, 1), app.ref_count.load(.acquire));
-}
-
-fn owner(base: [*c]cef.cef_base_ref_counted_t) *App {
-   const base_ptr: *cef.cef_base_ref_counted_t = base;
-   const app: *cef.cef_app_t = @fieldParentPtr("base", base_ptr);
-   return @fieldParentPtr("app", app);
-}
-
-fn add_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) void {
-   const previous = owner(base).ref_count.fetchAdd(1, .monotonic);
-   assert(previous > 0 and previous < std.math.maxInt(u32));
-}
-
-fn release(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
-   const app = owner(base);
-   const previous = app.ref_count.fetchSub(1, .acq_rel);
-   assert(previous > 0);
-   if (previous == 1) {
-       const allocator = app.allocator;
-       allocator.destroy(app);
-       return 1;
-   }
-
-   return 0;
-}
-
-fn has_one_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
-   return @intFromBool(owner(base).ref_count.load(.acquire) == 1);
-}
-
-fn has_at_least_one_ref(
-   base: [*c]cef.cef_base_ref_counted_t,
-) callconv(.c) c_int {
-   return @intFromBool(owner(base).ref_count.load(.acquire) >= 1);
 }

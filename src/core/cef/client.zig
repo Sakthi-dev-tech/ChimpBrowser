@@ -4,6 +4,15 @@ const adw = @import("adw");
 const assert = @import("std").debug.assert;
 
 const Client = @import("../constants.zig").Client;
+const RefCounted = @import("ref_count.zig").RefCounted;
+
+fn deinit_client(client: *Client) void {
+    client.allocator.free(client.pixels);
+}
+
+fn ClientRef(comptime field_name: []const u8) type {
+    return RefCounted(Client, field_name, deinit_client);
+}
 
 /// Returns pointer to a custom Client struct
 pub fn create_client(allocator: std.mem.Allocator) !*Client {
@@ -11,33 +20,15 @@ pub fn create_client(allocator: std.mem.Allocator) !*Client {
 
     client.* = .{ .client = std.mem.zeroes(cef.cef_client_t), .ref_count = std.atomic.Value(u32).init(1), .allocator = allocator };
 
-    client.client.base = .{
-        .size = @sizeOf(cef.cef_client_t),
-        .add_ref = add_ref,
-        .release = release,
-        .has_one_ref = has_one_ref,
-        .has_at_least_one_ref = has_at_least_one_ref,
-    };
+    client.client.base = ClientRef("client").initBase();
     client.client.get_render_handler = get_render_handler;
     client.client.get_life_span_handler = get_life_span_handler;
 
-    client.render_handler.base = .{
-        .size = @sizeOf(cef.cef_render_handler_t),
-        .add_ref = render_add_ref,
-        .release = render_release,
-        .has_one_ref = render_has_one_ref,
-        .has_at_least_one_ref = render_has_at_least_one_ref,
-    };
+    client.render_handler.base = ClientRef("render_handler").initBase();
     client.render_handler.get_view_rect = get_view_rect;
     client.render_handler.on_paint = on_paint;
 
-    client.lifespan_handler.base = .{
-        .size = @sizeOf(cef.cef_life_span_handler_t),
-        .add_ref = lifespan_add_ref,
-        .release = lifespan_release,
-        .has_one_ref = lifespan_has_one_ref,
-        .has_at_least_one_ref = lifespan_has_at_least_one_ref
-    };
+    client.lifespan_handler.base = ClientRef("lifespan_handler").initBase();
     client.lifespan_handler.on_after_created = on_after_created;
     client.lifespan_handler.on_before_close = on_before_close;
 
@@ -48,45 +39,10 @@ pub fn create_client(allocator: std.mem.Allocator) !*Client {
 // Callback Functions for Client
 // ========================================
 
-fn owner(base: [*c]cef.cef_base_ref_counted_t) *Client {
-    const base_ptr: *cef.cef_base_ref_counted_t = base;
-    const client: *cef.cef_client_t = @fieldParentPtr("base", base_ptr);
-    return @fieldParentPtr("client", client);
-}
-
-fn add_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) void {
-    const previous = owner(base).ref_count.fetchAdd(1, .monotonic);
-    assert(previous > 0 and previous < std.math.maxInt(u32));
-}
-
-fn release(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
-    const client = owner(base);
-
-    const previous = client.ref_count.fetchSub(1, .acq_rel);
-    assert(previous > 0);
-    if (previous == 1) {
-        const allocator = client.allocator;
-        allocator.free(client.pixels);
-        allocator.destroy(client);
-        return 1;
-    }
-    return 0;
-}
-
-fn has_one_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
-    return @intFromBool(owner(base).ref_count.load(.acquire) == 1);
-}
-
-fn has_at_least_one_ref(
-    base: [*c]cef.cef_base_ref_counted_t,
-) callconv(.c) c_int {
-    return @intFromBool(owner(base).ref_count.load(.acquire) >= 1);
-}
-
 fn get_render_handler(
     self: [*c]cef.cef_client_t,
-    ) callconv(.c) *cef.cef_render_handler_t {
-    const client = owner(&self.*.base);
+) callconv(.c) *cef.cef_render_handler_t {
+    const client = ClientRef("client").getOwner(self);
     const handler = &client.render_handler;
 
     handler.base.add_ref.?(&handler.base);
@@ -94,39 +50,12 @@ fn get_render_handler(
 }
 
 // ========================================
-// Callback Functions for Render 
+// Callback Functions for Render
 // ========================================
-
-fn render_owner(base: [*c]cef.cef_base_ref_counted_t) *Client {
-    const base_ptr: *cef.cef_base_ref_counted_t = base;
-    const handler: *cef.cef_render_handler_t = @fieldParentPtr("base", base_ptr);
-    return @fieldParentPtr("render_handler", handler);
-}
-
-fn render_add_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) void {
-    const client = render_owner(base);
-    add_ref(&client.client.base);
-}
-
-fn render_release(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
-    const client = render_owner(base);
-    return release(&client.client.base);
-}
-
-fn render_has_one_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
-    const client = render_owner(base);
-    return has_one_ref(&client.client.base);
-}
-
-fn render_has_at_least_one_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
-    const client = render_owner(base);
-    return has_at_least_one_ref(&client.client.base);
-}
 
 fn get_view_rect(handler: [*c]cef.cef_render_handler_t, browser: [*c]cef.cef_browser_t, rect: [*c]cef.cef_rect_t) callconv(.c) void {
     defer release_browser_argument(browser);
-    const handler_ptr: *cef.cef_render_handler_t = handler;
-    const client: *Client = @fieldParentPtr("render_handler", handler_ptr);
+    const client = ClientRef("render_handler").getOwner(handler);
 
     rect.* = .{
         .x = 0,
@@ -150,7 +79,7 @@ fn on_paint(
     if (kind != cef.PET_VIEW) return;
     if (buffer == null or width <= 0 or height <= 0) return;
 
-    const client = render_owner(&handler.*.base);
+    const client = ClientRef("render_handler").getOwner(handler);
     const pixel_count = std.math.mul(usize, @intCast(width), @intCast(height)) catch return;
     const byte_count = std.math.mul(usize, pixel_count, 4) catch return;
 
@@ -174,65 +103,21 @@ fn on_paint(
 }
 
 // ========================================
-// Callback Functions for Lifetime 
+// Callback Functions for Lifetime
 // ========================================
 
-fn lifespan_base_owner(
-   base: [*c]cef.cef_base_ref_counted_t,
-) *Client {
-   const base_ptr: *cef.cef_base_ref_counted_t = base;
-   const handler: *cef.cef_life_span_handler_t =
-       @fieldParentPtr("base", base_ptr);
-   return lifespan_owner(handler);
-}
-
-fn lifespan_add_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) void {
-   const client = lifespan_base_owner(base);
-   add_ref(&client.client.base);
-}
-
-fn lifespan_release(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
-   const client = lifespan_base_owner(base);
-   return release(&client.client.base);
-}
-
-fn lifespan_has_one_ref(base: [*c]cef.cef_base_ref_counted_t) callconv(.c) c_int {
-   const client = lifespan_base_owner(base);
-   return has_one_ref(&client.client.base);
-}
-
-fn lifespan_has_at_least_one_ref(
-   base: [*c]cef.cef_base_ref_counted_t,
-) callconv(.c) c_int {
-   const client = lifespan_base_owner(base);
-   return has_at_least_one_ref(&client.client.base);
-}
-
 fn get_life_span_handler(
-   self: [*c]cef.cef_client_t,
+    self: [*c]cef.cef_client_t,
 ) callconv(.c) [*c]cef.cef_life_span_handler_t {
-   const client = owner(&self.*.base);
-   const handler = &client.lifespan_handler;
+    const client = ClientRef("client").getOwner(self);
+    const handler = &client.lifespan_handler;
 
-   handler.base.add_ref.?(&handler.base);
-   return handler;
+    handler.base.add_ref.?(&handler.base);
+    return handler;
 }
 
-fn lifespan_owner(
-    self: [*c]cef.cef_life_span_handler_t
-    ) *Client {
-    const handler: *cef.cef_life_span_handler_t = self;
-    const client: *Client = @fieldParentPtr("lifespan_handler", handler);
-    return client;
-}
-
-fn on_after_created(
-    self: [*c]cef.cef_life_span_handler_t,
-    browser_ptr: [*c]cef.cef_browser_t
-    ) callconv(.c) void {
-    const handler: *cef.cef_life_span_handler_t = self;
-
-    const client = lifespan_owner(handler);
+fn on_after_created(self: [*c]cef.cef_life_span_handler_t, browser_ptr: [*c]cef.cef_browser_t) callconv(.c) void {
+    const client = ClientRef("lifespan_handler").getOwner(self);
     const browser: *cef.cef_browser_t = browser_ptr;
 
     assert(client.browser == null);
@@ -260,14 +145,9 @@ fn release_browser_argument(browser: [*c]cef.cef_browser_t) void {
     }
 }
 
-fn on_before_close (
-    self: [*c]cef.cef_life_span_handler_t,
-    browser_arg: [*c]cef.cef_browser_t
-    ) callconv(.c) void {
+fn on_before_close(self: [*c]cef.cef_life_span_handler_t, browser_arg: [*c]cef.cef_browser_t) callconv(.c) void {
     defer release_browser_argument(browser_arg);
-    const handler: *cef.cef_life_span_handler_t = self;
-
-    const client = lifespan_owner(handler);
+    const client = ClientRef("lifespan_handler").getOwner(self);
     assert(client.browser != null);
     assert(client.browser == browser_arg);
     assert(!client.browser_creation_pending);
@@ -286,28 +166,28 @@ fn on_before_close (
 // ========================================
 
 test "get_render_handler returns an owned reference" {
-   const client = try create_client(std.testing.allocator);
-   defer _ = client.client.base.release.?(&client.client.base);
+    const client = try create_client(std.testing.allocator);
+    defer _ = client.client.base.release.?(&client.client.base);
 
-   const handler = client.client.get_render_handler.?(&client.client);
-   defer _ = handler.*.base.release.?(&handler.*.base);
+    const handler = client.client.get_render_handler.?(&client.client);
+    defer _ = handler.*.base.release.?(&handler.*.base);
 
-   try std.testing.expect(handler == &client.render_handler);
-   try std.testing.expectEqual(
-       @as(u32, 2),
-       client.ref_count.load(.acquire),
-   );
+    try std.testing.expect(handler == &client.render_handler);
+    try std.testing.expectEqual(
+        @as(u32, 2),
+        client.ref_count.load(.acquire),
+    );
 }
 
 // ========================================
-// Render Callback Functions Tests 
+// Render Callback Functions Tests
 // ========================================
 
 test "render handler shares client reference count" {
     const client = try create_client(std.testing.allocator);
     const base = &client.render_handler.base;
 
-    try std.testing.expect(render_owner(base) == client);
+    try std.testing.expect(ClientRef("render_handler").fromBase(base) == client);
     try std.testing.expectEqual(@as(c_int, 1), base.has_one_ref.?(base));
     base.add_ref.?(base);
     try std.testing.expectEqual(@as(u32, 2), client.ref_count.load(.acquire));
@@ -347,7 +227,7 @@ test "on_paint copies pixels into owned storage" {
 }
 
 // ========================================
-// Lifetime Callback Functions Tests 
+// Lifetime Callback Functions Tests
 // ========================================
 
 test "browser callback references are consumed including skipped frames" {
@@ -392,16 +272,15 @@ test "browser callback references are consumed including skipped frames" {
 }
 
 test "lifespan handler returns an owned reference" {
-   const client = try create_client(std.testing.allocator);
-   defer _ = client.client.base.release.?(&client.client.base);
+    const client = try create_client(std.testing.allocator);
+    defer _ = client.client.base.release.?(&client.client.base);
 
-   const handler = client.client.get_life_span_handler.?(&client.client);
-   defer _ = handler.*.base.release.?(&handler.*.base);
+    const handler = client.client.get_life_span_handler.?(&client.client);
+    defer _ = handler.*.base.release.?(&handler.*.base);
 
-   try std.testing.expect(handler == &client.lifespan_handler);
-   try std.testing.expectEqual(
-       @as(u32, 2),
-       client.ref_count.load(.acquire),
-   );
+    try std.testing.expect(handler == &client.lifespan_handler);
+    try std.testing.expectEqual(
+        @as(u32, 2),
+        client.ref_count.load(.acquire),
+    );
 }
-
