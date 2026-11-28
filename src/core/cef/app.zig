@@ -4,6 +4,9 @@ const assert = @import("std").debug.assert;
 
 const App = @import("../constants.zig").App;
 
+/// Returns a pointer to an initialised App struct
+///
+/// *Freeing this will be the caller's responsibility*
 pub fn create_app(allocator: std.mem.Allocator) !*App {
     const app = try allocator.create(App);
 

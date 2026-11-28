@@ -1,3 +1,5 @@
+//! Functions that calls required callback functions on trigger of an event from the GTK application
+
 const std = @import("std");
 const Browser = @import("../core/cef/browser.zig");
 

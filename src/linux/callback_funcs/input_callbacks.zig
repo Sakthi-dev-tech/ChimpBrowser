@@ -1,3 +1,5 @@
+//! All callback functions for any input events
+
 const std = @import("std");
 const cef = @import("cef");
 const adw = @import("adw");
@@ -89,10 +91,17 @@ pub fn mouse_released(gesture: *adw.GtkGestureClick, count: c_int, x: f64, y: f6
 }
 
 pub fn mouse_scrolled_vert(_: *adw.GtkEventControllerScroll, dx: f64, dy: f64, data: adw.gpointer) callconv(.c) adw.gboolean {
-    std.debug.print("Mouse scroll vert event triggered\n", .{});
     const client: *Client = @ptrCast(@alignCast(data.?));
-    _ = client.browser orelse return 0;
+    const browser = client.browser orelse return 0;
 
-    std.debug.print("Mouse scroll dx: {}, dy: {}\n", .{dx, dy});
+    const host = browser.get_host.?(browser);
+    defer _ = host.*.base.release.?(&host.*.base);
+
+    const mouse_event: cef.cef_mouse_event_t = .{ .x = 600, .y = 600, .modifiers = 0 };
+    const wheel_dx: c_int = @intFromFloat(-dx * 120.0); // Negative for dx and dy as cef and GTK handles the scroll direction differently
+    const wheel_dy: c_int = @intFromFloat(-dy * 120.0);
+
+    host.*.send_mouse_wheel_event.?(host, &mouse_event, wheel_dx, wheel_dy);
+
     return 1;
 }

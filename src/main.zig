@@ -6,7 +6,7 @@ const cef_browser = @import("core/cef/browser.zig");
 const cef_app = @import("core/cef/app.zig");
 const cef_client = @import("core/cef/client.zig");
 
-const linux = @import("linux/main_entry.zig");
+const linux = @import("linux/event_dispatcher.zig");
 
 pub fn main(init: std.process.Init.Minimal) !void {
     var safe: std.heap.SafeAllocator = .init(std.heap.page_allocator, .{});

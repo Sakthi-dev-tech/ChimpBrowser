@@ -1,3 +1,5 @@
+//! All callback functions for rendering events
+
 const Browser = @import("../../core/cef/browser.zig");
 const Client = @import("../../core/constants.zig").Client;
 
