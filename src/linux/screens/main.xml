@@ -52,13 +52,16 @@
                                     <object class="GtkImage">
                                         <property name="icon-name">channel-secure-symbolic</property>
                                         <property name="pixel-size">16</property>
-                                        <property name="tooltip-text">Secure connection (placeholder)</property>
+                                        <property name="tooltip-text">Secure connection
+                                            (placeholder)</property>
                                     </object>
                                 </child>
                                 <child>
                                     <object class="GtkLabel">
                                         <property name="use-markup">true</property>
-                                        <property name="label">&lt;span weight="medium" foreground="#F1F1F0"&gt;fieldnotes.design&lt;/span&gt;&lt;span foreground="#9D9D9C"&gt;/journal/attention&lt;/span&gt;</property>
+                                        <property name="label">&lt;span weight="medium"
+                                            foreground="#F1F1F0"&gt;fieldnotes.design&lt;/span&gt;&lt;span
+                                            foreground="#9D9D9C"&gt;/journal/attention&lt;/span&gt;</property>
                                         <property name="xalign">0</property>
                                         <property name="hexpand">true</property>
                                         <property name="ellipsize">end</property>
