@@ -1,9 +1,7 @@
 //! All callback functions for rendering events
 
-const Browser = @import("../../core/cef/browser.zig");
 const Client = @import("../../core/constants.zig").Client;
 
-const assert = @import("std").debug.assert;
 const adw = @import("adw");
 const cef = @import("cef");
 
@@ -21,39 +19,23 @@ pub fn draw_browser(
     if (client.pixel_width <= 0 or client.pixel_height <= 0) return;
     if (client.pixels.len == 0) return;
 
-    const surface = adw.cairo_image_surface_create(
+    const stride = adw.cairo_format_stride_for_width(adw.CAIRO_FORMAT_ARGB32, client.pixel_width);
+    if (stride <= 0) return;
+    const expected_len = @as(usize, @intCast(stride)) * @as(usize, @intCast(client.pixel_height));
+    if (expected_len != client.pixels.len) return;
+
+    const surface = adw.cairo_image_surface_create_for_data(
+        client.pixels.ptr,
         adw.CAIRO_FORMAT_ARGB32,
         client.pixel_width,
-        client.pixel_height
+        client.pixel_height,
+        stride
         );
     defer adw.cairo_surface_destroy(surface);
 
     if (adw.cairo_surface_status(surface) != adw.CAIRO_STATUS_SUCCESS) {
         return;
     }
-
-    adw.cairo_surface_flush(surface);
-
-   const destination = adw.cairo_image_surface_get_data(surface);
-   const stride: usize = @intCast(adw.cairo_image_surface_get_stride(surface));
-   const row_bytes: usize = @as(usize, @intCast(client.pixel_width)) * 4;
-   const height: usize = @intCast(client.pixel_height);
-
-   assert(destination != null);
-   assert(stride >= row_bytes);
-   assert(client.pixels.len == row_bytes * height);
-
-   for (0..height) |row| {
-    const source_offset = row * row_bytes;
-    const destination_offset = row * stride;
-
-    @memcpy(
-       destination[destination_offset..][0..row_bytes],
-       client.pixels[source_offset..][0..row_bytes] 
-    );
-   }
-
-   adw.cairo_surface_mark_dirty(surface);
 
    adw.cairo_save(cr);
    defer adw.cairo_restore(cr);
