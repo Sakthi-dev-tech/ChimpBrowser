@@ -138,6 +138,7 @@ fn on_after_created(self: [*c]cef.cef_life_span_handler_t, browser_ptr: [*c]cef.
     }
 }
 
+/// Release browser reference when passed in as an argument
 fn release_browser_argument(browser: [*c]cef.cef_browser_t) void {
     // Non-self ref-counted callback arguments transfer a reference to us.
     if (browser != null) {
@@ -151,7 +152,7 @@ fn on_before_close(self: [*c]cef.cef_life_span_handler_t, browser_arg: [*c]cef.c
 
     assert(client.browser != null);
     assert(client.browser == browser_arg);
-    assert(!client.browser_creation_pending);
+    assert(!client.browser_creation_pending); // Browser should not be creating now
 
     if (client.browser) |browser| {
         client.browser = null;

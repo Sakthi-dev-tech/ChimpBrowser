@@ -42,4 +42,12 @@ pub const Client = struct {
     // CEF can notify GTK to refresh
     redraw_context: ?*anyopaque = null,
     request_redraw: ?*const fn (?*anyopaque) void = null,
+
+    // Browser Variables
+    browser_current_mode: BROWSER_MODES = BROWSER_MODES.NORMAL,
+};
+
+pub const BROWSER_MODES = enum {
+    NORMAL,
+    INSERT,
 };
