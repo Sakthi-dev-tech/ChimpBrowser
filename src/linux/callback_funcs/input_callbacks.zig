@@ -5,6 +5,9 @@ const cef = @import("cef");
 const adw = @import("adw");
 
 const Client = @import("../../core/constants.zig").Client;
+const BrowserMode = @import("../../core/constants.zig").BROWSER_MODES;
+const utils = @import("../../core/utils.zig");
+const scroll_script = @embedFile("../../assets/javascript_scripts/scroll_logic.js");
 
 // ========================================
 // Mouse Events
@@ -135,6 +138,7 @@ pub fn handle_general_keyboard_events(
 ) callconv(.c) adw.gboolean {
     const client: *Client = @ptrCast(@alignCast(data.?));
 
+    // WARNING: Might have a bug when other keys are pressed alongside control
     if ((state & adw.GDK_CONTROL_MASK) != 0 and keyval == adw.GDK_KEY_l) {
         return jump_to_edit_url(client.input_context.?.url_entry);
     }
@@ -142,6 +146,7 @@ pub fn handle_general_keyboard_events(
     return 0; // None of our cases handle it, let the GTK app handle it
 }
 
+/// This function allows the user to jump to the URL to edit it
 fn jump_to_edit_url(
     entry: *adw.GtkWidget
 ) callconv(.c) adw.gboolean {
