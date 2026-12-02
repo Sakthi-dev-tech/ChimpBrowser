@@ -1,5 +1,6 @@
 const std = @import("std");
 const cef = @import("cef");
+const adw = @import("adw");
 
 pub const App = struct {
     app: cef.cef_app_t,
@@ -45,9 +46,14 @@ pub const Client = struct {
 
     // Browser Variables
     browser_current_mode: BROWSER_MODES = BROWSER_MODES.NORMAL,
+    input_context: ?InputContext = null
 };
 
 pub const BROWSER_MODES = enum {
     NORMAL,
     INSERT,
+};
+
+pub const InputContext = struct {
+    url_entry: *adw.GtkWidget
 };

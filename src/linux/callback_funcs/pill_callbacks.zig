@@ -41,29 +41,3 @@ pub fn url_entry_activated(
     const root = adw.gtk_widget_get_root(@ptrCast(entry));
     adw.gtk_window_set_focus(@ptrCast(@alignCast(root)), null);
 }
-
-pub fn jump_to_edit_url(
-    _: *adw.GtkEventControllerKey,
-    keyval: adw.guint,
-    _: adw.guint,
-    state: adw.GdkModifierType,
-    data: adw.gpointer,
-) callconv(.c) adw.gboolean {
-    const modifiers = state & (adw.GDK_CONTROL_MASK |
-        adw.GDK_SHIFT_MASK |
-        adw.GDK_ALT_MASK |
-        adw.GDK_SUPER_MASK);
-
-    if (modifiers != adw.GDK_CONTROL_MASK or
-        (keyval != adw.GDK_KEY_l and keyval != adw.GDK_KEY_L))
-    {
-        return 0;
-    }
-
-    const entry: *adw.GtkWidget = @ptrCast(@alignCast(data.?));
-
-    _ = adw.gtk_widget_grab_focus(entry);
-    adw.gtk_editable_select_region(@ptrCast(entry), 0, -1);
-
-    return 1; // Consume the shortcut instead of forwarding it.
-}

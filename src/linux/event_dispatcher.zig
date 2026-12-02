@@ -176,14 +176,21 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     const url_entry = adw.gtk_builder_get_object(builder, "url-text").?;
     _ = adw.g_signal_connect_data(
         url_entry,
-        "activate",
+        "activate", // This is when "ENTER" is pressed when editing the URL
         adw.G_CALLBACK(PillCallbacks.url_entry_activated),
         client,
         null,
         0
         );
 
+    // ========================================
+    // Key Pressed Functions 
+    // ========================================
     const keys = adw.gtk_event_controller_key_new();
+    client.input_context = .{
+        .url_entry = @ptrCast(url_entry)
+    };
+
     adw.gtk_event_controller_set_propagation_phase(
         keys,
         adw.GTK_PHASE_CAPTURE
@@ -192,8 +199,8 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     _ = adw.g_signal_connect_data(
         keys,
         "key-pressed",
-        adw.G_CALLBACK(PillCallbacks.jump_to_edit_url),
-        url_entry,
+        adw.G_CALLBACK(InputCallbacks.handle_general_keyboard_events),
+        client,
         null,
         0
         );

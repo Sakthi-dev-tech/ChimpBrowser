@@ -100,11 +100,7 @@ pub fn mouse_moved(controller: *adw.GtkEventControllerMotion, x: f64, y: f64, da
     defer _ = host.*.base.release.?(&host.*.base);
 
     const state = adw.gtk_event_controller_get_current_event_state(@ptrCast(controller));
-    const event: cef.cef_mouse_event_t = .{
-        .x = client.cursor_x,
-        .y = client.cursor_y,
-        .modifiers = get_base_modifiers(state)
-    };
+    const event: cef.cef_mouse_event_t = .{ .x = client.cursor_x, .y = client.cursor_y, .modifiers = get_base_modifiers(state) };
 
     host.*.send_mouse_move_event.?(host, &event, 0);
 }
@@ -116,11 +112,7 @@ pub fn mouse_scrolled_vert(_: *adw.GtkEventControllerScroll, dx: f64, dy: f64, d
     const host = browser.get_host.?(browser);
     defer _ = host.*.base.release.?(&host.*.base);
 
-    const mouse_event: cef.cef_mouse_event_t = .{
-        .x = client.cursor_x,
-        .y = client.cursor_y,
-        .modifiers = 0 
-    };
+    const mouse_event: cef.cef_mouse_event_t = .{ .x = client.cursor_x, .y = client.cursor_y, .modifiers = 0 };
 
     // Negative for dx and dy as cef and GTK handles the scroll direction differently
     const wheel_dx: c_int = @intFromFloat(-dx * 120.0);
@@ -129,4 +121,32 @@ pub fn mouse_scrolled_vert(_: *adw.GtkEventControllerScroll, dx: f64, dy: f64, d
     host.*.send_mouse_wheel_event.?(host, &mouse_event, wheel_dx, wheel_dy);
 
     return 1;
+}
+
+// ========================================
+// Keyboard Events
+// ========================================
+pub fn handle_general_keyboard_events(
+    _: *adw.GtkEventControllerKey,
+    keyval: adw.guint,
+    _: adw.guint,
+    state: adw.GdkModifierType,
+    data: adw.gpointer,
+) callconv(.c) adw.gboolean {
+    const client: *Client = @ptrCast(@alignCast(data.?));
+
+    if ((state & adw.GDK_CONTROL_MASK) != 0 and keyval == adw.GDK_KEY_l) {
+        return jump_to_edit_url(client.input_context.?.url_entry);
+    }
+
+    return 0; // None of our cases handle it, let the GTK app handle it
+}
+
+fn jump_to_edit_url(
+    entry: *adw.GtkWidget
+) callconv(.c) adw.gboolean {
+    _ = adw.gtk_widget_grab_focus(entry);
+    adw.gtk_editable_select_region(@ptrCast(entry), 0, -1);
+
+    return 1; // Consume the shortcut instead of forwarding it.
 }
