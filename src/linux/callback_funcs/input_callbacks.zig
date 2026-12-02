@@ -130,7 +130,7 @@ pub fn mouse_scrolled_vert(_: *adw.GtkEventControllerScroll, dx: f64, dy: f64, d
 // Keyboard Events
 // ========================================
 pub fn handle_general_keyboard_events(
-    _: *adw.GtkEventControllerKey,
+    controller: *adw.GtkEventControllerKey,
     keyval: adw.guint,
     _: adw.guint,
     state: adw.GdkModifierType,
@@ -139,19 +139,56 @@ pub fn handle_general_keyboard_events(
     const client: *Client = @ptrCast(@alignCast(data.?));
 
     // WARNING: Might have a bug when other keys are pressed alongside control
+    // Ctrl+l => jump to edit URL
     if ((state & adw.GDK_CONTROL_MASK) != 0 and keyval == adw.GDK_KEY_l) {
-        return jump_to_edit_url(client.input_context.?.url_entry);
+        return handle_jump_to_edit_url(client.input_context.?.url_entry);
+    } else if (keyval == adw.GDK_KEY_s and client.browser_current_mode == .NORMAL) { // User wants to scroll
+        const widget = adw.gtk_event_controller_get_widget(@ptrCast(controller));
+        const root = adw.gtk_widget_get_root(widget) orelse return 0;
+
+        // Let focused GTK widgets, handle the current key input
+        if (adw.gtk_root_get_focus(root)) |focus| {
+            const entry = client.input_context.?.url_entry;
+
+            // Checks if URL entry is focused
+            if (focus == entry or adw.gtk_widget_is_ancestor(focus, entry) != 0) {
+                return 0;
+            }
+        }
+
+        return handle_choose_scroll_area(client);
+    } else if (keyval == adw.GDK_KEY_Escape) { // Reset mode to Normal
+        client.browser_current_mode = .NORMAL;
+        return 1;
     }
 
     return 0; // None of our cases handle it, let the GTK app handle it
 }
 
 /// This function allows the user to jump to the URL to edit it
-fn jump_to_edit_url(
-    entry: *adw.GtkWidget
-) callconv(.c) adw.gboolean {
+fn handle_jump_to_edit_url(entry: *adw.GtkWidget) callconv(.c) adw.gboolean {
     _ = adw.gtk_widget_grab_focus(entry);
     adw.gtk_editable_select_region(@ptrCast(entry), 0, -1);
 
     return 1; // Consume the shortcut instead of forwarding it.
+}
+
+/// Draws on the DOM scrollable elements for the user to choose from
+fn handle_choose_scroll_area(client: *Client) callconv(.c) adw.gboolean {
+    std.debug.print("Intent to scroll function triggered\n", .{});
+    const browser = client.browser orelse return 0;
+    const frame = browser.get_main_frame.?(browser) orelse return 0;
+    defer _ = frame.*.base.release.?(&frame.*.base);
+
+    var script = utils.cef_string_from_utf8(scroll_script) catch return 1;
+    defer cef.cef_string_clear(&script);
+
+    var source = utils.cef_string_from_utf8("chimp://scripts/scroll_logic.js")
+        catch return 1;
+    defer cef.cef_string_clear(&source);
+
+    frame.*.execute_java_script.?(frame, &script, &source, 1);
+
+    client.browser_current_mode = .SCROLL;
+    return 1;
 }
