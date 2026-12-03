@@ -207,7 +207,6 @@ fn handle_jump_to_edit_url(entry: *adw.GtkWidget) callconv(.c) adw.gboolean {
 
 /// Draws on the DOM scrollable elements for the user to choose from
 fn handle_choose_scroll_area(client: *Client) callconv(.c) adw.gboolean {
-    std.debug.print("Intent to scroll function triggered\n", .{});
     const browser = client.browser orelse return 0;
     const frame = browser.get_main_frame.?(browser) orelse return 0;
     defer _ = frame.*.base.release.?(&frame.*.base);
