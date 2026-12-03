@@ -140,29 +140,29 @@ pub fn handle_general_keyboard_events(
 ) callconv(.c) adw.gboolean {
     const client: *Client = @ptrCast(@alignCast(data.?));
 
+    const shortcut_modifiers = state & (adw.GDK_CONTROL_MASK | adw.GDK_ALT_MASK | adw.GDK_SUPER_MASK | adw.GDK_SHIFT_MASK | adw.GDK_META_MASK | adw.GDK_HYPER_MASK);
+
+    if (shortcut_modifiers == adw.GDK_CONTROL_MASK and keyval == adw.GDK_KEY_l) {
+        return handle_jump_to_edit_url(client.input_context.?.url_entry);
+    }
+
+    const widget = adw.gtk_event_controller_get_widget(@ptrCast(controller));
+    const root = adw.gtk_widget_get_root(widget) orelse return 0;
+
+    if (adw.gtk_root_get_focus(root)) |focus| {
+        const entry = client.input_context.?.url_entry;
+        if (focus == entry or adw.gtk_widget_is_ancestor(focus, entry) != 0) {
+            return 0;
+        }
+    }
+
+    // If some shortcut modifier is pressed, we return not handled as it might be used by GTK
+    if (shortcut_modifiers != 0) return 0; 
+
     switch (client.browser_current_mode) {
         .normal => {
-            if ((state & adw.GDK_CONTROL_MASK) != 0 and keyval == adw.GDK_KEY_l) {
-                // WARNING: Might have a bug when other keys are pressed alongside control
-                // Ctrl+l => jump to edit URL
-
-                return handle_jump_to_edit_url(client.input_context.?.url_entry);
-            } else if (keyval == adw.GDK_KEY_s) {
+            if (keyval == adw.GDK_KEY_s) {
                 // User wants to scroll
-
-                const widget = adw.gtk_event_controller_get_widget(@ptrCast(controller));
-                const root = adw.gtk_widget_get_root(widget) orelse return 0;
-
-                // Let focused GTK widgets, handle the current key input
-                if (adw.gtk_root_get_focus(root)) |focus| {
-                    const entry = client.input_context.?.url_entry;
-
-                    // Checks if URL entry is focused
-                    if (focus == entry or adw.gtk_widget_is_ancestor(focus, entry) != 0) {
-                        return 0;
-                    }
-                }
-
                 return handle_choose_scroll_area(client);
             } else if (keyval == adw.GDK_KEY_h) {
                 return trigger_scroll(client, ScrollDirection.left);
@@ -178,7 +178,6 @@ pub fn handle_general_keyboard_events(
         .scroll => {
             if (keyval >= adw.GDK_KEY_1 and keyval <= adw.GDK_KEY_9) {
                 // User chose a scroll section
-
                 const number = keyval - adw.GDK_KEY_0;
 
                 client.browser_current_mode = .normal;
@@ -265,6 +264,10 @@ fn trigger_scroll(client: *Client, scroll_dir: ScrollDirection) adw.gboolean {
 
     return 1;
 }
+
+// ========================================
+// Constant Declarations for this File 
+// ========================================
 
 const Offset = struct {
     left: f64,
