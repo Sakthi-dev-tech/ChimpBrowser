@@ -141,7 +141,7 @@ pub fn handle_general_keyboard_events(
     const client: *Client = @ptrCast(@alignCast(data.?));
 
     switch (client.browser_current_mode) {
-        .NORMAL => {
+        .normal => {
             if ((state & adw.GDK_CONTROL_MASK) != 0 and keyval == adw.GDK_KEY_l) {
                 // WARNING: Might have a bug when other keys are pressed alongside control
                 // Ctrl+l => jump to edit URL
@@ -175,13 +175,13 @@ pub fn handle_general_keyboard_events(
             }
         },
 
-        .SCROLL => {
+        .scroll => {
             if (keyval >= adw.GDK_KEY_1 and keyval <= adw.GDK_KEY_9) {
                 // User chose a scroll section
 
                 const number = keyval - adw.GDK_KEY_0;
 
-                client.browser_current_mode = .NORMAL;
+                client.browser_current_mode = .normal;
                 return handle_select_scroll_area(client, number);
             }
         },
@@ -191,7 +191,7 @@ pub fn handle_general_keyboard_events(
 
     if (keyval == adw.GDK_KEY_Escape) {
         // reset mode to normal
-        client.browser_current_mode = .NORMAL;
+        client.browser_current_mode = .normal;
         return 1;
     }
 
@@ -221,7 +221,7 @@ fn handle_choose_scroll_area(client: *Client) callconv(.c) adw.gboolean {
 
     frame.*.execute_java_script.?(frame, &script, &source, 1);
 
-    client.browser_current_mode = .SCROLL;
+    client.browser_current_mode = .scroll;
     return 1;
 }
 

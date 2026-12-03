@@ -45,14 +45,14 @@ pub const Client = struct {
     request_redraw: ?*const fn (?*anyopaque) void = null,
 
     // Browser Variables
-    browser_current_mode: BROWSER_MODES = BROWSER_MODES.NORMAL,
+    browser_current_mode: BROWSER_MODES = BROWSER_MODES.normal,
     input_context: ?InputContext = null
 };
 
 pub const BROWSER_MODES = enum {
-    NORMAL,
-    INSERT,
-    SCROLL
+    normal,
+    insert,
+    scroll
 };
 
 pub const InputContext = struct {
