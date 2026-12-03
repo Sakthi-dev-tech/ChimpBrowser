@@ -9,6 +9,8 @@ const BrowserMode = @import("../../core/constants.zig").BROWSER_MODES;
 const utils = @import("../../core/utils.zig");
 const scroll_script = @embedFile("../../assets/javascript_scripts/scroll_logic.js");
 
+const SCROLL_PX = 120.0;
+
 // ========================================
 // Mouse Events
 // ========================================
@@ -118,8 +120,8 @@ pub fn mouse_scrolled_vert(_: *adw.GtkEventControllerScroll, dx: f64, dy: f64, d
     const mouse_event: cef.cef_mouse_event_t = .{ .x = client.cursor_x, .y = client.cursor_y, .modifiers = 0 };
 
     // Negative for dx and dy as cef and GTK handles the scroll direction differently
-    const wheel_dx: c_int = @intFromFloat(-dx * 120.0);
-    const wheel_dy: c_int = @intFromFloat(-dy * 120.0);
+    const wheel_dx: c_int = @intFromFloat(-dx * SCROLL_PX);
+    const wheel_dy: c_int = @intFromFloat(-dy * SCROLL_PX);
 
     host.*.send_mouse_wheel_event.?(host, &mouse_event, wheel_dx, wheel_dy);
 
@@ -143,11 +145,11 @@ pub fn handle_general_keyboard_events(
             if ((state & adw.GDK_CONTROL_MASK) != 0 and keyval == adw.GDK_KEY_l) {
                 // WARNING: Might have a bug when other keys are pressed alongside control
                 // Ctrl+l => jump to edit URL
-                
+
                 return handle_jump_to_edit_url(client.input_context.?.url_entry);
             } else if (keyval == adw.GDK_KEY_s) {
                 // User wants to scroll
-                
+
                 const widget = adw.gtk_event_controller_get_widget(@ptrCast(controller));
                 const root = adw.gtk_widget_get_root(widget) orelse return 0;
 
@@ -162,13 +164,21 @@ pub fn handle_general_keyboard_events(
                 }
 
                 return handle_choose_scroll_area(client);
+            } else if (keyval == adw.GDK_KEY_h) {
+                return trigger_scroll(client, ScrollDirection.left);
+            } else if (keyval == adw.GDK_KEY_j) {
+                return trigger_scroll(client, ScrollDirection.down);
+            } else if (keyval == adw.GDK_KEY_k) {
+                return trigger_scroll(client, ScrollDirection.up);
+            } else if (keyval == adw.GDK_KEY_l) {
+                return trigger_scroll(client, ScrollDirection.right);
             }
         },
 
         .SCROLL => {
             if (keyval >= adw.GDK_KEY_1 and keyval <= adw.GDK_KEY_9) {
                 // User chose a scroll section
-                
+
                 const number = keyval - adw.GDK_KEY_0;
 
                 client.browser_current_mode = .NORMAL;
@@ -176,13 +186,12 @@ pub fn handle_general_keyboard_events(
             }
         },
 
-        else => {
-        },
+        else => {},
     }
 
-    if (keyval == adw.gdk_key_escape) {
+    if (keyval == adw.GDK_KEY_Escape) {
         // reset mode to normal
-        client.browser_current_mode = .normal;
+        client.browser_current_mode = .NORMAL;
         return 1;
     }
 
@@ -235,3 +244,45 @@ fn handle_select_scroll_area(client: *Client, number: u32) adw.gboolean {
 
     return 1;
 }
+
+fn trigger_scroll(client: *Client, scroll_dir: ScrollDirection) adw.gboolean {
+    const browser = client.browser orelse return 1;
+    const frame = browser.get_main_frame.?(browser) orelse return 1;
+    defer _ = frame.*.base.release.?(&frame.*.base);
+
+    const offset: Offset = scroll_dir.offset();
+
+    var buffer: [64]u8 = undefined;
+    const code = std.fmt.bufPrint(&buffer, "window.chimpScroll?.scrollBy({d}, {d});", .{ offset.left, offset.top }) catch return 1;
+
+    var script = utils.cef_string_from_utf8(code) catch return 1;
+    defer cef.cef_string_clear(&script);
+
+    var source = utils.cef_string_from_utf8("chimp://scripts/scroll_logic.js") catch return 1;
+    defer cef.cef_string_clear(&source);
+
+    frame.*.execute_java_script.?(frame, &script, &source, 1);
+
+    return 1;
+}
+
+const Offset = struct {
+    left: f64,
+    top: f64,
+};
+
+const ScrollDirection = enum {
+    left,
+    down,
+    up,
+    right,
+
+    fn offset(self: ScrollDirection) Offset {
+        return switch (self) {
+            .left => .{ .left = -SCROLL_PX, .top = 0 },
+            .down => .{ .left = 0, .top = SCROLL_PX },
+            .up => .{ .left = 0, .top = -SCROLL_PX },
+            .right => .{ .left = SCROLL_PX, .top = 0 },
+        };
+    }
+};

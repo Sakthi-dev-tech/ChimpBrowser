@@ -13,7 +13,7 @@ pub fn create_browser(client: *cef.cef_client_t) !void {
     var browser_settings = std.mem.zeroes(cef.cef_browser_settings_t);
     browser_settings.size = @sizeOf(cef.cef_browser_settings_t);
 
-    const url_text = "https://ziglang.org/documentation/0.17.0/#Zig-Standard-Library";
+    const url_text = "https://ziglang.org/documentation/0.16.0/#Slices";
     var url = std.mem.zeroes(cef.cef_string_t);
     if (cef.cef_string_from_ascii(url_text.ptr, url_text.len, &url) == 0) {
         return error.StringConversionFailed;
