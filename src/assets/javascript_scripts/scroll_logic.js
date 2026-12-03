@@ -78,12 +78,12 @@
         targets,
 
         select(index) {
-            const target = targets[index - 1]; // Change 1-index back to 0-indexed
+            overlay.remove();
 
+            const target = targets[index - 1]; // Change 1-index back to 0-indexed
             if (!target?.element.isConnected) return false;
 
             selected = target.element;
-            overlay.remove();
             return true;
         },
 

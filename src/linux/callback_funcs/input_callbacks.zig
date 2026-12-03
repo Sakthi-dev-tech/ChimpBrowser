@@ -5,7 +5,7 @@ const cef = @import("cef");
 const adw = @import("adw");
 
 const Client = @import("../../core/constants.zig").Client;
-const BrowserMode = @import("../../core/constants.zig").BROWSER_MODES;
+const BrowserModes = @import("../../core/constants.zig").BROWSER_MODES;
 const utils = @import("../../core/utils.zig");
 const scroll_script = @embedFile("../../assets/javascript_scripts/scroll_logic.js");
 
@@ -180,7 +180,7 @@ pub fn handle_general_keyboard_events(
                 // User chose a scroll section
                 const number = keyval - adw.GDK_KEY_0;
 
-                client.browser_current_mode = .normal;
+                set_mode(client, .normal);
                 return handle_select_scroll_area(client, number);
             }
         },
@@ -190,7 +190,7 @@ pub fn handle_general_keyboard_events(
 
     if (keyval == adw.GDK_KEY_Escape) {
         // reset mode to normal
-        client.browser_current_mode = .normal;
+        set_mode(client, .normal);
         return 1;
     }
 
@@ -219,7 +219,7 @@ fn handle_choose_scroll_area(client: *Client) callconv(.c) adw.gboolean {
 
     frame.*.execute_java_script.?(frame, &script, &source, 1);
 
-    client.browser_current_mode = .scroll;
+    set_mode(client, .scroll);
     return 1;
 }
 
@@ -262,6 +262,25 @@ fn trigger_scroll(client: *Client, scroll_dir: ScrollDirection) adw.gboolean {
     frame.*.execute_java_script.?(frame, &script, &source, 1);
 
     return 1;
+}
+
+fn set_mode(client: *Client, n_mode: BrowserModes) void {
+    const label = client.input_context.?.mode_label;
+    const widget: *adw.GtkWidget = @ptrCast(@alignCast(label));
+
+    adw.gtk_widget_remove_css_class(
+        widget,
+        @tagName(client.browser_current_mode)
+        );
+
+    client.browser_current_mode = n_mode;
+
+    adw.gtk_label_set_text(label, switch (n_mode) {
+        .normal => "NORMAL",
+        .insert => "INSERT",
+        .scroll => "SCROLL"
+    });
+    adw.gtk_widget_add_css_class(widget, @tagName(n_mode));
 }
 
 // ========================================

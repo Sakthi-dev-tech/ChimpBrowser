@@ -56,5 +56,6 @@ pub const BROWSER_MODES = enum {
 };
 
 pub const InputContext = struct {
-    url_entry: *adw.GtkWidget
+    url_entry: *adw.GtkWidget,
+    mode_label: *adw.GtkLabel
 };

@@ -188,7 +188,8 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     // ========================================
     const keys = adw.gtk_event_controller_key_new();
     client.input_context = .{
-        .url_entry = @ptrCast(url_entry)
+        .url_entry = @ptrCast(url_entry),
+        .mode_label = @ptrCast(adw.gtk_builder_get_object(builder, "mode-label").?)
     };
 
     adw.gtk_event_controller_set_propagation_phase(

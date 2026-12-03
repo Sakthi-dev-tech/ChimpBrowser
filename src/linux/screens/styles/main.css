@@ -1,3 +1,9 @@
+:root {
+    --normal-colour: #a7c4b5;
+    --insert-colour: #a6e3a1;
+    --scroll-colour: #e5c890;
+}
+
 .pill-style {
     padding-right: 16px;
     border-radius: 20px;
@@ -34,12 +40,22 @@
     min-width: 100px;
     border-radius: 20px;
     background-color: #0d0e10;
-    color: #a7c4b5;
+    color: var(--normal-colour);
     border: none;
     font-family: monospace;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 1.2px;
+}
+
+.pill-mode.normal {
+    color: var(--normal-colour);
+}
+.pill-mode.insert {
+    color: var(--insert-colour);
+}
+.pill-mode.scroll {
+    color: var(--scroll-colour);
 }
 
 .url-entry {

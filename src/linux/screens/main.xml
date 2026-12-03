@@ -33,7 +33,7 @@
                         </style>
 
                         <child>
-                            <object class="GtkLabel">
+                            <object class="GtkLabel" id="mode-label">
                                 <property name="label">NORMAL</property>
                                 <style>
                                     <class name="pill-mode"/>
