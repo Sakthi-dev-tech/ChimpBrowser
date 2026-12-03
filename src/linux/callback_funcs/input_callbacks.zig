@@ -138,39 +138,55 @@ pub fn handle_general_keyboard_events(
 ) callconv(.c) adw.gboolean {
     const client: *Client = @ptrCast(@alignCast(data.?));
 
-    // WARNING: Might have a bug when other keys are pressed alongside control
-    // Ctrl+l => jump to edit URL
-    if ((state & adw.GDK_CONTROL_MASK) != 0 and keyval == adw.GDK_KEY_l) {
-        return handle_jump_to_edit_url(client.input_context.?.url_entry);
-    } else if (keyval == adw.GDK_KEY_s and client.browser_current_mode == .NORMAL) {
-        // User wants to scroll
-        const widget = adw.gtk_event_controller_get_widget(@ptrCast(controller));
-        const root = adw.gtk_widget_get_root(widget) orelse return 0;
+    switch (client.browser_current_mode) {
+        .NORMAL => {
+            if ((state & adw.GDK_CONTROL_MASK) != 0 and keyval == adw.GDK_KEY_l) {
+                // WARNING: Might have a bug when other keys are pressed alongside control
+                // Ctrl+l => jump to edit URL
+                
+                return handle_jump_to_edit_url(client.input_context.?.url_entry);
+            } else if (keyval == adw.GDK_KEY_s) {
+                // User wants to scroll
+                
+                const widget = adw.gtk_event_controller_get_widget(@ptrCast(controller));
+                const root = adw.gtk_widget_get_root(widget) orelse return 0;
 
-        // Let focused GTK widgets, handle the current key input
-        if (adw.gtk_root_get_focus(root)) |focus| {
-            const entry = client.input_context.?.url_entry;
+                // Let focused GTK widgets, handle the current key input
+                if (adw.gtk_root_get_focus(root)) |focus| {
+                    const entry = client.input_context.?.url_entry;
 
-            // Checks if URL entry is focused
-            if (focus == entry or adw.gtk_widget_is_ancestor(focus, entry) != 0) {
-                return 0;
+                    // Checks if URL entry is focused
+                    if (focus == entry or adw.gtk_widget_is_ancestor(focus, entry) != 0) {
+                        return 0;
+                    }
+                }
+
+                return handle_choose_scroll_area(client);
             }
-        }
+        },
 
-        return handle_choose_scroll_area(client);
-    } else if (keyval >= adw.GDK_KEY_1 and keyval <= adw.GDK_KEY_9 and client.browser_current_mode == .SCROLL) {
-        // User chose a scroll section
-        const number = keyval - adw.GDK_KEY_0;
+        .SCROLL => {
+            if (keyval >= adw.GDK_KEY_1 and keyval <= adw.GDK_KEY_9) {
+                // User chose a scroll section
+                
+                const number = keyval - adw.GDK_KEY_0;
 
-        client.browser_current_mode = .NORMAL;
-        return handle_select_scroll_area(client, number);
-    } else if (keyval == adw.GDK_KEY_Escape) {
-        // Reset mode to Normal
-        client.browser_current_mode = .NORMAL;
+                client.browser_current_mode = .NORMAL;
+                return handle_select_scroll_area(client, number);
+            }
+        },
+
+        else => {
+        },
+    }
+
+    if (keyval == adw.gdk_key_escape) {
+        // reset mode to normal
+        client.browser_current_mode = .normal;
         return 1;
     }
 
-    return 0; // None of our cases handle it, let the GTK app handle it
+    return 0; // None of our cases handled the input, let GTK handle it
 }
 
 /// This function allows the user to jump to the URL to edit it
@@ -200,11 +216,12 @@ fn handle_choose_scroll_area(client: *Client) callconv(.c) adw.gboolean {
     return 1;
 }
 
+/// Funtion allows user to select the scroll area they want to scroll on the browser
 fn handle_select_scroll_area(client: *Client, number: u32) adw.gboolean {
     const browser = client.browser orelse return 1;
     const frame = browser.get_main_frame.?(browser) orelse return 1;
     defer _ = frame.*.base.release.?(&frame.*.base);
-    
+
     var buffer: [64]u8 = undefined;
     const code = std.fmt.bufPrint(&buffer, "window.chimpScroll?.select({d});", .{number}) catch return 1;
 
