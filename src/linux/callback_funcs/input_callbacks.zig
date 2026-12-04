@@ -83,10 +83,6 @@ fn forward_click(gesture: *adw.GtkGestureClick, count: c_int, x: f64, y: f64, da
     event.y = @intFromFloat(@floor(y));
     event.modifiers = modifiers;
 
-    std.debug.print("button={d}, up={}, browser=({d}, {d})\n", .{
-        button, mouse_up, event.x, event.y,
-    });
-
     const host = browser.get_host.?(browser);
     defer _ = host.*.base.release.?(&host.*.base);
 
@@ -165,6 +161,14 @@ pub fn handle_general_keyboard_events(
         }
     }
 
+    // Escape should take precendence over other keybindings to exit to NORMAL mode
+    if (keyval == adw.GDK_KEY_Escape) {
+        // reset mode to normal
+        set_mode(client, .normal);
+        return 1;
+    }
+
+
     if (client.browser_current_mode == .click) {
         return handle_keydown_during_click_mode(client, keyval, keycode, state);
     }
@@ -202,12 +206,6 @@ pub fn handle_general_keyboard_events(
         },
 
         else => {},
-    }
-
-    if (keyval == adw.GDK_KEY_Escape) {
-        // reset mode to normal
-        set_mode(client, .normal);
-        return 1;
     }
 
     return 0; // None of our cases handled the input, let GTK handle it
@@ -279,7 +277,6 @@ fn handle_select_scroll_area(client: *Client, number: u32) adw.gboolean {
 
 /// Handle keydown events during click mode
 fn handle_keydown_during_click_mode(client: *Client, keyval: adw.guint, keycode: adw.guint, state: adw.GdkModifierType) adw.gboolean {
-    std.debug.print("CLICK keyval={d} keycode={d}\n", .{keyval, keycode});
     const browser = client.browser orelse return 1;
 
     const virtual_key: c_int = switch (keyval) {
