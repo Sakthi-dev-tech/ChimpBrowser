@@ -2,6 +2,7 @@
     --normal-colour: #a7c4b5;
     --insert-colour: #a6e3a1;
     --scroll-colour: #e5c890;
+    --click-colour: #ee7272;
 }
 
 .pill-style {
@@ -56,6 +57,9 @@
 }
 .pill-mode.scroll {
     color: var(--scroll-colour);
+}
+.pill-mode.scroll {
+    color: var(--click-colour);
 }
 
 .url-entry {

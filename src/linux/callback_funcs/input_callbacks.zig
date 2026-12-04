@@ -12,8 +12,9 @@ const scroll_script = @embedFile("../../assets/javascript_scripts/scroll_logic.j
 const SCROLL_PX = 120.0;
 
 // ========================================
-// Mouse Events
+// Base Modifiers Getter Functions 
 // ========================================
+
 fn get_base_modifiers(state: c_uint) u32 {
     var modifiers: u32 = 0;
 
@@ -52,6 +53,10 @@ fn get_mouse_event_modifier(state: c_uint, button: c_uint, mouse_up: bool) u32 {
 
     return modifiers;
 }
+
+// ========================================
+// Mouse Events
+// ========================================
 
 fn forward_click(gesture: *adw.GtkGestureClick, count: c_int, x: f64, y: f64, data: adw.gpointer, mouse_up: bool) void {
     const client: *Client = @ptrCast(@alignCast(data.?));
@@ -131,6 +136,7 @@ pub fn mouse_scrolled_vert(_: *adw.GtkEventControllerScroll, dx: f64, dy: f64, d
 // ========================================
 // Keyboard Events
 // ========================================
+
 pub fn handle_general_keyboard_events(
     controller: *adw.GtkEventControllerKey,
     keyval: adw.guint,
@@ -161,17 +167,12 @@ pub fn handle_general_keyboard_events(
 
     switch (client.browser_current_mode) {
         .normal => {
-            if (keyval == adw.GDK_KEY_s) {
-                // User wants to scroll
-                return handle_choose_scroll_area(client);
-            } else if (keyval == adw.GDK_KEY_h) {
-                return trigger_scroll(client, ScrollDirection.left);
-            } else if (keyval == adw.GDK_KEY_j) {
-                return trigger_scroll(client, ScrollDirection.down);
-            } else if (keyval == adw.GDK_KEY_k) {
-                return trigger_scroll(client, ScrollDirection.up);
-            } else if (keyval == adw.GDK_KEY_l) {
-                return trigger_scroll(client, ScrollDirection.right);
+            switch (keyval) {
+                adw.GDK_KEY_s => return handle_choose_scroll_area(client),
+                adw.GDK_KEY_h => return trigger_scroll(client, ScrollDirection.left),
+                adw.GDK_KEY_j => return trigger_scroll(client, ScrollDirection.down),
+                adw.GDK_KEY_k => return trigger_scroll(client, ScrollDirection.up),
+                adw.GDK_KEY_l => return trigger_scroll(client, ScrollDirection.right),
             }
         },
 
@@ -264,6 +265,10 @@ fn trigger_scroll(client: *Client, scroll_dir: ScrollDirection) adw.gboolean {
     return 1;
 }
 
+/// Set mode of ChimpBrowser
+/// 
+/// @param client Pointer to a Client struct
+/// @param n_mode The new mode to set Chimp to using the enum BrowserModes
 fn set_mode(client: *Client, n_mode: BrowserModes) void {
     const label = client.input_context.?.mode_label;
     const widget: *adw.GtkWidget = @ptrCast(@alignCast(label));
@@ -278,7 +283,9 @@ fn set_mode(client: *Client, n_mode: BrowserModes) void {
     adw.gtk_label_set_text(label, switch (n_mode) {
         .normal => "NORMAL",
         .insert => "INSERT",
-        .scroll => "SCROLL"
+        .scroll => "SCROLL",
+        .click => "CLICK",
+        else => "UNKNOWN"
     });
     adw.gtk_widget_add_css_class(widget, @tagName(n_mode));
 }

@@ -52,7 +52,8 @@ pub const Client = struct {
 pub const BROWSER_MODES = enum {
     normal,
     insert,
-    scroll
+    scroll,
+    click
 };
 
 pub const InputContext = struct {
