@@ -58,7 +58,7 @@
 .pill-mode.scroll {
     color: var(--scroll-colour);
 }
-.pill-mode.scroll {
+.pill-mode.click {
     color: var(--click-colour);
 }
 

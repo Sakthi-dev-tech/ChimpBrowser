@@ -7,14 +7,17 @@ const adw = @import("adw");
 const Client = @import("../../core/constants.zig").Client;
 const BrowserModes = @import("../../core/constants.zig").BROWSER_MODES;
 const utils = @import("../../core/utils.zig");
+
 const scroll_script = @embedFile("../../assets/javascript_scripts/scroll_logic.js");
+const click_script = @embedFile("../../assets/javascript_scripts/click_logic.js");
 
 const SCROLL_PX = 120.0;
 
 // ========================================
-// Base Modifiers Getter Functions 
+// Base Modifiers Getter Functions
 // ========================================
 
+/// Returns modifier for SHIFT/CTRL/ALT/MOUSE BTN 1-3
 fn get_base_modifiers(state: c_uint) u32 {
     var modifiers: u32 = 0;
 
@@ -140,7 +143,7 @@ pub fn mouse_scrolled_vert(_: *adw.GtkEventControllerScroll, dx: f64, dy: f64, d
 pub fn handle_general_keyboard_events(
     controller: *adw.GtkEventControllerKey,
     keyval: adw.guint,
-    _: adw.guint,
+    keycode: adw.guint,
     state: adw.GdkModifierType,
     data: adw.gpointer,
 ) callconv(.c) adw.gboolean {
@@ -162,17 +165,23 @@ pub fn handle_general_keyboard_events(
         }
     }
 
+    if (client.browser_current_mode == .click) {
+        return handle_keydown_during_click_mode(client, keyval, keycode, state);
+    }
+
     // If some shortcut modifier is pressed, we return not handled as it might be used by GTK
-    if (shortcut_modifiers != 0) return 0; 
+    if (shortcut_modifiers != 0) return 0;
 
     switch (client.browser_current_mode) {
         .normal => {
             switch (keyval) {
                 adw.GDK_KEY_s => return handle_choose_scroll_area(client),
+                adw.GDK_KEY_c => return handle_choose_click_area(client),
                 adw.GDK_KEY_h => return trigger_scroll(client, ScrollDirection.left),
                 adw.GDK_KEY_j => return trigger_scroll(client, ScrollDirection.down),
                 adw.GDK_KEY_k => return trigger_scroll(client, ScrollDirection.up),
                 adw.GDK_KEY_l => return trigger_scroll(client, ScrollDirection.right),
+                else => return 0,
             }
         },
 
@@ -183,6 +192,12 @@ pub fn handle_general_keyboard_events(
 
                 set_mode(client, .normal);
                 return handle_select_scroll_area(client, number);
+            }
+        },
+
+        .click => {
+            if (keyval == adw.GDK_KEY_Escape) {
+                set_mode(client, .normal);
             }
         },
 
@@ -224,7 +239,25 @@ fn handle_choose_scroll_area(client: *Client) callconv(.c) adw.gboolean {
     return 1;
 }
 
-/// Funtion allows user to select the scroll area they want to scroll on the browser
+/// Run the JS script for click overlay
+fn handle_choose_click_area(client: *Client) adw.gboolean {
+    const browser = client.browser orelse return 1;
+    const frame = browser.get_main_frame.?(browser) orelse return 1;
+    defer _ = frame.*.base.release.?(&frame.*.base);
+
+    var script = utils.cef_string_from_utf8(click_script) catch return 1;
+    defer cef.cef_string_clear(&script);
+
+    var source = utils.cef_string_from_utf8("chimp://scripts/click_logic.js") catch return 1;
+    defer cef.cef_string_clear(&source);
+
+    frame.*.execute_java_script.?(frame, &script, &source, 1);
+
+    set_mode(client, .click);
+    return 1;
+}
+
+/// Allows user to select the scroll area they want to scroll on the browser
 fn handle_select_scroll_area(client: *Client, number: u32) adw.gboolean {
     const browser = client.browser orelse return 1;
     const frame = browser.get_main_frame.?(browser) orelse return 1;
@@ -240,6 +273,48 @@ fn handle_select_scroll_area(client: *Client, number: u32) adw.gboolean {
     defer cef.cef_string_clear(&source);
 
     frame.*.execute_java_script.?(frame, &script, &source, 1);
+
+    return 1;
+}
+
+/// Handle keydown events during click mode
+fn handle_keydown_during_click_mode(client: *Client, keyval: adw.guint, keycode: adw.guint, state: adw.GdkModifierType) adw.gboolean {
+    std.debug.print("CLICK keyval={d} keycode={d}\n", .{keyval, keycode});
+    const browser = client.browser orelse return 1;
+
+    const virtual_key: c_int = switch (keyval) {
+        adw.GDK_KEY_a...adw.GDK_KEY_z => @as(c_int, @intCast(keyval - adw.GDK_KEY_a + 'A')),
+        adw.GDK_KEY_A...adw.GDK_KEY_Z => @as(c_int, @intCast(keyval - adw.GDK_KEY_A + 'A')),
+
+        adw.GDK_KEY_Escape => 0x1B,
+        adw.GDK_KEY_BackSpace => 0x08,
+
+        else => return 1,
+    };
+
+    const host = browser.get_host.?(browser);
+    defer _ = host.*.base.release.?(&host.*.base);
+
+    host.*.set_focus.?(host, 1);
+
+   var event = std.mem.zeroes(cef.cef_key_event_t);
+   event.size = @sizeOf(cef.cef_key_event_t);
+   event.type = cef.KEYEVENT_RAWKEYDOWN;
+   event.windows_key_code = virtual_key;
+   event.native_key_code = @intCast(keycode);
+   event.modifiers = get_base_modifiers(state);
+
+   // This handler accepts only ASCII letters, Escape, and Backspace.
+   const character: u16 = switch (keyval) {
+       adw.GDK_KEY_Escape => 0x1B,
+       adw.GDK_KEY_BackSpace => 0x08,
+       else => @intCast(keyval),
+   };
+
+   event.character = character;
+   event.unmodified_character = character;
+
+   host.*.send_key_event.?(host, &event);
 
     return 1;
 }
@@ -266,17 +341,14 @@ fn trigger_scroll(client: *Client, scroll_dir: ScrollDirection) adw.gboolean {
 }
 
 /// Set mode of ChimpBrowser
-/// 
+///
 /// @param client Pointer to a Client struct
 /// @param n_mode The new mode to set Chimp to using the enum BrowserModes
 fn set_mode(client: *Client, n_mode: BrowserModes) void {
     const label = client.input_context.?.mode_label;
     const widget: *adw.GtkWidget = @ptrCast(@alignCast(label));
 
-    adw.gtk_widget_remove_css_class(
-        widget,
-        @tagName(client.browser_current_mode)
-        );
+    adw.gtk_widget_remove_css_class(widget, @tagName(client.browser_current_mode));
 
     client.browser_current_mode = n_mode;
 
@@ -285,13 +357,12 @@ fn set_mode(client: *Client, n_mode: BrowserModes) void {
         .insert => "INSERT",
         .scroll => "SCROLL",
         .click => "CLICK",
-        else => "UNKNOWN"
     });
     adw.gtk_widget_add_css_class(widget, @tagName(n_mode));
 }
 
 // ========================================
-// Constant Declarations for this File 
+// Constant Declarations for this File
 // ========================================
 
 const Offset = struct {
