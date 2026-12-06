@@ -22,25 +22,23 @@ pub fn create_browser(client: *cef.cef_client_t) !void {
 
     // CEF consumes this reference; keep the caller's reference intact.
     client.base.add_ref.?(&client.base);
-    if (cef.cef_browser_host_create_browser(
-        &window_info,
-        client,
-        &url,
-        &browser_settings,
-        null, // extra info
+    if (cef.cef_browser_host_create_browser(&window_info, client, &url, &browser_settings, null, // extra info
         null // request context
     ) == 0) {
         return error.CefBrowserHostCreationFailed;
     }
 }
 
-pub fn initialise(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) !void {
+pub fn initialise(
+    args: *const cef.cef_main_args_t,
+    app: *cef.cef_app_t,
+) !void {
     var settings = std.mem.zeroes(cef.cef_settings_t);
     settings.size = @sizeOf(cef.cef_settings_t);
     settings.windowless_rendering_enabled = 1;
     settings.root_cache_path = try utils.cef_string_from_utf8(
-        "/home/sakthi/.cache/ChimpBrowser" // TODO: Need to use a dynamic path with path validity check
-        );
+        "/home/sakthi/.cache/chimp-browser" // TODO: Need to use a dynamic path with path validity check
+    );
     defer cef.cef_string_clear(&settings.root_cache_path);
 
     // CEF consumes this reference; keep the caller's reference intact.
