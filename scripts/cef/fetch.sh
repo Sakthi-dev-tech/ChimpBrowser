@@ -17,7 +17,7 @@ import urllib.request
 VERSION = '156.0.30+g6028375+chromium-156.0.8078.96'
 BASE = 'https://cef-builds.spotifycdn.com/'
 
-root = Path(os.environ.get('CHIMP_CEF_CACHE', str(Path.home() / '.local/state/ChimpBrowser/cef')))
+root = Path(os.environ.get('CHIMP_CEF_CACHE', str(Path.home() / '.local/state/chimp-browser/cef')))
 root.mkdir(parents=True, exist_ok=True)
 
 with (root / '.cefpack.lock').open('a') as lock:
