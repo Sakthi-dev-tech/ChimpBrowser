@@ -20,14 +20,11 @@ pub fn url_entry_activated(
     );
     if (text.len == 0) return;
 
-    const address = if (
-        std.mem.startsWith(u8, text, "https://") or
+    const address = if (std.mem.startsWith(u8, text, "https://") or
         std.mem.startsWith(u8, text, "http://"))
-    {
-        std.heap.page_allocator.dupe(u8, text);
-    } else {
-        std.heap.page_allocator.print("https://{s}", .{text});
-    };
+        std.heap.page_allocator.dupe(u8, text)
+    else
+        std.heap.page_allocator.print("https://google.com/search?q={s}", .{text});
 
     const full_url = address catch return;
     defer std.heap.page_allocator.free(full_url);
