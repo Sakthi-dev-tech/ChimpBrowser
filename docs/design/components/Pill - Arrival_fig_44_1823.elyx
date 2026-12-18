@@ -1,0 +1,219 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+use "resources/fonts/google-Geist%20Mono/GeistMono-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+import "./Brand-Chimp mark_fig_3_134.elyx" as fig_BrandChimpmark_fig_3_134
+import "./Icon-lock-keyhole_fig_3_65.elyx" as fig_Iconlock-keyhole_fig_3_65
+import "./Control-Icon button_fig_8_16.elyx" as fig_ControlIconbutton_fig_8_16
+import "./Icon-terminal_fig_3_77.elyx" as fig_Iconterminal_fig_3_77
+import "./Icon-layers_fig_3_82.elyx" as fig_Iconlayers_fig_3_82
+import "./Icon-layout-grid_fig_3_88.elyx" as fig_Iconlayout-grid_fig_3_88
+
+export PillArrival_fig_44_1823 = frame {
+  width: 620px,
+  height: 76px,
+  layout: {
+    stack: {align-items: .center, item-gap: 12px, include-borders: .true}
+  },
+  fill: .black,
+  border: {color: figTokens_colors.colors.Chimp_Theme_gold, width: 1.5px},
+  shadow: {
+    drop-shadow: {
+      color: rgb(0%, 0%, 0%, 33.3333%),
+      offset: point(0px, 14px),
+      blur-radius: 32px,
+      spread: 0px
+    }
+  },
+  corner-radius: 38px,
+  padding: 12px,
+  children: [
+    Chimpdock_fig_44_1824,
+    Opencommandinput_fig_44_1826,
+    Opencommands_fig_44_1834,
+    Opentabs_fig_44_1835,
+    Openworkspaces_fig_44_1838
+  ],
+
+  Chimpdock_fig_44_1824 = frame {
+    width: 52px,
+    height: 52px,
+    layout: {
+      stack: {
+        justify-content: .center,
+        align-items: .center,
+        include-borders: .true
+      }
+    },
+    fill: figTokens_colors.colors.Chimp_Theme_goldTint,
+    corner-radius: 26px,
+    overflow: .clip,
+    padding: 0px,
+    children: BrandChimpmark_fig_44_1825,
+
+    BrandChimpmark_fig_44_1825 = frame : fig_BrandChimpmark_fig_3_134.BrandChimpmark_fig_3_134 {
+      width: 36px,
+      height: 36px,
+      padding-top: 0px,
+      padding-left: 0px,
+      padding-bottom: 0px,
+      padding-right: 0px,
+      layout.stack.direction: .row,
+      layout.stack.include-borders: .true
+    }
+  }
+
+  Opencommandinput_fig_44_1826 = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 4px, include-borders: .true}},
+    fill: .transparent,
+    overflow: .clip,
+    padding: 0px,
+    children: [Addressline_fig_44_1827, Workspaceandstate_fig_44_1830],
+
+    Addressline_fig_44_1827 = frame {
+      width: .auto,
+      height: .auto,
+      layout: {
+        stack: {align-items: .center, item-gap: 6px, include-borders: .true}
+      },
+      fill: .transparent,
+      overflow: .clip,
+      padding: 0px,
+      children: [Iconlock-keyhole_fig_44_1828, Pageaddress_fig_44_1829],
+
+      Iconlock-keyhole_fig_44_1828 = frame : fig_Iconlock-keyhole_fig_3_65.Iconlock-keyhole_fig_3_65 {
+        width: 12px,
+        height: 12px
+      }
+
+      Pageaddress_fig_44_1829 = text {
+        width: .auto,
+        height: .auto,
+        fill: figTokens_colors.colors.Chimp_Theme_text,
+        contents: "fieldnotes.design",
+        font-size: 14,
+        font-family: "Geist",
+        font-style: "Medium",
+        line-height: 1.4,
+        font-features: [.contextual-ligatures, .standard-ligatures]
+      }
+    }
+
+    Workspaceandstate_fig_44_1830 = frame {
+      width: .auto,
+      height: .auto,
+      layout: {
+        stack: {align-items: .center, item-gap: 8px, include-borders: .true}
+      },
+      fill: .transparent,
+      overflow: .clip,
+      padding: 0px,
+      children: [PagereadyResearch_fig_44_1831, ModeNORMAL_fig_44_1832],
+
+      PagereadyResearch_fig_44_1831 = text {
+        width: .auto,
+        height: .auto,
+        fill: figTokens_colors.colors.Chimp_Theme_goldLight,
+        contents: "Page ready · Research",
+        font-size: 11,
+        font-family: "Geist",
+        font-style: "Regular",
+        line-height: 1.4,
+        font-features: [.contextual-ligatures, .standard-ligatures]
+      }
+
+      ModeNORMAL_fig_44_1832 = frame {
+        width: .auto,
+        height: .auto,
+        layout: {
+          stack: {align-items: .center, item-gap: 8px, include-borders: .true}
+        },
+        fill: figTokens_colors.colors.Chimp_Theme_goldTint,
+        corner-radius: 8px,
+        overflow: .clip,
+        padding: [4px, 8px],
+        children: NORMAL_fig_44_1833,
+
+        NORMAL_fig_44_1833 = text {
+          width: .auto,
+          height: .auto,
+          fill: figTokens_colors.colors.Chimp_Theme_goldLight,
+          contents: "READY",
+          font-size: 8,
+          font-family: "Geist Mono",
+          font-style: "Regular",
+          line-height: 1.4,
+          font-features: [.contextual-ligatures, .standard-ligatures]
+        }
+      }
+    }
+  }
+
+  Opencommands_fig_44_1834 = frame : fig_ControlIconbutton_fig_8_16.ControlIconbutton_fig_8_16 {
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    fill[0].color: .black,
+    overrides: [
+      insert(commandIcon, after = .nil),
+      remove(
+        fig_ControlIconbutton_fig_8_16.ControlIconbutton_fig_8_16.Iconsearch_fig_8_17
+      )
+    ],
+
+    commandIcon = frame : fig_Iconterminal_fig_3_77.Iconterminal_fig_3_77 {
+      width: 18px,
+      height: 18px
+    }
+  }
+
+  Opentabs_fig_44_1835 = frame {
+    width: .auto,
+    height: 44px,
+    layout: {
+      stack: {align-items: .center, item-gap: 6px, include-borders: .true}
+    },
+    fill: figTokens_colors.colors.Chimp_Theme_raised,
+    corner-radius: 22px,
+    overflow: .clip,
+    padding: [0px, 12px],
+    children: [Iconlayers_fig_44_1836, layer_12_fig_44_1837],
+
+    Iconlayers_fig_44_1836 = frame : fig_Iconlayers_fig_3_82.Iconlayers_fig_3_82 {
+      width: 18px,
+      height: 18px
+    }
+
+    layer_12_fig_44_1837 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_muted,
+      contents: "12",
+      font-size: 10,
+      font-family: "Geist Mono",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+  }
+
+  Openworkspaces_fig_44_1838 = frame : fig_ControlIconbutton_fig_8_16.ControlIconbutton_fig_8_16 {
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    fill[0].color: .black,
+    overrides: [
+      insert(workspaceIcon, after = .nil),
+      remove(
+        fig_ControlIconbutton_fig_8_16.ControlIconbutton_fig_8_16.Iconsearch_fig_8_17
+      )
+    ],
+
+    workspaceIcon = frame : fig_Iconlayout-grid_fig_3_88.Iconlayout-grid_fig_3_88 {
+      width: 18px,
+      height: 18px
+    }
+  }
+}

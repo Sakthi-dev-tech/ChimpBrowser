@@ -1,0 +1,22 @@
+import "./Icon-search_fig_3_73.elyx" as fig_Iconsearch_fig_3_73
+
+export ControlIconbutton_fig_8_16 = frame {
+  width: 32px,
+  height: 32px,
+  layout: {
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      include-borders: .true
+    }
+  },
+  fill: .transparent,
+  corner-radius: 8px,
+  padding: 0px,
+  children: Iconsearch_fig_8_17,
+
+  Iconsearch_fig_8_17 = frame : fig_Iconsearch_fig_3_73.Iconsearch_fig_3_73 {
+    width: 18px,
+    height: 18px
+  }
+}

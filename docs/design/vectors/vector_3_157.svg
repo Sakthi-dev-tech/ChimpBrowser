@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="173">
+  <defs />
+  <g transform="matrix(1 0 0 1 -0 -0)">
+    <g>
+      <path d="M0 80L108 4L257 110L420 0L563 91L741 38L880 109L880 173L0 173L0 80Z" fill-rule="nonzero" clip-rule="nonzero" fill="#000000" />
+    </g>
+  </g>
+</svg>

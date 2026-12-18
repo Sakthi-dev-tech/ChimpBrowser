@@ -1,0 +1,26 @@
+use "resources/fonts/google-Geist%20Mono/GeistMono-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+
+export VimLinkhint_fig_12_568 = frame {
+  width: .auto,
+  height: .auto,
+  layout: {stack: {include-borders: .true}},
+  fill: figTokens_colors.colors.Chimp_Theme_gold,
+  border: figTokens_colors.colors.Chimp_Theme_ink,
+  corner-radius: 8px,
+  padding: [4px, 8px],
+  children: a_fig_12_569,
+
+  a_fig_12_569 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_ink,
+    contents: "a",
+    font-size: 12,
+    font-family: "Geist Mono",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+}

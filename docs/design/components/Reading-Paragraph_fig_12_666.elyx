@@ -1,0 +1,39 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+
+export ReadingParagraph_fig_12_666 = frame {
+  width: 650px,
+  height: .auto,
+  layout: {stack: {direction: .column, item-gap: 12px, include-borders: .true}},
+  fill: .transparent,
+  padding: 0px,
+  children: [
+    Movementshouldfeelpredictable_fig_12_667,
+    AcommandshouldactontheareayouchoseWhenapagehas_fig_12_668
+  ],
+
+  Movementshouldfeelpredictable_fig_12_667 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_ink,
+    contents: "Movement should feel predictable.",
+    font-size: 24,
+    font-family: "Geist",
+    font-style: "Medium",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+
+  AcommandshouldactontheareayouchoseWhenapagehas_fig_12_668 = text {
+    width: 100%,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+    contents: "A command should act on the area you chose. When a page has several scrolling panels, the browser should make that choice visible and keep it stable.",
+    font-size: 16,
+    font-family: "Geist",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+}

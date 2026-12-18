@@ -1,0 +1,44 @@
+import "../vectors/vector_3_90.svg" as vector_3_90
+import "../vectors/vector_3_91.svg" as vector_3_91
+
+export Iconpanel-left_fig_3_92 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [Vector_fig_3_90, Vector_fig_3_91],
+
+  Vector_fig_3_90 = frame {
+    left: 12.5%,
+    top: 12.5%,
+    width: 75%,
+    height: 75%,
+    children: artwork,
+
+    artwork = asset {
+      left: -6.6667%,
+      top: -6.6667%,
+      width: 113.3333%,
+      height: 113.3333%,
+      contents: vector_3_90,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_91 = frame {
+    left: 37.5%,
+    top: 12.5%,
+    width: 1px,
+    height: 75%,
+    children: artwork,
+
+    artwork = asset {
+      left: -1px,
+      top: -6.6667%,
+      width: 2px,
+      height: 113.3333%,
+      contents: vector_3_91,
+      sizing: .stretch
+    }
+  }
+}

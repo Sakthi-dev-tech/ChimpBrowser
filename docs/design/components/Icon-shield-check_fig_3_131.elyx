@@ -1,0 +1,44 @@
+import "../vectors/vector_3_129.svg" as vector_3_129
+import "../vectors/vector_3_130.svg" as vector_3_130
+
+export Iconshield-check_fig_3_131 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [Vector_fig_3_129, Vector_fig_3_130],
+
+  Vector_fig_3_129 = frame {
+    left: 16.6667%,
+    top: 8.3315%,
+    width: 66.6667%,
+    height: 83.3473%,
+    children: artwork,
+
+    artwork = asset {
+      left: -7.5%,
+      top: -5.999%,
+      width: 120%,
+      height: 113.9809%,
+      contents: vector_3_129,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_130 = frame {
+    left: 37.5%,
+    top: 41.6667%,
+    width: 25%,
+    height: 16.6667%,
+    children: artwork,
+
+    artwork = asset {
+      left: -20%,
+      top: -30%,
+      width: 140%,
+      height: 180%,
+      contents: vector_3_130,
+      sizing: .stretch
+    }
+  }
+}

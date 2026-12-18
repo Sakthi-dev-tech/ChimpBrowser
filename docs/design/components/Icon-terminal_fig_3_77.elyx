@@ -1,0 +1,44 @@
+import "../vectors/vector_3_75.svg" as vector_3_75
+import "../vectors/vector_3_76.svg" as vector_3_76
+
+export Iconterminal_fig_3_77 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [Vector_fig_3_75, Vector_fig_3_76],
+
+  Vector_fig_3_75 = frame {
+    left: 50%,
+    top: 79.1667%,
+    width: 33.3333%,
+    height: 1px,
+    children: artwork,
+
+    artwork = asset {
+      left: -15%,
+      top: -1px,
+      width: 135%,
+      height: 2px,
+      contents: vector_3_75,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_76 = frame {
+    left: 16.6667%,
+    top: 20.8333%,
+    width: 25%,
+    height: 50%,
+    children: artwork,
+
+    artwork = asset {
+      left: -20%,
+      top: -10%,
+      width: 140%,
+      height: 120%,
+      contents: vector_3_76,
+      sizing: .stretch
+    }
+  }
+}

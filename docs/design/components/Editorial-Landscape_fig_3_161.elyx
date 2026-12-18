@@ -1,0 +1,128 @@
+import "../vectors/vector_3_155.svg" as vector_3_155
+import "../vectors/vector_3_156.svg" as vector_3_156
+import "../vectors/vector_3_157.svg" as vector_3_157
+import "../vectors/vector_3_158.svg" as vector_3_158
+import "../vectors/vector_3_159.svg" as vector_3_159
+import "../vectors/vector_3_160.svg" as vector_3_160
+
+export EditorialLandscape_fig_3_161 = frame {
+  width: 880px,
+  height: 270px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [
+    Vector_fig_3_155,
+    Vector_fig_3_156,
+    Vector_fig_3_157,
+    Vector_fig_3_158,
+    Vector_fig_3_159,
+    Vector_fig_3_160
+  ],
+
+  Vector_fig_3_155 = frame {
+    left: 0%,
+    top: 0%,
+    width: 100%,
+    height: 100%,
+    children: artwork,
+
+    artwork = asset {
+      left: 0%,
+      top: 0%,
+      width: 100%,
+      height: 100%,
+      fill: rgb(85.098%, 85.098%, 72.549%),
+      contents: vector_3_155,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_156 = frame {
+    left: 67.3864%,
+    top: 13.3333%,
+    width: 12.9545%,
+    height: 42.2222%,
+    children: artwork,
+
+    artwork = asset {
+      left: 0%,
+      top: 0%,
+      width: 100%,
+      height: 100%,
+      fill: rgb(76.8627%, 60.3922%, 8.6275%),
+      contents: vector_3_156,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_157 = frame {
+    left: 0%,
+    top: 35.9259%,
+    width: 100%,
+    height: 64.0741%,
+    children: artwork,
+
+    artwork = asset {
+      left: 0%,
+      top: 0%,
+      width: 100%,
+      height: 100%,
+      fill: rgb(59.6078%, 65.4902%, 58.0392%),
+      contents: vector_3_157,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_158 = frame {
+    left: 0%,
+    top: 50.3704%,
+    width: 100%,
+    height: 49.6296%,
+    children: artwork,
+
+    artwork = asset {
+      left: 0%,
+      top: 0%,
+      width: 100%,
+      height: 100%,
+      fill: rgb(34.5098%, 44.7059%, 39.6078%),
+      contents: vector_3_158,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_159 = frame {
+    left: 0%,
+    top: 76.6667%,
+    width: 100%,
+    height: 23.3333%,
+    children: artwork,
+
+    artwork = asset {
+      left: 0%,
+      top: 0%,
+      width: 100%,
+      height: 100%,
+      fill: rgb(18.4314%, 30.1961%, 25.8824%),
+      contents: vector_3_159,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_160 = frame {
+    left: 47.0455%,
+    top: 80.7407%,
+    width: 17.1591%,
+    height: 19.2593%,
+    children: artwork,
+
+    artwork = asset {
+      left: -1.656%,
+      top: -4.8089%,
+      width: 103.9735%,
+      height: 111.5385%,
+      contents: vector_3_160,
+      sizing: .stretch
+    }
+  }
+}

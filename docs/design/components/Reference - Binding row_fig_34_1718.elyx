@@ -1,0 +1,48 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+use "resources/fonts/google-Geist%20Mono/GeistMono-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+
+export ReferenceBindingrow_fig_34_1718 = frame {
+  width: 656px,
+  height: 40px,
+  layout: {
+    stack: {align-items: .center, item-gap: 16px, include-borders: .true}
+  },
+  fill: .transparent,
+  padding: 0px,
+  children: [OpenTabs_fig_34_1719, Flexiblespace_fig_34_1720, gt_fig_34_1721],
+
+  OpenTabs_fig_34_1719 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_text,
+    contents: "Open Tabs",
+    font-size: 14,
+    font-family: "Geist",
+    font-style: "Regular",
+    line-height: 1.45,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+
+  Flexiblespace_fig_34_1720 = frame {
+    width: 100%,
+    height: 1px,
+    layout: {stack: {include-borders: .true}},
+    fill: .transparent,
+    overflow: .clip,
+    padding: 0px
+  }
+
+  gt_fig_34_1721 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_goldLight,
+    contents: "g t",
+    font-size: 13,
+    font-family: "Geist Mono",
+    font-style: "Regular",
+    line-height: 1.45,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+}

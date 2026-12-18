@@ -1,0 +1,77 @@
+import "../vectors/vector_3_84.svg" as vector_3_84
+
+export Iconlayout-grid_fig_3_88 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [Vector_fig_3_84, Vector_fig_3_85, Vector_fig_3_86, Vector_fig_3_87],
+
+  Vector_fig_3_84 = frame {
+    left: 12.5%,
+    top: 12.5%,
+    width: 29.1667%,
+    height: 29.1667%,
+    children: artwork,
+
+    artwork = asset {
+      left: -17.1429%,
+      top: -17.1429%,
+      width: 137.1429%,
+      height: 137.1429%,
+      contents: vector_3_84,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_85 = frame {
+    left: 58.3333%,
+    top: 12.5%,
+    width: 29.1667%,
+    height: 29.1667%,
+    children: artwork,
+
+    artwork = asset {
+      left: -17.1429%,
+      top: -17.1429%,
+      width: 137.1429%,
+      height: 137.1429%,
+      contents: vector_3_84,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_86 = frame {
+    left: 58.3333%,
+    top: 58.3333%,
+    width: 29.1667%,
+    height: 29.1667%,
+    children: artwork,
+
+    artwork = asset {
+      left: -17.1429%,
+      top: -17.1429%,
+      width: 137.1429%,
+      height: 137.1429%,
+      contents: vector_3_84,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_87 = frame {
+    left: 12.5%,
+    top: 58.3333%,
+    width: 29.1667%,
+    height: 29.1667%,
+    children: artwork,
+
+    artwork = asset {
+      left: -17.1429%,
+      top: -17.1429%,
+      width: 137.1429%,
+      height: 137.1429%,
+      contents: vector_3_84,
+      sizing: .stretch
+    }
+  }
+}

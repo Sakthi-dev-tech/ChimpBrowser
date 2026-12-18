@@ -1,0 +1,69 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+use "resources/fonts/google-Geist%20Mono/GeistMono-VariableFont_wght.ttf"
+
+import "./Icon-terminal_fig_3_77.elyx" as fig_Iconterminal_fig_3_77
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+
+export CommandResultrow_fig_3_141 = frame {
+  width: 620px,
+  height: 56px,
+  layout: {
+    stack: {align-items: .center, item-gap: 12px, include-borders: .true}
+  },
+  fill: .transparent,
+  corner-radius: 12px,
+  padding: [0px, 16px],
+  children: [Iconterminal_fig_3_142, Resulttext_fig_3_145, Enter_fig_3_148],
+
+  Iconterminal_fig_3_142 = frame : fig_Iconterminal_fig_3_77.Iconterminal_fig_3_77 {
+    width: 20px,
+    height: 20px
+  }
+
+  Resulttext_fig_3_145 = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 4px, include-borders: .true}},
+    fill: .transparent,
+    overflow: .clip,
+    padding: 0px,
+    children: [SwitchtoResearch_fig_3_146, Workspace8tabs_fig_3_147],
+
+    SwitchtoResearch_fig_3_146 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_text,
+      contents: "Switch to Research",
+      font-size: 14,
+      font-family: "Geist",
+      font-style: "Medium",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+
+    Workspace8tabs_fig_3_147 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_muted,
+      contents: "Workspace · 8 tabs",
+      font-size: 11,
+      font-family: "Geist",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+  }
+
+  Enter_fig_3_148 = text {
+    width: .auto,
+    height: .auto,
+    display: .none,
+    fill: figTokens_colors.colors.Chimp_Theme_muted,
+    contents: "Enter",
+    font-size: 11,
+    font-family: "Geist Mono",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+}

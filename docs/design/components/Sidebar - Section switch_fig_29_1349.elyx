@@ -1,0 +1,51 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+use "resources/fonts/google-Geist%20Mono/GeistMono-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+import "./Icon-layers_fig_3_82.elyx" as fig_Iconlayers_fig_3_82
+
+export SidebarSectionswitch_fig_29_1349 = frame {
+  width: 74px,
+  height: 52px,
+  layout: {
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      align-items: .center,
+      item-gap: 4px,
+      include-borders: .true
+    }
+  },
+  fill: figTokens_colors.colors.Chimp_Theme_panel,
+  corner-radius: 8px,
+  padding: 0px,
+  children: [Sectionicon_fig_29_1350, Tabs_fig_29_1354, gt_fig_29_1355],
+
+  Sectionicon_fig_29_1350 = frame : fig_Iconlayers_fig_3_82.Iconlayers_fig_3_82 {
+    width: 16px,
+    height: 16px
+  }
+
+  Tabs_fig_29_1354 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_text,
+    contents: "Tabs",
+    font-size: 12,
+    font-family: "Geist",
+    font-style: "Regular",
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+
+  gt_fig_29_1355 = text {
+    width: .auto,
+    height: .auto,
+    display: .none,
+    fill: figTokens_colors.colors.Chimp_Theme_muted,
+    contents: "g t",
+    font-size: 10,
+    font-family: "Geist Mono",
+    font-style: "Regular",
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+}

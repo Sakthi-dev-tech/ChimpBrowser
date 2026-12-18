@@ -1,0 +1,70 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+use "resources/fonts/google-Geist%20Mono/GeistMono-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+import "./Icon-book-open_fig_3_114.elyx" as fig_Iconbook-open_fig_3_114
+
+export SidebarLibraryitem_fig_30_1722 = frame {
+  width: 240px,
+  height: 72px,
+  layout: {stack: {align-items: .center, item-gap: 8px, include-borders: .true}},
+  fill: figTokens_colors.colors.Chimp_Theme_panel,
+  corner-radius: 8px,
+  padding: [0px, 12px],
+  children: [
+    Iconbook-open_fig_30_1723,
+    Itemlabels_fig_30_1726,
+    layer_1_fig_30_1729
+  ],
+
+  Iconbook-open_fig_30_1723 = frame : fig_Iconbook-open_fig_3_114.Iconbook-open_fig_3_114 {
+    width: 16px,
+    height: 16px
+  }
+
+  Itemlabels_fig_30_1726 = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 4px, include-borders: .true}},
+    fill: .transparent,
+    overflow: .clip,
+    padding: 0px,
+    children: [Webplatform_fig_30_1727, developermozillaorg_fig_30_1728],
+
+    Webplatform_fig_30_1727 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_text,
+      contents: "Web platform",
+      font-size: 12,
+      font-family: "Geist",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+
+    developermozillaorg_fig_30_1728 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_muted,
+      contents: "developer.mozilla.org",
+      font-size: 10,
+      font-family: "Geist",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+  }
+
+  layer_1_fig_30_1729 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_goldLight,
+    contents: "1",
+    font-size: 10,
+    font-family: "Geist Mono",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+}

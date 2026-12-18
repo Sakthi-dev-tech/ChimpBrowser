@@ -1,0 +1,75 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+use "resources/fonts/google-Geist%20Mono/GeistMono-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+
+export NavigationTab_fig_3_136 = frame {
+  width: 240px,
+  height: 42px,
+  layout: {
+    stack: {align-items: .center, item-gap: 12px, include-borders: .true}
+  },
+  fill: .transparent,
+  corner-radius: 8px,
+  padding: [0px, 12px],
+  children: [
+    Favicon_fig_3_137,
+    Theartofpayingattention_fig_3_139,
+    layer_1_fig_3_140
+  ],
+
+  Favicon_fig_3_137 = frame {
+    width: 24px,
+    height: 24px,
+    layout: {
+      stack: {
+        justify-content: .center,
+        align-items: .center,
+        item-gap: 8px,
+        include-borders: .true
+      }
+    },
+    fill: figTokens_colors.colors.Chimp_Theme_raised,
+    corner-radius: 8px,
+    overflow: .clip,
+    padding: 0px,
+    children: F_fig_3_138,
+
+    F_fig_3_138 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_goldLight,
+      contents: "F",
+      font-size: 12,
+      font-family: "Geist",
+      font-style: "SemiBold",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+  }
+
+  Theartofpayingattention_fig_3_139 = text {
+    width: 100%,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_text,
+    contents: "The art of paying attention",
+    font-size: 13,
+    font-family: "Geist",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+
+  layer_1_fig_3_140 = text {
+    width: .auto,
+    height: .auto,
+    display: .none,
+    fill: figTokens_colors.colors.Chimp_Theme_muted,
+    contents: "1",
+    font-size: 10,
+    font-family: "Geist Mono",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+}

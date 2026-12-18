@@ -1,0 +1,40 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+
+export ReadingComment_fig_12_671 = frame {
+  width: 234px,
+  height: .auto,
+  layout: {stack: {direction: .column, item-gap: 8px, include-borders: .true}},
+  fill: rgb(91.7647%, 90.9804%, 87.0588%),
+  corner-radius: 12px,
+  padding: 16px,
+  children: [
+    Nora2hoursago_fig_12_672,
+    KeepfocusonthereadingareauntilIexplicitlychangeit_fig_12_673
+  ],
+
+  Nora2hoursago_fig_12_672 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+    contents: "Nora · 2 hours ago",
+    font-size: 11,
+    font-family: "Geist",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+
+  KeepfocusonthereadingareauntilIexplicitlychangeit_fig_12_673 = text {
+    width: 100%,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_ink,
+    contents: "Keep focus on the reading area until I explicitly change it.",
+    font-size: 13,
+    font-family: "Geist",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+}

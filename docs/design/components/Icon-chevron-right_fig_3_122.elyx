@@ -1,0 +1,26 @@
+import "../vectors/vector_3_76.svg" as vector_3_76
+
+export Iconchevron-right_fig_3_122 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: Vector_fig_3_121,
+
+  Vector_fig_3_121 = frame {
+    left: 37.5%,
+    top: 25%,
+    width: 25%,
+    height: 50%,
+    children: artwork,
+
+    artwork = asset {
+      left: -20%,
+      top: -10%,
+      width: 140%,
+      height: 120%,
+      contents: vector_3_76,
+      sizing: .stretch
+    }
+  }
+}

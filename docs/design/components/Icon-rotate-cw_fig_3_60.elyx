@@ -1,0 +1,44 @@
+import "../vectors/vector_3_58.svg" as vector_3_58
+import "../vectors/vector_3_59.svg" as vector_3_59
+
+export Iconrotate-cw_fig_3_60 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [Vector_fig_3_58, Vector_fig_3_59],
+
+  Vector_fig_3_58 = frame {
+    left: 12.5%,
+    top: 12.5%,
+    width: 75%,
+    height: 75%,
+    children: artwork,
+
+    artwork = asset {
+      left: -6.6667%,
+      top: -6.6667%,
+      width: 120%,
+      height: 120%,
+      contents: vector_3_58,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_59 = frame {
+    left: 66.6667%,
+    top: 12.5%,
+    width: 20.8333%,
+    height: 20.8333%,
+    children: artwork,
+
+    artwork = asset {
+      left: -24%,
+      top: -24%,
+      width: 168%,
+      height: 168%,
+      contents: vector_3_59,
+      sizing: .stretch
+    }
+  }
+}

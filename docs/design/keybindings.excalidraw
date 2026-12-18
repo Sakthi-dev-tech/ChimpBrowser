@@ -174,8 +174,8 @@
       "containerId": null,
       "autoResize": false,
       "lineHeight": 1.4,
-      "text": "SCOPE / STATUS\nProposed requirements, not shipped shortcuts.\nBased on design.pen bindings and scroll-area designs.\nCurrent code: Ctrl+L selects address; Enter loads it;\nmouse clicks and wheel events reach CEF.\nPage keyboard forwarding / modes still need work.\nCommands should work in both classic and pill layouts.",
-      "originalText": "SCOPE / STATUS\nProposed requirements, not shipped shortcuts.\nBased on design.pen bindings and scroll-area designs.\nCurrent code: Ctrl+L selects address; Enter loads it;\nmouse clicks and wheel events reach CEF.\nPage keyboard forwarding / modes still need work.\nCommands should work in both classic and pill layouts.",
+      "text": "SCOPE / STATUS\nProposed requirements, not shipped shortcuts.\nBased on Browser concepts.elyx bindings and scroll-area designs.\nCurrent code: Ctrl+L selects address; Enter loads it;\nmouse clicks and wheel events reach CEF.\nPage keyboard forwarding / modes still need work.\nCommands should work in both classic and pill layouts.",
+      "originalText": "SCOPE / STATUS\nProposed requirements, not shipped shortcuts.\nBased on Browser concepts.elyx bindings and scroll-area designs.\nCurrent code: Ctrl+L selects address; Enter loads it;\nmouse clicks and wheel events reach CEF.\nPage keyboard forwarding / modes still need work.\nCommands should work in both classic and pill layouts.",
       "index": "aC",
       "updated": 1796115063984
     },
@@ -576,8 +576,8 @@
       "containerId": null,
       "autoResize": false,
       "lineHeight": 1.4,
-      "text": "06 / LATER & DECISIONS TO CONFIRM\nLater (already suggested in design.pen):\n- { / } paragraphs; heading / half-page jumps.\n- g t tabs, g b bookmarks, g e extensions, g w spaces.\n- Picker j / k, h / l, Enter; d closes selected tab.\n- Ctrl+D bookmarks; command palette / help reference.\n\nConfirm before implementation:\n- Horizontal / parent-area keys and sequence timeout.\n- Frame / shadow-DOM support and unsupported feedback.\n- Website shortcut conflicts / pass-through escape.\n- Remapping, counts and macros are outside this MVP.",
-      "originalText": "06 / LATER & DECISIONS TO CONFIRM\nLater (already suggested in design.pen):\n- { / } paragraphs; heading / half-page jumps.\n- g t tabs, g b bookmarks, g e extensions, g w spaces.\n- Picker j / k, h / l, Enter; d closes selected tab.\n- Ctrl+D bookmarks; command palette / help reference.\n\nConfirm before implementation:\n- Horizontal / parent-area keys and sequence timeout.\n- Frame / shadow-DOM support and unsupported feedback.\n- Website shortcut conflicts / pass-through escape.\n- Remapping, counts and macros are outside this MVP.",
+      "text": "06 / LATER & DECISIONS TO CONFIRM\nLater (already suggested in Browser concepts.elyx):\n- { / } paragraphs; heading / half-page jumps.\n- g t tabs, g b bookmarks, g e extensions, g w spaces.\n- Picker j / k, h / l, Enter; d closes selected tab.\n- Ctrl+D bookmarks; command palette / help reference.\n\nConfirm before implementation:\n- Horizontal / parent-area keys and sequence timeout.\n- Frame / shadow-DOM support and unsupported feedback.\n- Website shortcut conflicts / pass-through escape.\n- Remapping, counts and macros are outside this MVP.",
+      "originalText": "06 / LATER & DECISIONS TO CONFIRM\nLater (already suggested in Browser concepts.elyx):\n- { / } paragraphs; heading / half-page jumps.\n- g t tabs, g b bookmarks, g e extensions, g w spaces.\n- Picker j / k, h / l, Enter; d closes selected tab.\n- Ctrl+D bookmarks; command palette / help reference.\n\nConfirm before implementation:\n- Horizontal / parent-area keys and sequence timeout.\n- Frame / shadow-DOM support and unsupported feedback.\n- Website shortcut conflicts / pass-through escape.\n- Remapping, counts and macros are outside this MVP.",
       "index": "aO",
       "updated": 1796115063984
     }

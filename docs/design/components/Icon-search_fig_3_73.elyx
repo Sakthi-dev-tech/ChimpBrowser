@@ -1,0 +1,44 @@
+import "../vectors/vector_3_71.svg" as vector_3_71
+import "../vectors/vector_3_72.svg" as vector_3_72
+
+export Iconsearch_fig_3_73 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [Vector_fig_3_71, Vector_fig_3_72],
+
+  Vector_fig_3_71 = frame {
+    left: 69.4167%,
+    top: 69.4167%,
+    width: 18.0833%,
+    height: 18.0833%,
+    children: artwork,
+
+    artwork = asset {
+      left: -27.6498%,
+      top: -27.6498%,
+      width: 165.8986%,
+      height: 165.8986%,
+      contents: vector_3_71,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_72 = frame {
+    left: 12.5%,
+    top: 12.5%,
+    width: 66.6667%,
+    height: 66.6667%,
+    children: artwork,
+
+    artwork = asset {
+      left: -7.5%,
+      top: -7.5%,
+      width: 120%,
+      height: 120%,
+      contents: vector_3_72,
+      sizing: .stretch
+    }
+  }
+}

@@ -1,0 +1,62 @@
+import "../vectors/vector_3_62.svg" as vector_3_62
+import "../vectors/vector_3_63.svg" as vector_3_63
+import "../vectors/vector_3_64.svg" as vector_3_64
+
+export Iconlock-keyhole_fig_3_65 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [Vector_fig_3_62, Vector_fig_3_63, Vector_fig_3_64],
+
+  Vector_fig_3_62 = frame {
+    left: 45.8333%,
+    top: 62.5%,
+    width: 8.3333%,
+    height: 8.3333%,
+    children: artwork,
+
+    artwork = asset {
+      left: -60%,
+      top: -60%,
+      width: 240%,
+      height: 240%,
+      contents: vector_3_62,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_63 = frame {
+    left: 12.5%,
+    top: 41.6667%,
+    width: 75%,
+    height: 50%,
+    children: artwork,
+
+    artwork = asset {
+      left: -6.6667%,
+      top: -10%,
+      width: 113.3333%,
+      height: 120%,
+      contents: vector_3_63,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_64 = frame {
+    left: 29.1667%,
+    top: 8.3333%,
+    width: 41.6667%,
+    height: 33.3333%,
+    children: artwork,
+
+    artwork = asset {
+      left: -12%,
+      top: -15%,
+      width: 132%,
+      height: 135%,
+      contents: vector_3_64,
+      sizing: .stretch
+    }
+  }
+}

@@ -1,0 +1,44 @@
+import "../vectors/vector_3_50.svg" as vector_3_50
+import "../vectors/vector_3_51.svg" as vector_3_51
+
+export Iconarrow-left_fig_3_52 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [Vector_fig_3_50, Vector_fig_3_51],
+
+  Vector_fig_3_50 = frame {
+    left: 20.8333%,
+    top: 20.8333%,
+    width: 29.1667%,
+    height: 58.3333%,
+    children: artwork,
+
+    artwork = asset {
+      left: -17.1429%,
+      top: -8.5714%,
+      width: 137.1429%,
+      height: 120%,
+      contents: vector_3_50,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_51 = frame {
+    left: 20.8333%,
+    top: 50%,
+    width: 58.3333%,
+    height: 1px,
+    children: artwork,
+
+    artwork = asset {
+      left: -8.5714%,
+      top: -1px,
+      width: 120%,
+      height: 2px,
+      contents: vector_3_51,
+      sizing: .stretch
+    }
+  }
+}

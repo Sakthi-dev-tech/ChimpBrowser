@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2" height="17">
+  <defs />
+  <g transform="matrix(1 0 0 1 1 1)">
+    <g>
+      <g>
+        <path d="M1 0C1 -0.55228478 0.55228478 -1 0 -1C-0.55228478 -1 -1 -0.55228478 -1 0L0 0L1 0ZM-1 15C-1 15.552284 -0.55228478 16 0 16C0.55228478 16 1 15.552284 1 15L0 15L-1 15ZM0 0L-1 0L-1 15L0 15L1 15L1 0L0 0Z" fill-rule="nonzero" clip-rule="nonzero" fill="rgb(67.05882% 68.62746% 64.31373%)" fill-opacity="1" />
+      </g>
+    </g>
+  </g>
+</svg>

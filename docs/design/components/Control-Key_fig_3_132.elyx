@@ -1,0 +1,25 @@
+use "resources/fonts/google-Geist%20Mono/GeistMono-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+
+export ControlKey_fig_3_132 = frame {
+  width: .auto,
+  height: .auto,
+  layout: {stack: {include-borders: .true}},
+  fill: figTokens_colors.colors.Chimp_Theme_raised,
+  corner-radius: 8px,
+  padding: [4px, 8px],
+  children: Esc_fig_3_133,
+
+  Esc_fig_3_133 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_muted,
+    contents: "Esc",
+    font-size: 11,
+    font-family: "Geist Mono",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+}

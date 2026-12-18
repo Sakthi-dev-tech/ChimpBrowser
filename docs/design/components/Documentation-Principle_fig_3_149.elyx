@@ -1,0 +1,62 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+use "resources/fonts/google-Geist%20Mono/GeistMono-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+
+export DocumentationPrinciple_fig_3_149 = frame {
+  width: 1280px,
+  height: 100px,
+  layout: {stack: {item-gap: 24px, include-borders: .true}},
+  fill: .transparent,
+  padding: [16px, 0px],
+  children: [layer_01_fig_3_150, Description_fig_3_151],
+
+  layer_01_fig_3_150 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_goldLight,
+    contents: "01",
+    font-size: 15,
+    font-family: "Geist Mono",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+
+  Description_fig_3_151 = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 8px, include-borders: .true}},
+    fill: .transparent,
+    overflow: .clip,
+    padding: 0px,
+    children: [
+      Oneinterfacetwolevelsofchrome_fig_3_152,
+      Thesametabscommandsandworkspacesremainavailable_fig_3_153
+    ],
+
+    Oneinterfacetwolevelsofchrome_fig_3_152 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_text,
+      contents: "One interface, two levels of chrome.",
+      font-size: 24,
+      font-family: "Geist",
+      font-style: "Medium",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+
+    Thesametabscommandsandworkspacesremainavailable_fig_3_153 = text {
+      width: 100%,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+      contents: "The same tabs, commands and workspaces remain available in either mode.",
+      font-size: 16,
+      font-family: "Geist",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+  }
+}

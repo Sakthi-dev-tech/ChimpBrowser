@@ -1,0 +1,99 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+use "resources/fonts/google-Geist%20Mono/GeistMono-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+import "./Icon-book-open_fig_3_114.elyx" as fig_Iconbook-open_fig_3_114
+
+export SpacesWorkspacerow_fig_9_530 = frame {
+  width: 632px,
+  height: 64px,
+  layout: {
+    stack: {align-items: .center, item-gap: 16px, include-borders: .true}
+  },
+  fill: .transparent,
+  corner-radius: 12px,
+  padding: [0px, 12px],
+  children: [Workspaceicon_fig_9_531, Workspacetext_fig_9_533, g1_fig_9_536],
+
+  Workspaceicon_fig_9_531 = frame {
+    width: 40px,
+    height: 40px,
+    layout: {
+      stack: {
+        justify-content: .center,
+        align-items: .center,
+        item-gap: 8px,
+        include-borders: .true
+      }
+    },
+    fill: figTokens_colors.colors.Chimp_Theme_raised,
+    corner-radius: 12px,
+    overflow: .clip,
+    padding: 0px,
+    children: [R_fig_9_532, Workspaceglyph_fig_19_696],
+
+    R_fig_9_532 = text {
+      width: .auto,
+      height: .auto,
+      display: .none,
+      fill: figTokens_colors.colors.Chimp_Theme_goldLight,
+      contents: "R",
+      font-size: 16,
+      font-family: "Geist",
+      font-style: "Medium",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+
+    Workspaceglyph_fig_19_696 = frame : fig_Iconbook-open_fig_3_114.Iconbook-open_fig_3_114 {
+      width: 18px,
+      height: 18px
+    }
+  }
+
+  Workspacetext_fig_9_533 = frame {
+    width: 100%,
+    height: .auto,
+    layout: {stack: {direction: .column, item-gap: 4px, include-borders: .true}},
+    fill: .transparent,
+    overflow: .clip,
+    padding: 0px,
+    children: [Research_fig_9_534, layer_8tabsPersonalprofile_fig_9_535],
+
+    Research_fig_9_534 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_text,
+      contents: "Research",
+      font-size: 14,
+      font-family: "Geist",
+      font-style: "Medium",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+
+    layer_8tabsPersonalprofile_fig_9_535 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_muted,
+      contents: "8 tabs · Personal profile",
+      font-size: 11,
+      font-family: "Geist",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+  }
+
+  g1_fig_9_536 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_muted,
+    contents: "g 1",
+    font-size: 11,
+    font-family: "Geist Mono",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+}

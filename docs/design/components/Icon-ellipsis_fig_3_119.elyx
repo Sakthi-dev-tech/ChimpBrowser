@@ -1,0 +1,60 @@
+import "../vectors/vector_3_62.svg" as vector_3_62
+
+export Iconellipsis_fig_3_119 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [Vector_fig_3_116, Vector_fig_3_117, Vector_fig_3_118],
+
+  Vector_fig_3_116 = frame {
+    left: 45.8333%,
+    top: 45.8333%,
+    width: 8.3333%,
+    height: 8.3333%,
+    children: artwork,
+
+    artwork = asset {
+      left: -60%,
+      top: -60%,
+      width: 240%,
+      height: 240%,
+      contents: vector_3_62,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_117 = frame {
+    left: 75%,
+    top: 45.8333%,
+    width: 8.3333%,
+    height: 8.3333%,
+    children: artwork,
+
+    artwork = asset {
+      left: -60%,
+      top: -60%,
+      width: 240%,
+      height: 240%,
+      contents: vector_3_62,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_118 = frame {
+    left: 16.6667%,
+    top: 45.8333%,
+    width: 8.3333%,
+    height: 8.3333%,
+    children: artwork,
+
+    artwork = asset {
+      left: -60%,
+      top: -60%,
+      width: 240%,
+      height: 240%,
+      contents: vector_3_62,
+      sizing: .stretch
+    }
+  }
+}

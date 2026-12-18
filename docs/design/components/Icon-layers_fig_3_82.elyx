@@ -1,0 +1,61 @@
+import "../vectors/vector_3_79.svg" as vector_3_79
+import "../vectors/vector_3_80.svg" as vector_3_80
+
+export Iconlayers_fig_3_82 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [Vector_fig_3_79, Vector_fig_3_80, Vector_fig_3_81],
+
+  Vector_fig_3_79 = frame {
+    left: 8.3477%,
+    top: 8.3318%,
+    width: 83.3879%,
+    height: 41.6696%,
+    children: artwork,
+
+    artwork = asset {
+      left: -5.9961%,
+      top: -11.9991%,
+      width: 113.9254%,
+      height: 131.9906%,
+      contents: vector_3_79,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_80 = frame {
+    left: 8.3333%,
+    top: 50%,
+    width: 83.3335%,
+    height: 20.8254%,
+    children: artwork,
+
+    artwork = asset {
+      left: -6%,
+      top: -24.0092%,
+      width: 113.9998%,
+      height: 168.0644%,
+      contents: vector_3_80,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_81 = frame {
+    left: 8.3333%,
+    top: 70.8333%,
+    width: 83.3335%,
+    height: 20.8254%,
+    children: artwork,
+
+    artwork = asset {
+      left: -6%,
+      top: -24.0092%,
+      width: 113.9998%,
+      height: 168.0644%,
+      contents: vector_3_80,
+      sizing: .stretch
+    }
+  }
+}

@@ -1,0 +1,25 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+
+export ReadingOutlineitem_fig_12_669 = frame {
+  width: 180px,
+  height: 40px,
+  layout: {stack: {align-items: .center, include-borders: .true}},
+  fill: .transparent,
+  corner-radius: 8px,
+  padding: [0px, 12px],
+  children: Introduction_fig_12_670,
+
+  Introduction_fig_12_670 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+    contents: "Introduction",
+    font-size: 13,
+    font-family: "Geist",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+}

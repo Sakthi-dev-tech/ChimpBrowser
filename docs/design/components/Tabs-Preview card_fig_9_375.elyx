@@ -1,0 +1,48 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+import "./Editorial-Landscape_fig_3_161.elyx" as fig_EditorialLandscape_fig_3_161
+
+export TabsPreviewcard_fig_9_375 = frame {
+  width: 200px,
+  height: 160px,
+  layout: {stack: {direction: .column, item-gap: 8px, include-borders: .true}},
+  fill: figTokens_colors.colors.Chimp_Theme_raised,
+  corner-radius: 12px,
+  overflow: .clip,
+  padding: [8px, 8px, 12px],
+  children: [
+    Pagepreview_fig_9_376,
+    Theartofattention_fig_9_383,
+    fieldnotesdesign_fig_9_384
+  ],
+
+  Pagepreview_fig_9_376 = frame : fig_EditorialLandscape_fig_3_161.EditorialLandscape_fig_3_161 {
+    width: 184px,
+    height: 86px
+  }
+
+  Theartofattention_fig_9_383 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_text,
+    contents: "The art of attention",
+    font-size: 12,
+    font-family: "Geist",
+    font-style: "Medium",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+
+  fieldnotesdesign_fig_9_384 = text {
+    width: .auto,
+    height: .auto,
+    fill: figTokens_colors.colors.Chimp_Theme_muted,
+    contents: "fieldnotes.design",
+    font-size: 10,
+    font-family: "Geist",
+    font-style: "Regular",
+    line-height: 1.4,
+    font-features: [.contextual-ligatures, .standard-ligatures]
+  }
+}

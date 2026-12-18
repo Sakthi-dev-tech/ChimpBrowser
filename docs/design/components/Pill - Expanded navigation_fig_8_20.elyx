@@ -1,0 +1,219 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+use "resources/fonts/google-Geist%20Mono/GeistMono-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+import "./Brand-Chimp mark_fig_3_134.elyx" as fig_BrandChimpmark_fig_3_134
+import "./Icon-terminal_fig_3_77.elyx" as fig_Iconterminal_fig_3_77
+import "./Icon-layers_fig_3_82.elyx" as fig_Iconlayers_fig_3_82
+import "./Icon-layout-grid_fig_3_88.elyx" as fig_Iconlayout-grid_fig_3_88
+import "./Control-Icon button_fig_8_16.elyx" as fig_ControlIconbutton_fig_8_16
+import "./Icon-sliders-horizontal_fig_3_103.elyx" as fig_Iconsliders-horizontal_fig_3_103
+
+export PillExpandednavigation_fig_8_20 = frame {
+  width: 680px,
+  height: 76px,
+  layout: {
+    stack: {align-items: .center, item-gap: 12px, include-borders: .true}
+  },
+  fill: .black,
+  border: figTokens_colors.colors.Chimp_Theme_border,
+  corner-radius: 38px,
+  padding: 12px,
+  children: [
+    Chimpdock_fig_43_1753,
+    ModeNORMAL_fig_8_27,
+    Commandscontrol_fig_8_29,
+    Tabscontrol_fig_8_34,
+    Spacescontrol_fig_8_41,
+    Browsersettings_fig_8_48
+  ],
+
+  Chimpdock_fig_43_1753 = frame {
+    width: 52px,
+    height: 52px,
+    layout: {
+      stack: {
+        justify-content: .center,
+        align-items: .center,
+        include-borders: .true
+      }
+    },
+    fill: figTokens_colors.colors.Chimp_Theme_goldTint,
+    corner-radius: 26px,
+    overflow: .clip,
+    padding: 0px,
+    children: BrandChimpmark_fig_8_21,
+
+    BrandChimpmark_fig_8_21 = frame : fig_BrandChimpmark_fig_3_134.BrandChimpmark_fig_3_134 {
+      width: 36px,
+      height: 36px,
+      padding-top: 0px,
+      padding-left: 0px,
+      padding-bottom: 0px,
+      padding-right: 0px,
+      layout.stack.direction: .row,
+      layout.stack.include-borders: .true
+    }
+  }
+
+  ModeNORMAL_fig_8_27 = frame {
+    width: .auto,
+    height: .auto,
+    display: .none,
+    layout: {
+      stack: {align-items: .center, item-gap: 8px, include-borders: .true}
+    },
+    fill: figTokens_colors.colors.Chimp_Theme_goldTint,
+    corner-radius: 8px,
+    overflow: .clip,
+    padding: [4px, 8px],
+    children: NORMAL_fig_8_28,
+
+    NORMAL_fig_8_28 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_goldLight,
+      contents: "NORMAL",
+      font-size: 10,
+      font-family: "Geist Mono",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+  }
+
+  Commandscontrol_fig_8_29 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {
+      stack: {
+        justify-content: .center,
+        align-items: .center,
+        item-gap: 8px,
+        include-borders: .true
+      }
+    },
+    fill: figTokens_colors.colors.Chimp_Theme_raised,
+    corner-radius: 22px,
+    overflow: .clip,
+    padding: [0px, 14px],
+    children: [Iconterminal_fig_8_30, Commands_fig_8_33],
+
+    Iconterminal_fig_8_30 = frame : fig_Iconterminal_fig_3_77.Iconterminal_fig_3_77 {
+      width: 17px,
+      height: 17px
+    }
+
+    Commands_fig_8_33 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_text,
+      contents: "Commands",
+      font-size: 12,
+      font-family: "Geist",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+  }
+
+  Tabscontrol_fig_8_34 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {
+      stack: {
+        justify-content: .center,
+        align-items: .center,
+        item-gap: 8px,
+        include-borders: .true
+      }
+    },
+    fill: figTokens_colors.colors.Chimp_Theme_raised,
+    corner-radius: 22px,
+    overflow: .clip,
+    padding: [0px, 14px],
+    children: [Iconlayers_fig_8_35, Tabs_fig_8_39, layer_12_fig_8_40],
+
+    Iconlayers_fig_8_35 = frame : fig_Iconlayers_fig_3_82.Iconlayers_fig_3_82 {
+      width: 17px,
+      height: 17px
+    }
+
+    Tabs_fig_8_39 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_text,
+      contents: "Tabs",
+      font-size: 12,
+      font-family: "Geist",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+
+    layer_12_fig_8_40 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_muted,
+      contents: "12",
+      font-size: 10,
+      font-family: "Geist Mono",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+  }
+
+  Spacescontrol_fig_8_41 = frame {
+    width: 100%,
+    height: 44px,
+    layout: {
+      stack: {
+        justify-content: .center,
+        align-items: .center,
+        item-gap: 8px,
+        include-borders: .true
+      }
+    },
+    fill: figTokens_colors.colors.Chimp_Theme_raised,
+    corner-radius: 22px,
+    overflow: .clip,
+    padding: [0px, 14px],
+    children: [Iconlayout-grid_fig_8_42, Spaces_fig_8_47],
+
+    Iconlayout-grid_fig_8_42 = frame : fig_Iconlayout-grid_fig_3_88.Iconlayout-grid_fig_3_88 {
+      width: 17px,
+      height: 17px
+    }
+
+    Spaces_fig_8_47 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_text,
+      contents: "Spaces",
+      font-size: 12,
+      font-family: "Geist",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+  }
+
+  Browsersettings_fig_8_48 = frame : fig_ControlIconbutton_fig_8_16.ControlIconbutton_fig_8_16 {
+    width: 44px,
+    height: 44px,
+    corner-radius: 22px,
+    fill[0].color: .black,
+    overrides: [
+      insert(settingsIcon, after = .nil),
+      remove(
+        fig_ControlIconbutton_fig_8_16.ControlIconbutton_fig_8_16.Iconsearch_fig_8_17
+      )
+    ],
+
+    settingsIcon = frame : fig_Iconsliders-horizontal_fig_3_103.Iconsliders-horizontal_fig_3_103 {
+      width: 18px,
+      height: 18px
+    }
+  }
+}

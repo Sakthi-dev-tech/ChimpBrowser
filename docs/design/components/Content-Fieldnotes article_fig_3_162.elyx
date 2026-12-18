@@ -1,0 +1,415 @@
+use "resources/fonts/google-Geist/Geist-VariableFont_wght.ttf"
+use "resources/fonts/google-Geist%20Mono/GeistMono-VariableFont_wght.ttf"
+
+import "../tokens/Chimp Browser — Workspace - Floating Pill.elyx" as figTokens_colors
+import "./Icon-book-open_fig_3_114.elyx" as fig_Iconbook-open_fig_3_114
+import "./Editorial-Landscape_fig_3_161.elyx" as fig_EditorialLandscape_fig_3_161
+
+export ContentFieldnotesarticle_fig_3_162 = frame {
+  width: 1144px,
+  height: 820px,
+  layout: {
+    stack: {direction: .column, align-items: .center, include-borders: .true}
+  },
+  fill: figTokens_colors.colors.Chimp_Theme_paper,
+  overflow: .clip,
+  padding: 0px,
+  children: [
+    Websitenavigation_fig_3_163,
+    Rectangle_fig_3_174,
+    Article_fig_3_175
+  ],
+
+  Websitenavigation_fig_3_163 = frame {
+    width: 100%,
+    height: 90px,
+    layout: {
+      stack: {align-items: .center, item-gap: 24px, include-borders: .true}
+    },
+    fill: .transparent,
+    overflow: .clip,
+    padding: [0px, 48px],
+    children: [
+      Publication_fig_3_164,
+      Journal_fig_3_169,
+      Collections_fig_3_170,
+      About_fig_3_171,
+      Subscribe_fig_3_172
+    ],
+
+    Publication_fig_3_164 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {
+        stack: {align-items: .center, item-gap: 12px, include-borders: .true}
+      },
+      fill: .transparent,
+      overflow: .clip,
+      padding: 0px,
+      children: [Iconbook-open_fig_3_165, fieldnotes_fig_3_168],
+
+      Iconbook-open_fig_3_165 = frame : fig_Iconbook-open_fig_3_114.Iconbook-open_fig_3_114 {
+        width: 22px,
+        height: 22px
+      }
+
+      fieldnotes_fig_3_168 = text {
+        width: .auto,
+        height: .auto,
+        fill: figTokens_colors.colors.Chimp_Theme_ink,
+        contents: "fieldnotes",
+        font-size: 23,
+        font-family: "Geist",
+        font-style: "SemiBold",
+        line-height: 1.4,
+        font-features: [.contextual-ligatures, .standard-ligatures]
+      }
+    }
+
+    Journal_fig_3_169 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_ink,
+      contents: "Journal",
+      font-size: 13,
+      font-family: "Geist",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+
+    Collections_fig_3_170 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+      contents: "Collections",
+      font-size: 13,
+      font-family: "Geist",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+
+    About_fig_3_171 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+      contents: "About",
+      font-size: 13,
+      font-family: "Geist",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+
+    Subscribe_fig_3_172 = frame {
+      width: .auto,
+      height: .auto,
+      layout: {
+        stack: {align-items: .center, item-gap: 8px, include-borders: .true}
+      },
+      fill: figTokens_colors.colors.Chimp_Theme_ink,
+      corner-radius: 24px,
+      overflow: .clip,
+      padding: [8px, 16px],
+      children: Subscribe_fig_3_173,
+
+      Subscribe_fig_3_173 = text {
+        width: .auto,
+        height: .auto,
+        fill: figTokens_colors.colors.Chimp_Theme_paper,
+        contents: "Subscribe",
+        font-size: 12,
+        font-family: "Geist",
+        font-style: "Medium",
+        line-height: 1.4,
+        font-features: [.contextual-ligatures, .standard-ligatures]
+      }
+    }
+  }
+
+  Rectangle_fig_3_174 = frame {
+    width: 100%,
+    height: 1px,
+    fill: figTokens_colors.colors.Chimp_Theme_line
+  }
+
+  Article_fig_3_175 = frame {
+    width: 880px,
+    height: .auto,
+    layout: {
+      stack: {direction: .column, item-gap: 20px, include-borders: .true}
+    },
+    fill: .transparent,
+    overflow: .clip,
+    padding: [24px, 0px, 0px],
+    children: [
+      Articlemetadata_fig_3_176,
+      Theartofpayingattention_fig_3_180,
+      Onnoticingmoredoinglessandfindingyourwayback_fig_3_181,
+      Byline_fig_3_182,
+      EditorialLandscape_fig_3_187,
+      Readingtext_fig_3_194
+    ],
+
+    Articlemetadata_fig_3_176 = frame {
+      width: .auto,
+      height: .auto,
+      layout: {
+        stack: {align-items: .center, item-gap: 16px, include-borders: .true}
+      },
+      fill: .transparent,
+      overflow: .clip,
+      padding: 0px,
+      children: [
+        ESSAYSSLOWLIVING_fig_3_177,
+        Rectangle_fig_3_178,
+        layer_08MINREAD_fig_3_179
+      ],
+
+      ESSAYSSLOWLIVING_fig_3_177 = text {
+        width: .auto,
+        height: .auto,
+        fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+        contents: "ESSAYS / SLOW LIVING",
+        font-size: 10,
+        font-family: "Geist Mono",
+        font-style: "Regular",
+        line-height: 1.4,
+        font-features: [.contextual-ligatures, .standard-ligatures]
+      }
+
+      Rectangle_fig_3_178 = frame {
+        width: 40px,
+        height: 1px,
+        fill: figTokens_colors.colors.Chimp_Theme_line
+      }
+
+      layer_08MINREAD_fig_3_179 = text {
+        width: .auto,
+        height: .auto,
+        fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+        contents: "08 MIN READ",
+        font-size: 10,
+        font-family: "Geist Mono",
+        font-style: "Regular",
+        line-height: 1.4,
+        font-features: [.contextual-ligatures, .standard-ligatures]
+      }
+    }
+
+    Theartofpayingattention_fig_3_180 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_ink,
+      contents: "The art of\npaying attention.",
+      font-size: 62,
+      font-family: "Geist",
+      font-style: "Medium",
+      line-height: 1.08,
+      letter-spacing: -4%,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+
+    Onnoticingmoredoinglessandfindingyourwayback_fig_3_181 = text {
+      width: .auto,
+      height: .auto,
+      fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+      contents: "On noticing more, doing less, and finding your way back\nto the things that deserve your time.",
+      font-size: 18,
+      font-family: "Geist",
+      font-style: "Regular",
+      line-height: 1.4,
+      font-features: [.contextual-ligatures, .standard-ligatures]
+    }
+
+    Byline_fig_3_182 = frame {
+      width: .auto,
+      height: .auto,
+      layout: {
+        stack: {align-items: .center, item-gap: 12px, include-borders: .true}
+      },
+      fill: .transparent,
+      overflow: .clip,
+      padding: 0px,
+      children: [
+        Author_fig_3_183,
+        ElliotMorgan_fig_3_185,
+        Fieldnotesissue028_fig_3_186
+      ],
+
+      Author_fig_3_183 = frame {
+        width: 30px,
+        height: 30px,
+        layout: {
+          stack: {
+            justify-content: .center,
+            align-items: .center,
+            item-gap: 8px,
+            include-borders: .true
+          }
+        },
+        fill: figTokens_colors.colors.Chimp_Theme_green,
+        corner-radius: 16px,
+        overflow: .clip,
+        padding: 0px,
+        children: EM_fig_3_184,
+
+        EM_fig_3_184 = text {
+          width: .auto,
+          height: .auto,
+          fill: figTokens_colors.colors.Chimp_Theme_paper,
+          contents: "EM",
+          font-size: 10,
+          font-family: "Geist",
+          font-style: "Medium",
+          line-height: 1.4,
+          font-features: [.contextual-ligatures, .standard-ligatures]
+        }
+      }
+
+      ElliotMorgan_fig_3_185 = text {
+        width: .auto,
+        height: .auto,
+        fill: figTokens_colors.colors.Chimp_Theme_ink,
+        contents: "Elliot Morgan",
+        font-size: 12,
+        font-family: "Geist",
+        font-style: "Medium",
+        line-height: 1.4,
+        font-features: [.contextual-ligatures, .standard-ligatures]
+      }
+
+      Fieldnotesissue028_fig_3_186 = text {
+        width: .auto,
+        height: .auto,
+        fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+        contents: "·   Fieldnotes, issue 028",
+        font-size: 12,
+        font-family: "Geist",
+        font-style: "Regular",
+        line-height: 1.4,
+        font-features: [.contextual-ligatures, .standard-ligatures]
+      }
+    }
+
+    EditorialLandscape_fig_3_187 = frame : fig_EditorialLandscape_fig_3_161.EditorialLandscape_fig_3_161 {
+      width: 100%,
+      height: 270px
+    }
+
+    Readingtext_fig_3_194 = frame {
+      width: 100%,
+      height: .auto,
+      layout: {stack: {item-gap: 32px, include-borders: .true}},
+      fill: .transparent,
+      overflow: .clip,
+      padding: 0px,
+      children: [Textcolumn_fig_3_195, Marginnote_fig_3_198],
+
+      Textcolumn_fig_3_195 = frame {
+        width: 100%,
+        height: .auto,
+        layout: {
+          stack: {direction: .column, item-gap: 12px, include-borders: .true}
+        },
+        fill: .transparent,
+        overflow: .clip,
+        padding: 0px,
+        children: [
+          Aquieterkindofdiscovery_fig_3_196,
+          Thereisaparticularkindofclaritythatcomeswhenw_fig_3_197
+        ],
+
+        Aquieterkindofdiscovery_fig_3_196 = text {
+          width: .auto,
+          height: .auto,
+          fill: figTokens_colors.colors.Chimp_Theme_ink,
+          contents: "A quieter kind of discovery",
+          font-size: 24,
+          font-family: "Geist",
+          font-style: "Medium",
+          line-height: 1.4,
+          font-features: [.contextual-ligatures, .standard-ligatures]
+        }
+
+        Thereisaparticularkindofclaritythatcomeswhenw_fig_3_197 = text {
+          width: .auto,
+          height: .auto,
+          fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+          contents: "There is a particular kind of clarity that comes when we stop\ntrying to take everything in. A walk without a destination.\nA page read slowly. A little room to think.",
+          font-size: 15,
+          font-family: "Geist",
+          font-style: "Regular",
+          line-height: 1.4,
+          font-features: [.contextual-ligatures, .standard-ligatures]
+        }
+      }
+
+      Marginnote_fig_3_198 = frame {
+        width: 190px,
+        height: .auto,
+        layout: {
+          stack: {direction: .column, item-gap: 12px, include-borders: .true}
+        },
+        fill: .transparent,
+        overflow: .clip,
+        padding: 0px,
+        children: [
+          INTHISESSAY_fig_3_199,
+          layer_01Makingroom_fig_3_200,
+          layer_02Lookingcloser_fig_3_201,
+          layer_03Findingarhythm_fig_3_202
+        ],
+
+        INTHISESSAY_fig_3_199 = text {
+          width: .auto,
+          height: .auto,
+          fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+          contents: "IN THIS ESSAY",
+          font-size: 10,
+          font-family: "Geist Mono",
+          font-style: "Regular",
+          line-height: 1.4,
+          font-features: [.contextual-ligatures, .standard-ligatures]
+        }
+
+        layer_01Makingroom_fig_3_200 = text {
+          width: .auto,
+          height: .auto,
+          fill: figTokens_colors.colors.Chimp_Theme_ink,
+          contents: "01   Making room",
+          font-size: 12,
+          font-family: "Geist",
+          font-style: "Regular",
+          line-height: 1.4,
+          font-features: [.contextual-ligatures, .standard-ligatures]
+        }
+
+        layer_02Lookingcloser_fig_3_201 = text {
+          width: .auto,
+          height: .auto,
+          fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+          contents: "02   Looking closer",
+          font-size: 12,
+          font-family: "Geist",
+          font-style: "Regular",
+          line-height: 1.4,
+          font-features: [.contextual-ligatures, .standard-ligatures]
+        }
+
+        layer_03Findingarhythm_fig_3_202 = text {
+          width: .auto,
+          height: .auto,
+          fill: figTokens_colors.colors.Chimp_Theme_paperMuted,
+          contents: "03   Finding a rhythm",
+          font-size: 12,
+          font-family: "Geist",
+          font-style: "Regular",
+          line-height: 1.4,
+          font-features: [.contextual-ligatures, .standard-ligatures]
+        }
+      }
+    }
+  }
+}

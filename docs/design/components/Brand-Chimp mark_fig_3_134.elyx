@@ -1,0 +1,18 @@
+import "../assets/e63c7dfbe559b9a10fc317728c11b3640fdcf9d1.png" as image_e63c7dfbe559b9a10fc317728c11b3640fdcf9d1
+
+export BrandChimpmark_fig_3_134 = frame {
+  width: 32px,
+  height: 32px,
+  layout: {stack: {include-borders: .true}},
+  fill: .transparent,
+  padding: 0px,
+  children: OriginalBrave-inspiredchimplogo_fig_16_722,
+
+  OriginalBrave-inspiredchimplogo_fig_16_722 = frame {
+    width: 32px,
+    height: 32px,
+    fill: {
+      image: {ref: image_e63c7dfbe559b9a10fc317728c11b3640fdcf9d1, sizing: .fit}
+    }
+  }
+}

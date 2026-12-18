@@ -1,0 +1,175 @@
+import "../vectors/vector_3_94.svg" as vector_3_94
+import "../vectors/vector_3_95.svg" as vector_3_95
+import "../vectors/vector_3_96.svg" as vector_3_96
+import "../vectors/vector_3_99.svg" as vector_3_99
+
+export Iconsliders-horizontal_fig_3_103 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [
+    Vector_fig_3_94,
+    Vector_fig_3_95,
+    Vector_fig_3_96,
+    Vector_fig_3_97,
+    Vector_fig_3_98,
+    Vector_fig_3_99,
+    Vector_fig_3_100,
+    Vector_fig_3_101,
+    Vector_fig_3_102
+  ],
+
+  Vector_fig_3_94 = frame {
+    left: 12.5%,
+    top: 20.8333%,
+    width: 29.1667%,
+    height: 1px,
+    children: artwork,
+
+    artwork = asset {
+      left: -17.1429%,
+      top: -1px,
+      width: 137.1429%,
+      height: 2px,
+      contents: vector_3_94,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_95 = frame {
+    left: 12.5%,
+    top: 79.1667%,
+    width: 37.5%,
+    height: 1px,
+    children: artwork,
+
+    artwork = asset {
+      left: -13.3333%,
+      top: -1px,
+      width: 133.3333%,
+      height: 2px,
+      contents: vector_3_95,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_96 = frame {
+    left: 58.3333%,
+    top: 12.5%,
+    width: 1px,
+    height: 16.6667%,
+    children: artwork,
+
+    artwork = asset {
+      left: -1px,
+      top: -30%,
+      width: 2px,
+      height: 180%,
+      contents: vector_3_96,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_97 = frame {
+    left: 66.6667%,
+    top: 70.8333%,
+    width: 1px,
+    height: 16.6667%,
+    children: artwork,
+
+    artwork = asset {
+      left: -1px,
+      top: -30%,
+      width: 2px,
+      height: 180%,
+      contents: vector_3_96,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_98 = frame {
+    left: 50%,
+    top: 50%,
+    width: 37.5%,
+    height: 1px,
+    children: artwork,
+
+    artwork = asset {
+      left: -13.3333%,
+      top: -1px,
+      width: 133.3333%,
+      height: 2px,
+      contents: vector_3_95,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_99 = frame {
+    left: 66.6667%,
+    top: 79.1667%,
+    width: 20.8333%,
+    height: 1px,
+    children: artwork,
+
+    artwork = asset {
+      left: -24%,
+      top: -1px,
+      width: 168%,
+      height: 2px,
+      contents: vector_3_99,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_100 = frame {
+    left: 58.3333%,
+    top: 20.8333%,
+    width: 29.1667%,
+    height: 1px,
+    children: artwork,
+
+    artwork = asset {
+      left: -17.1429%,
+      top: -1px,
+      width: 137.1429%,
+      height: 2px,
+      contents: vector_3_94,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_101 = frame {
+    left: 33.3333%,
+    top: 41.6667%,
+    width: 1px,
+    height: 16.6667%,
+    children: artwork,
+
+    artwork = asset {
+      left: -1px,
+      top: -30%,
+      width: 2px,
+      height: 180%,
+      contents: vector_3_96,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_102 = frame {
+    left: 12.5%,
+    top: 50%,
+    width: 20.8333%,
+    height: 1px,
+    children: artwork,
+
+    artwork = asset {
+      left: -24%,
+      top: -1px,
+      width: 168%,
+      height: 2px,
+      contents: vector_3_99,
+      sizing: .stretch
+    }
+  }
+}

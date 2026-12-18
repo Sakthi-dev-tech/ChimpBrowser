@@ -1,0 +1,44 @@
+import "../vectors/vector_3_108.svg" as vector_3_108
+import "../vectors/vector_3_109.svg" as vector_3_109
+
+export Iconx_fig_3_110 = frame {
+  width: 20px,
+  height: 20px,
+  fill: .transparent,
+  overflow: .clip,
+  children: [Vector_fig_3_108, Vector_fig_3_109],
+
+  Vector_fig_3_108 = frame {
+    left: 25%,
+    top: 25%,
+    width: 50%,
+    height: 50%,
+    children: artwork,
+
+    artwork = asset {
+      left: -10%,
+      top: -10%,
+      width: 120%,
+      height: 120%,
+      contents: vector_3_108,
+      sizing: .stretch
+    }
+  }
+
+  Vector_fig_3_109 = frame {
+    left: 25%,
+    top: 25%,
+    width: 50%,
+    height: 50%,
+    children: artwork,
+
+    artwork = asset {
+      left: -10%,
+      top: -10%,
+      width: 120%,
+      height: 120%,
+      contents: vector_3_109,
+      sizing: .stretch
+    }
+  }
+}
