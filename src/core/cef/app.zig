@@ -1,5 +1,6 @@
 const std = @import("std");
 const cef = @import("cef");
+const renderer = @import("renderer.zig");
 
 const App = @import("../constants.zig").App;
 const RefCounted = @import("ref_count.zig").RefCounted;
@@ -20,6 +21,7 @@ pub fn create_app(allocator: std.mem.Allocator) !*App {
 
     app.app.base = AppRef.initBase();
     app.app.on_register_custom_schemes = on_register_custom_schemes;
+    renderer.init(app);
 
     return app;
 }

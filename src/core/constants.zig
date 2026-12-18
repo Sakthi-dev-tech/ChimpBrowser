@@ -6,6 +6,9 @@ pub const App = struct {
     app: cef.cef_app_t,
     ref_count: std.atomic.Value(u32),
 
+    render_process_handler: cef.cef_render_process_handler_t = std.mem.zeroes(cef.cef_render_process_handler_t),
+    v8_handler: cef.cef_v8_handler_t = std.mem.zeroes(cef.cef_v8_handler_t),
+
     allocator: std.mem.Allocator,
 };
 

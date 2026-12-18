@@ -23,6 +23,7 @@ pub fn create_client(allocator: std.mem.Allocator) !*Client {
     client.client.base = ClientRef("client").initBase();
     client.client.get_render_handler = get_render_handler;
     client.client.get_life_span_handler = get_life_span_handler;
+    client.client.on_process_message_received = on_process_message_received;
 
     client.render_handler.base = ClientRef("render_handler").initBase();
     client.render_handler.get_view_rect = get_view_rect;
@@ -114,6 +115,45 @@ fn get_life_span_handler(
 
     handler.base.add_ref.?(&handler.base);
     return handler;
+}
+
+fn on_process_message_received(
+    self: [*c]cef.cef_client_t,
+    browser: [*c]cef.cef_browser_t,
+    frame: [*c]cef.cef_frame_t,
+    source_process: cef.cef_process_id_t,
+    message: [*c]cef.cef_process_message_t
+    ) callconv(.c) c_int {
+    defer release_browser_argument(browser);
+
+    defer {
+        if (frame != null) {
+            _ = frame.*.base.release.?(&frame.*.base);
+        }
+
+        if (message != null) {
+            _ = message.*.base.release.?(&message.*.base);
+        }
+    }
+
+    if (source_process != cef.PID_RENDERER) return 0;
+    if (frame == null or message == null) return 0;
+    if (frame.*.is_main.?(frame) == 0) return 0;
+
+    const name = message.*.get_name.?(message);
+    if (name == null) return 0;
+    defer cef.cef_string_userfree_utf16_free(name);
+
+    const expected = std.unicode.utf8ToUtf16LeStringLiteral("chimp.click_ended");
+
+    if (name.*.length != expected.len) return 0;
+    if (!std.mem.eql(u16, name.*.str[0..name.*.length], expected)) return 0;
+
+    const client = ClientRef("client").getOwner(self);
+
+    std.log.info("Received click_ended; current mode: {s}", .{@tagName(client.browser_current_mode)});
+
+    return 1;
 }
 
 fn on_after_created(self: [*c]cef.cef_life_span_handler_t, browser_ptr: [*c]cef.cef_browser_t) callconv(.c) void {

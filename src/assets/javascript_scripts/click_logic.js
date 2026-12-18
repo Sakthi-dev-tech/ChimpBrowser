@@ -152,6 +152,8 @@
             if (!match.element.isContentEditable) {
                 match.element.click();
             }
+
+            window.chimpClickEnded();
         },
         { capture: true, signal },
     );

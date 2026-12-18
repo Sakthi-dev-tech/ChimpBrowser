@@ -33,7 +33,7 @@ pub fn main(init: std.process.Init.Minimal) !void {
     }
 
     const Client = try cef_client.create_client(gpa);
-    defer _ =  Client.client.base.release.?(&Client.client.base);
+    defer _ = Client.client.base.release.?(&Client.client.base);
 
     // Run the UI
     switch (builtin.os.tag) {
@@ -51,14 +51,14 @@ pub fn main(init: std.process.Init.Minimal) !void {
 }
 
 test "app reference counting" {
-   const app = try cef_app.create_app(std.testing.allocator);
-   const base = &app.app.base;
+    const app = try cef_app.create_app(std.testing.allocator);
+    const base = &app.app.base;
 
-   base.add_ref.?(base);
-   try std.testing.expectEqual(@as(c_int, 0), base.has_one_ref.?(base));
-   try std.testing.expectEqual(@as(c_int, 0), base.release.?(base));
-   try std.testing.expectEqual(@as(c_int, 1), base.has_one_ref.?(base));
-   try std.testing.expectEqual(@as(c_int, 1), base.release.?(base));
+    base.add_ref.?(base);
+    try std.testing.expectEqual(@as(c_int, 0), base.has_one_ref.?(base));
+    try std.testing.expectEqual(@as(c_int, 0), base.release.?(base));
+    try std.testing.expectEqual(@as(c_int, 1), base.has_one_ref.?(base));
+    try std.testing.expectEqual(@as(c_int, 1), base.release.?(base));
 }
 
 test {
