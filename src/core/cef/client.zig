@@ -94,8 +94,9 @@ fn on_paint(
     }
 
     const source: [*]const u8 = @ptrCast(buffer.?);
-    @memcpy(client.pixels, source[0..byte_count]); // we are copying the memory as CEF owns the original buffer, and we shld not be retaining it
-
+    @memcpy(client.pixels, source[0..byte_count]); // we are copying the memory as CEF owns the original buffer,
+                                                                 // and we shld not be retaining it
+ 
     client.pixel_height = height;
     client.pixel_width = width;
 

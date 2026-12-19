@@ -9,6 +9,7 @@ const utils = @import("utils.zig");
 const scroll_script = @embedFile("../assets/javascript_scripts/scroll_logic.js");
 const click_script = @embedFile("../assets/javascript_scripts/click_logic.js");
 const scroll_source = "chimp://scripts/scroll_logic.js";
+const click_source = "chimp://scripts/click_logic.js"; 
 
 pub const SCROLL_PX = 120.0;
 
@@ -60,7 +61,7 @@ pub fn choose_scroll_area(client: *Client) bool {
 }
 
 pub fn choose_click_area(client: *Client) bool {
-    if (execute_script(client, click_script, "chimp://scripts/click_logic.js") catch return true) {
+    if (execute_script(client, click_script, click_source) catch return true) {
         set_mode(client, .click);
     }
     return true;
