@@ -1,6 +1,5 @@
 const std = @import("std");
 const cef = @import("cef");
-const adw = @import("adw");
 const assert = @import("std").debug.assert;
 
 const Client = @import("../constants.zig").Client;
@@ -117,13 +116,7 @@ fn get_life_span_handler(
     return handler;
 }
 
-fn on_process_message_received(
-    self: [*c]cef.cef_client_t,
-    browser: [*c]cef.cef_browser_t,
-    frame: [*c]cef.cef_frame_t,
-    source_process: cef.cef_process_id_t,
-    message: [*c]cef.cef_process_message_t
-    ) callconv(.c) c_int {
+fn on_process_message_received(self: [*c]cef.cef_client_t, browser: [*c]cef.cef_browser_t, frame: [*c]cef.cef_frame_t, source_process: cef.cef_process_id_t, message: [*c]cef.cef_process_message_t) callconv(.c) c_int {
     defer release_browser_argument(browser);
 
     defer {

@@ -24,16 +24,9 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     const css = adw.gtk_css_provider_new();
     defer adw.g_object_unref(css);
 
-    adw.gtk_css_provider_load_from_path(
-        css,
-        "src/linux/screens/styles/main.css"
-        );
+    adw.gtk_css_provider_load_from_path(css, "src/linux/screens/styles/main.css");
 
-    adw.gtk_style_context_add_provider_for_display(
-        adw.gdk_display_get_default().?,
-        @ptrCast(css),
-        adw.GTK_STYLE_PROVIDER_PRIORITY_APPLICATION
-        );
+    adw.gtk_style_context_add_provider_for_display(adw.gdk_display_get_default().?, @ptrCast(css), adw.GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
 
     const client: *Client = @ptrCast(@alignCast(data.?));
 
@@ -44,26 +37,14 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     );
 
     const browser_view: *adw.GtkDrawingArea = @ptrCast(adw.gtk_builder_get_object(builder, "browser_view").?);
-    
-    // ========================================
-    // Browser Callback Functions 
-    // ========================================
-    
-    _ = adw.g_signal_connect_data(
-        browser_view,
-        "resize",
-        adw.G_CALLBACK(RenderCallbacks.resize_browser),
-        client,
-        null,
-        0
-        );
 
-    adw.gtk_drawing_area_set_draw_func(
-        browser_view,
-        RenderCallbacks.draw_browser,
-        data,
-        RenderCallbacks.disconnect_browser_view
-        );
+    // ========================================
+    // Browser Callback Functions
+    // ========================================
+
+    _ = adw.g_signal_connect_data(browser_view, "resize", adw.G_CALLBACK(RenderCallbacks.resize_browser), client, null, 0);
+
+    adw.gtk_drawing_area_set_draw_func(browser_view, RenderCallbacks.draw_browser, data, RenderCallbacks.disconnect_browser_view);
 
     client.redraw_context = @ptrCast(browser_view);
     client.request_redraw = RenderCallbacks.request_redraw;
@@ -71,14 +52,7 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     client.browser_closed_context = @ptrCast(window);
     client.browser_closed = RenderCallbacks.browser_closed;
 
-    _ = adw.g_signal_connect_data(
-        window,
-        "close-request",
-        adw.G_CALLBACK(RenderCallbacks.close_requested),
-        client,
-        null,
-        0
-    );
+    _ = adw.g_signal_connect_data(window, "close-request", adw.G_CALLBACK(RenderCallbacks.close_requested), client, null, 0);
 
     adw.gtk_window_set_application(window, app);
     adw.gtk_window_present(window);
@@ -94,7 +68,7 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     };
 
     // ========================================
-    // Input Callback Functions 
+    // Input Callback Functions
     // ========================================
 
     const click = adw.gtk_gesture_click_new();
@@ -102,109 +76,48 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     // Zero means listen to every mouse button
     adw.gtk_gesture_single_set_button(@ptrCast(click), 0);
 
-    _ = adw.g_signal_connect_data(
-        click,
-        "pressed",
-        adw.G_CALLBACK(InputCallbacks.mouse_pressed),
-        client,
-        null,
-        0
-        );
+    _ = adw.g_signal_connect_data(click, "pressed", adw.G_CALLBACK(InputCallbacks.mouse_pressed), client, null, 0);
 
-
-    _ = adw.g_signal_connect_data(
-        click,
-        "released",
-        adw.G_CALLBACK(InputCallbacks.mouse_released),
-        client,
-        null,
-        0
-        );
+    _ = adw.g_signal_connect_data(click, "released", adw.G_CALLBACK(InputCallbacks.mouse_released), client, null, 0);
 
     // Widget takes ownership of the controller
     adw.gtk_widget_add_controller(
         @ptrCast(browser_view),
         @ptrCast(click),
-        );
+    );
 
     const mouse_motion = adw.gtk_event_controller_motion_new();
 
-    _ = adw.g_signal_connect_data(
-        mouse_motion,
-        "enter",
-        adw.G_CALLBACK(InputCallbacks.mouse_moved),
-        client,
-        null,
-        0
-        );
+    _ = adw.g_signal_connect_data(mouse_motion, "enter", adw.G_CALLBACK(InputCallbacks.mouse_moved), client, null, 0);
 
-    _ = adw.g_signal_connect_data(
-        mouse_motion,
-        "motion",
-        adw.G_CALLBACK(InputCallbacks.mouse_moved),
-        client,
-        null,
-        0
-        );
+    _ = adw.g_signal_connect_data(mouse_motion, "motion", adw.G_CALLBACK(InputCallbacks.mouse_moved), client, null, 0);
 
-    adw.gtk_widget_add_controller(
-        @ptrCast(browser_view),
-        mouse_motion
-        );
+    adw.gtk_widget_add_controller(@ptrCast(browser_view), mouse_motion);
 
-    const scroll_vert = adw.gtk_event_controller_scroll_new(
-        adw.GTK_EVENT_CONTROLLER_SCROLL_VERTICAL
-        );
+    const scroll_vert = adw.gtk_event_controller_scroll_new(adw.GTK_EVENT_CONTROLLER_SCROLL_VERTICAL);
 
-    _ = adw.g_signal_connect_data(
-        scroll_vert,
-        "scroll",
-        adw.G_CALLBACK(InputCallbacks.mouse_scrolled_vert),
-        client,
-        null,
-        0
-        );
+    _ = adw.g_signal_connect_data(scroll_vert, "scroll", adw.G_CALLBACK(InputCallbacks.mouse_scrolled_vert), client, null, 0);
 
-    adw.gtk_widget_add_controller(
-        @ptrCast(browser_view),
-        scroll_vert
-        );
+    adw.gtk_widget_add_controller(@ptrCast(browser_view), scroll_vert);
 
     // ========================================
-    // Pill Callback Funtions 
+    // Pill Callback Funtions
     // ========================================
     const url_entry = adw.gtk_builder_get_object(builder, "url-text").?;
-    _ = adw.g_signal_connect_data(
-        url_entry,
-        "activate", // This is when "ENTER" is pressed when editing the URL
-        adw.G_CALLBACK(PillCallbacks.url_entry_activated),
-        client,
-        null,
-        0
-        );
+    _ = adw.g_signal_connect_data(url_entry, "activate", // This is when "ENTER" is pressed when editing the URL
+        adw.G_CALLBACK(PillCallbacks.url_entry_activated), client, null, 0);
 
     // ========================================
-    // Key Pressed Functions 
+    // Key Pressed Functions
     // ========================================
     const keys = adw.gtk_event_controller_key_new();
-    client.input_context = .{
-        .url_entry = @ptrCast(url_entry),
-        .mode_label = @ptrCast(adw.gtk_builder_get_object(builder, "mode-label").?)
-    };
+    adw.g_object_set_data(@ptrCast(@alignCast(keys)), "url-entry", @ptrCast(url_entry));
+    client.mode_changed_context = @ptrCast(adw.gtk_builder_get_object(builder, "mode-label").?);
+    client.mode_changed = InputCallbacks.mode_changed;
 
-    adw.gtk_event_controller_set_propagation_phase(
-        keys,
-        adw.GTK_PHASE_CAPTURE
-        );
+    adw.gtk_event_controller_set_propagation_phase(keys, adw.GTK_PHASE_CAPTURE);
 
-    _ = adw.g_signal_connect_data(
-        keys,
-        "key-pressed",
-        adw.G_CALLBACK(InputCallbacks.handle_general_keyboard_events),
-        client,
-        null,
-        0
-        );
+    _ = adw.g_signal_connect_data(keys, "key-pressed", adw.G_CALLBACK(InputCallbacks.handle_general_keyboard_events), client, null, 0);
 
     adw.gtk_widget_add_controller(@ptrCast(window), keys);
 }
@@ -217,14 +130,7 @@ pub fn run(client: *Client) !void {
     defer adw.g_object_unref(app);
 
     // Run the activate function when the GTK application starts up
-    _ = adw.g_signal_connect_data(
-        app,
-        "activate",
-        adw.G_CALLBACK(activate),
-        client,
-        null,
-        0
-        );
+    _ = adw.g_signal_connect_data(app, "activate", adw.G_CALLBACK(activate), client, null, 0);
 
     const pump_id = adw.g_timeout_add(10, RenderCallbacks.pump_cef, null);
     defer _ = adw.g_source_remove(pump_id);

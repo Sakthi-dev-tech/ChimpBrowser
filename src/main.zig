@@ -15,10 +15,7 @@ pub fn main(init: std.process.Init.Minimal) !void {
     const gpa = safe.allocator();
 
     const argv = init.args.vector;
-    const cef_args: cef.cef_main_args_t = .{
-        .argc = @intCast(argv.len),
-        .argv = @ptrCast(@constCast(argv.ptr)) 
-    };
+    const cef_args: cef.cef_main_args_t = .{ .argc = @intCast(argv.len), .argv = @ptrCast(@constCast(argv.ptr)) };
 
     const App = try cef_app.create_app(gpa);
     defer _ = App.app.base.release.?(&App.app.base);
@@ -63,4 +60,9 @@ test "app reference counting" {
 
 test {
     _ = @import("core/cef/client.zig");
+    _ = @import("core/cef/browser.zig");
+    _ = @import("core/cef/input.zig");
+    _ = @import("core/commands.zig");
+    _ = @import("core/navigation.zig");
+    _ = @import("linux/callback_funcs/input_callbacks.zig");
 }

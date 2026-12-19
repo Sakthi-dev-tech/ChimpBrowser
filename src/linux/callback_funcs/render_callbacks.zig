@@ -1,6 +1,7 @@
 //! All callback functions for rendering events
 
 const Client = @import("../../core/constants.zig").Client;
+const Browser = @import("../../core/cef/browser.zig");
 
 const adw = @import("adw");
 const cef = @import("cef");
@@ -24,112 +25,79 @@ pub fn draw_browser(
     const expected_len = @as(usize, @intCast(stride)) * @as(usize, @intCast(client.pixel_height));
     if (expected_len != client.pixels.len) return;
 
-    const surface = adw.cairo_image_surface_create_for_data(
-        client.pixels.ptr,
-        adw.CAIRO_FORMAT_ARGB32,
-        client.pixel_width,
-        client.pixel_height,
-        stride
-        );
+    const surface = adw.cairo_image_surface_create_for_data(client.pixels.ptr, adw.CAIRO_FORMAT_ARGB32, client.pixel_width, client.pixel_height, stride);
     defer adw.cairo_surface_destroy(surface);
 
     if (adw.cairo_surface_status(surface) != adw.CAIRO_STATUS_SUCCESS) {
         return;
     }
 
-   adw.cairo_save(cr);
-   defer adw.cairo_restore(cr);
+    adw.cairo_save(cr);
+    defer adw.cairo_restore(cr);
 
-   adw.cairo_set_source_surface(cr, surface, 0, 0);
-   adw.cairo_paint(cr);
+    adw.cairo_set_source_surface(cr, surface, 0, 0);
+    adw.cairo_paint(cr);
 }
 
 pub fn request_redraw(context: ?*anyopaque) void {
-   const widget: *adw.GtkWidget = @ptrCast(@alignCast(context.?));
-   adw.gtk_widget_queue_draw(widget);
+    const widget: *adw.GtkWidget = @ptrCast(@alignCast(context.?));
+    adw.gtk_widget_queue_draw(widget);
 }
 
 pub fn disconnect_browser_view(data: adw.gpointer) callconv(.c) void {
-   const client: *Client = @ptrCast(@alignCast(data.?));
+    const client: *Client = @ptrCast(@alignCast(data.?));
 
-   client.request_redraw = null;
-   client.redraw_context = null;
+    client.request_redraw = null;
+    client.redraw_context = null;
 
-   client.browser_closed = null;
-   client.browser_closed_context = null;
+    client.browser_closed = null;
+    client.browser_closed_context = null;
 
-   _ = client.client.base.release.?(&client.client.base);
+    client.mode_changed = null;
+    client.mode_changed_context = null;
+
+    _ = client.client.base.release.?(&client.client.base);
 }
 
 pub fn close_requested(
-   _: *adw.GtkWindow,
-   data: adw.gpointer,
+    _: *adw.GtkWindow,
+    data: adw.gpointer,
 ) callconv(.c) adw.gboolean {
     const client: *Client = @ptrCast(@alignCast(data.?));
 
-    if (client.browser) |browser| {
-        const host = browser.get_host.?(browser);
-        defer _ = host.*.base.release.?(&host.*.base);
-
-        host.*.close_browser.?(host, 0);
-        return 1; // Keep GTK alive while CEF processes closing.
-    }
-
-    if (client.browser_creation_pending) {
-        client.close_when_created = true;
-        return 1; // Keep GTK and the CEF pump alive
-    }
-
-    return 0; // No browser: allow normal GTK closing.
+    // Keep GTK and its CEF pump alive until browser closing completes.
+    return @intFromBool(Browser.request_close(client));
 }
 
 fn destroy_window_idle(data: adw.gpointer) callconv(.c) adw.gboolean {
-   const window: *adw.GtkWindow = @ptrCast(@alignCast(data.?));
-   adw.gtk_window_destroy(window);
-   return 0; // Run only once.
+    const window: *adw.GtkWindow = @ptrCast(@alignCast(data.?));
+    adw.gtk_window_destroy(window);
+    return 0; // Run only once.
 }
 
 fn release_window(data: adw.gpointer) callconv(.c) void {
-   adw.g_object_unref(data);
+    adw.g_object_unref(data);
 }
 
-
-pub fn resize_browser(
-    _: *adw.GtkDrawingArea,
-    width: c_int,
-    height: c_int,
-    data: adw.gpointer
-    ) callconv(.c) void {
+pub fn resize_browser(_: *adw.GtkDrawingArea, width: c_int, height: c_int, data: adw.gpointer) callconv(.c) void {
     const client: *Client = @ptrCast(@alignCast(data.?));
 
-    if (width <= 0 or height <= 0) return;
-    if (client.view_width == width and client.view_height == height) return;
-
-    client.view_height = height;
-    client.view_width = width;
-
-    if (client.browser) |browser| {
-        const host = browser.get_host.?(browser);
-        defer _ = host.*.base.release.?(&host.*.base);
-
-        host.*.was_resized.?(host);
-    }
+    Browser.resize(client, width, height);
 }
 
 pub fn browser_closed(context: ?*anyopaque) void {
-   // Keep the window alive until the queued callback finishes.
-   _ = adw.g_object_ref(context);
+    // Keep the window alive until the queued callback finishes.
+    _ = adw.g_object_ref(context);
 
     _ = adw.g_idle_add_full(
-       adw.G_PRIORITY_DEFAULT_IDLE,
-       destroy_window_idle,
-       context,
-       release_window,
-   );
+        adw.G_PRIORITY_DEFAULT_IDLE,
+        destroy_window_idle,
+        context,
+        release_window,
+    );
 }
 
 pub fn pump_cef(_: adw.gpointer) callconv(.c) adw.gboolean {
     cef.cef_do_message_loop_work();
     return 1;
 }
-

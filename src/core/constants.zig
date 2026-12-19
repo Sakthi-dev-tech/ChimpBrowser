@@ -1,6 +1,5 @@
 const std = @import("std");
 const cef = @import("cef");
-const adw = @import("adw");
 
 pub const App = struct {
     app: cef.cef_app_t,
@@ -21,7 +20,7 @@ pub const Client = struct {
 
     browser: ?*cef.cef_browser_t = null,
     browser_closed_context: ?*anyopaque = null,
-    browser_closed: ?*const fn(?*anyopaque) void = null,
+    browser_closed: ?*const fn (?*anyopaque) void = null,
     browser_creation_pending: bool = false,
 
     close_when_created: bool = false,
@@ -29,7 +28,7 @@ pub const Client = struct {
     ref_count: std.atomic.Value(u32),
     allocator: std.mem.Allocator,
 
-    // Logical view size; GTK should update these later
+    // Logical view size supplied by the frontend
     view_width: c_int = 0,
     view_height: c_int = 0,
 
@@ -42,24 +41,14 @@ pub const Client = struct {
     cursor_x: c_int = 0,
     cursor_y: c_int = 0,
 
-    // GTK will supply these callbacks
-    // CEF can notify GTK to refresh
+    // The frontend supplies these callbacks.
     redraw_context: ?*anyopaque = null,
     request_redraw: ?*const fn (?*anyopaque) void = null,
 
     // Browser Variables
     browser_current_mode: BROWSER_MODES = BROWSER_MODES.normal,
-    input_context: ?InputContext = null
+    mode_changed_context: ?*anyopaque = null,
+    mode_changed: ?*const fn (?*anyopaque, BROWSER_MODES, BROWSER_MODES) void = null,
 };
 
-pub const BROWSER_MODES = enum {
-    normal,
-    insert,
-    scroll,
-    click
-};
-
-pub const InputContext = struct {
-    url_entry: *adw.GtkWidget,
-    mode_label: *adw.GtkLabel
-};
+pub const BROWSER_MODES = enum { normal, insert, scroll, click };
