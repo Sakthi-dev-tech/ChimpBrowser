@@ -54,3 +54,4 @@ pub const Client = struct {
 };
 
 pub const BROWSER_MODES = enum { normal, insert, scroll, click };
+pub const BROWSER_CALLBACK_MESSAGES = enum { clickEnded, unknown };

@@ -6,6 +6,7 @@ const assert = @import("std").debug.assert;
 
 const Client = @import("../constants.zig").Client;
 const RefCounted = @import("ref_count.zig").RefCounted;
+const Constants = @import("../constants.zig");
 const Commands = @import("../commands.zig");
 
 fn deinit_client(client: *Client) void {
@@ -96,8 +97,8 @@ fn on_paint(
 
     const source: [*]const u8 = @ptrCast(buffer.?);
     @memcpy(client.pixels, source[0..byte_count]); // we are copying the memory as CEF owns the original buffer,
-                                                                 // and we shld not be retaining it
- 
+    // and we shld not be retaining it
+
     client.pixel_height = height;
     client.pixel_width = width;
 
@@ -141,13 +142,15 @@ fn on_process_message_received(self: [*c]cef.cef_client_t, browser: [*c]cef.cef_
     if (name == null) return 0;
     defer cef.cef_string_userfree_utf16_free(name);
 
-    const expected = std.unicode.utf8ToUtf16LeStringLiteral("chimp.click_ended");
-
-    if (name.*.length != expected.len) return 0;
-    if (!std.mem.eql(u16, name.*.str[0..name.*.length], expected)) return 0;
-
-    const client = ClientRef("client").getOwner(self);
-    Commands.set_mode(client, .normal);
+    switch (retrieve_callback_message(name)) {
+        .clickEnded => {
+            const client = ClientRef("client").getOwner(self);
+            Commands.set_mode(client, .normal);
+        },
+        .unknown => {
+            return 0;
+        }
+    }
 
     return 1;
 }
@@ -198,4 +201,27 @@ fn on_before_close(self: [*c]cef.cef_life_span_handler_t, browser_arg: [*c]cef.c
     if (client.browser_closed) |notify| {
         notify(client.browser_closed_context);
     }
+}
+
+// ========================================
+// Misc Functions
+// ========================================
+fn retrieve_callback_message(received_msg: [*c]cef.cef_string_utf16_t) Constants.BROWSER_CALLBACK_MESSAGES {
+    std.debug.assert(received_msg.*.length > 0);
+
+    const click_ended_message = std.unicode.utf8ToUtf16LeStringLiteral("chimp.click_ended");
+
+    if (check_equal_messages(click_ended_message, received_msg)) {
+        return Constants.BROWSER_CALLBACK_MESSAGES.clickEnded;
+    }
+
+    std.log.info("Unknown callback message received", .{});
+    return Constants.BROWSER_CALLBACK_MESSAGES.unknown;
+}
+
+fn check_equal_messages(expected: []const u16, received: [*c]cef.cef_string_utf16_t) bool {
+    if (received.*.length != expected.len) return false;
+    if (!std.mem.eql(u16, received.*.str[0..received.*.length], expected)) return false;
+
+    return true;
 }
