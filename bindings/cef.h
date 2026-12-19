@@ -1,3 +1,5 @@
+// Collects CEF C API headers for translation into Zig bindings.
+
 #pragma once
 
 #include "include/cef_api_hash.h"

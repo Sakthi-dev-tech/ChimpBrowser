@@ -1,3 +1,5 @@
+// Renders animated molten-gold folds with a left-to-right progress reveal.
+
 #version 100
 precision highp float;
 

@@ -1,3 +1,5 @@
+//! Exposes a JavaScript click-completion callback that sends messages to the browser process.
+
 const std = @import("std");
 const cef = @import("cef");
 

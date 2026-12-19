@@ -1,3 +1,5 @@
+# Excludes local design-tool dependencies and package caches.
+
 node_modules/
 .pnpm-store/
 /elyx_deps/

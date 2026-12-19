@@ -1,3 +1,5 @@
+//! Starts CEF subprocesses or the platform UI and manages application shutdown.
+
 const std = @import("std");
 const builtin = @import("builtin");
 const cef = @import("cef");

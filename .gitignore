@@ -1,2 +1,4 @@
+# Excludes local Zig build caches and compiled output.
+
 .zig-cache/
 zig-out/

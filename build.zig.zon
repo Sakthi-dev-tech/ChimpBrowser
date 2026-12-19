@@ -1,3 +1,5 @@
+// Declares package metadata, the minimum Zig version, and build dependencies.
+
 .{
     .name = .ChimpBrowser,
     .version = "0.1.0",

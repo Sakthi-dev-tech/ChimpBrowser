@@ -1,3 +1,5 @@
+//! Initializes CEF and manages windowless browser creation, resizing, closing, and shutdown.
+
 const std = @import("std");
 const cef = @import("cef");
 const utils = @import("../utils.zig");

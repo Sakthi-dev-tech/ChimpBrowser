@@ -1,4 +1,4 @@
-//! Forward normalized input to CEF. Native event decoding belongs to the frontend.
+//! Forwards frontend mouse, wheel, and keyboard events to the CEF browser host.
 const cef = @import("cef");
 const Client = @import("../constants.zig").Client;
 

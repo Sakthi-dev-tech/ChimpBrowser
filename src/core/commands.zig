@@ -1,4 +1,4 @@
-//! Browser commands shared by all frontends.
+//! Handles browser modes, command keys, and injected click/scroll scripts.
 const std = @import("std");
 const cef = @import("cef");
 const constants = @import("constants.zig");

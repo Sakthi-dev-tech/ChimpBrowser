@@ -1,3 +1,5 @@
+//! Converts UTF-8 text into CEF strings with conversion-failure cleanup.
+
 const std = @import("std");
 const cef = @import("cef");
 

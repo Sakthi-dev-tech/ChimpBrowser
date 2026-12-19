@@ -1,3 +1,5 @@
+/* Styles the floating browser pill, URL entry, tab indicator, and mode colors. */
+
 :root {
     --normal-colour: #a7c4b5;
     --insert-colour: #a6e3a1;

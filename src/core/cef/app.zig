@@ -1,3 +1,5 @@
+//! Creates the reference-counted CEF app, wires renderer handlers, and runs subprocesses.
+
 const std = @import("std");
 const cef = @import("cef");
 const renderer = @import("renderer.zig");

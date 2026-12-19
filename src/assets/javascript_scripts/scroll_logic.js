@@ -1,3 +1,5 @@
+// Labels scrollable page regions and exposes selection and smooth-scrolling controls.
+
 (() => {
     const page = document.scrollingElement;
     const allowsScroll = (value) => ["auto", "overlay", "scroll"].includes(value);

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Download only the pinned official Linux64 minimal distribution.
+# Downloads, verifies, and caches the pinned official Linux64 minimal CEF distribution.
 set -euo pipefail
 exec /usr/bin/python3 -I - "$@" <<'PY'
 import fcntl

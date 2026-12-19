@@ -1,3 +1,5 @@
+//! Defines shared CEF application/client state, frontend callbacks, and browser modes.
+
 const std = @import("std");
 const cef = @import("cef");
 

@@ -1,3 +1,5 @@
+//! Handles CEF client callbacks for frame capture, browser lifetime, and renderer messages.
+
 const std = @import("std");
 const cef = @import("cef");
 const assert = @import("std").debug.assert;

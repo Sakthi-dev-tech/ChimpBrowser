@@ -1,3 +1,5 @@
+// Shades a rounded graphite-glass pill using backdrop refraction, frost, and rim lighting.
+
 precision mediump float;
 /** @resolution */
 uniform vec2 u_resolution;

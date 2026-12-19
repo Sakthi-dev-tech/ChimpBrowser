@@ -1,3 +1,5 @@
+//! Generates atomic CEF reference-counting callbacks with optional owner cleanup.
+
 const std = @import("std");
 const cef = @import("cef");
 const assert = std.debug.assert;

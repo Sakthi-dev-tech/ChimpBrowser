@@ -1,4 +1,4 @@
-//! GTK input decoding, focus handling, and mode-label presentation.
+//! Routes GTK input to browser commands or CEF, manages URL focus, and updates the mode label.
 const std = @import("std");
 const cef = @import("cef");
 const adw = @import("adw");

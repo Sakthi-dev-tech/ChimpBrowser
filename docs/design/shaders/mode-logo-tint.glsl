@@ -1,3 +1,5 @@
+// Tints source content with the mode accent while preserving brightness and alpha.
+
 precision mediump float;
 /** @resolution */
 uniform vec2 u_resolution;

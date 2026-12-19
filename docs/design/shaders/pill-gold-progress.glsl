@@ -1,3 +1,5 @@
+// Renders a rounded gold progress bar with animated shimmer and a faint track.
+
 precision mediump float;
 /** @resolution */
 uniform vec2 u_resolution;

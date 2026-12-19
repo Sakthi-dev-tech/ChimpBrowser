@@ -1,4 +1,4 @@
-//! Functions that calls required callback functions on trigger of an event from the GTK application
+//! Builds the GTK window, connects UI callbacks, and runs the application with a CEF event pump.
 
 const std = @import("std");
 const Browser = @import("../core/cef/browser.zig");

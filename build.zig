@@ -1,3 +1,5 @@
+//! Builds ChimpBrowser, translates C bindings, and installs the CEF runtime.
+
 const std = @import("std");
 const Translator = @import("translate_c").Translator;
 

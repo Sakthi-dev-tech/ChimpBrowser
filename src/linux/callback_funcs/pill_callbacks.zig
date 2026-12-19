@@ -1,4 +1,4 @@
-//! GTK URL-entry adapter.
+//! Submits GTK URL-entry text for navigation and clears entry focus afterward.
 const std = @import("std");
 const adw = @import("adw");
 const Client = @import("../../core/constants.zig").Client;

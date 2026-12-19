@@ -1,4 +1,4 @@
-//! All callback functions for rendering events
+//! Paints CEF frames in GTK and coordinates resizing, redraws, the event pump, and window cleanup.
 
 const Client = @import("../../core/constants.zig").Client;
 const Browser = @import("../../core/cef/browser.zig");

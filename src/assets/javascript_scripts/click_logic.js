@@ -1,3 +1,5 @@
+// Adds keyboard hints to visible interactive elements for clicking or focusing them.
+
 (() => {
     window.chimpClick?.cancel();
 
