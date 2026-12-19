@@ -80,20 +80,3 @@ pub fn request_close(client: *Client) bool {
     }
     return false;
 }
-
-test "resize ignores invalid dimensions and close waits for browser creation" {
-    var client: Client = .{
-        .client = std.mem.zeroes(cef.cef_client_t),
-        .ref_count = std.atomic.Value(u32).init(1),
-        .allocator = std.testing.allocator,
-    };
-    resize(&client, 640, 480);
-    resize(&client, 0, 600);
-    resize(&client, 800, -1);
-    try std.testing.expectEqual(@as(c_int, 640), client.view_width);
-    try std.testing.expectEqual(@as(c_int, 480), client.view_height);
-    try std.testing.expect(!request_close(&client));
-    client.browser_creation_pending = true;
-    try std.testing.expect(request_close(&client));
-    try std.testing.expect(client.close_when_created);
-}

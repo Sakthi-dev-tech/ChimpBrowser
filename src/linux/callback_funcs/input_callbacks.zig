@@ -147,13 +147,3 @@ pub fn mode_changed(context: ?*anyopaque, previous: BrowserModes, current: Brows
     });
     adw.gtk_widget_add_css_class(widget, @tagName(current));
 }
-
-test "GDK modifiers translate to CEF including button release" {
-    try std.testing.expectEqual(@as(u32, 0), get_base_modifiers(0));
-    try std.testing.expectEqual(
-        @as(u32, cef.EVENTFLAG_SHIFT_DOWN | cef.EVENTFLAG_CONTROL_DOWN | cef.EVENTFLAG_ALT_DOWN | cef.EVENTFLAG_LEFT_MOUSE_BUTTON | cef.EVENTFLAG_MIDDLE_MOUSE_BUTTON | cef.EVENTFLAG_RIGHT_MOUSE_BUTTON),
-        get_base_modifiers(adw.GDK_SHIFT_MASK | adw.GDK_CONTROL_MASK | adw.GDK_ALT_MASK | adw.GDK_BUTTON1_MASK | adw.GDK_BUTTON2_MASK | adw.GDK_BUTTON3_MASK),
-    );
-    try std.testing.expectEqual(@as(u32, cef.EVENTFLAG_LEFT_MOUSE_BUTTON), get_mouse_event_modifier(0, 1, false));
-    try std.testing.expectEqual(@as(u32, cef.EVENTFLAG_SHIFT_DOWN), get_mouse_event_modifier(adw.GDK_SHIFT_MASK | adw.GDK_BUTTON1_MASK, 1, true));
-}

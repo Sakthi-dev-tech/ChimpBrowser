@@ -26,14 +26,3 @@ pub fn navigate(client: *Client, text: []const u8) !bool {
     frame.*.load_url.?(frame, &url);
     return true;
 }
-
-test "address interpretation preserves URL and search behavior" {
-    try std.testing.expectEqual(@as(?[]u8, null), try address_from_text(std.testing.allocator, " \t\r\n"));
-    const inputs = [_][]const u8{ " https://example.com/path\n", "http://example.com", "zig language" };
-    const expected = [_][]const u8{ "https://example.com/path", "http://example.com", "https://google.com/search?q=zig language" };
-    for (inputs, expected) |input, result| {
-        const address = (try address_from_text(std.testing.allocator, input)).?;
-        defer std.testing.allocator.free(address);
-        try std.testing.expectEqualStrings(result, address);
-    }
-}

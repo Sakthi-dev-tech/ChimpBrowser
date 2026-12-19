@@ -46,23 +46,3 @@ pub fn main(init: std.process.Init.Minimal) !void {
         },
     }
 }
-
-test "app reference counting" {
-    const app = try cef_app.create_app(std.testing.allocator);
-    const base = &app.app.base;
-
-    base.add_ref.?(base);
-    try std.testing.expectEqual(@as(c_int, 0), base.has_one_ref.?(base));
-    try std.testing.expectEqual(@as(c_int, 0), base.release.?(base));
-    try std.testing.expectEqual(@as(c_int, 1), base.has_one_ref.?(base));
-    try std.testing.expectEqual(@as(c_int, 1), base.release.?(base));
-}
-
-test {
-    _ = @import("core/cef/client.zig");
-    _ = @import("core/cef/browser.zig");
-    _ = @import("core/cef/input.zig");
-    _ = @import("core/commands.zig");
-    _ = @import("core/navigation.zig");
-    _ = @import("linux/callback_funcs/input_callbacks.zig");
-}

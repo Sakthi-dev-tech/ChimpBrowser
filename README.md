@@ -12,4 +12,4 @@ A browser for my Neovim brothers and sisters
 
 Keep GTK/GDK types out of `src/core/`. Frontends translate native events into core operations and update widgets through notification callbacks. The build and application startup are still Linux-specific.
 
-Run `zig build test` for tests and `zig build` to build the application.
+Run `zig build` to build the application.

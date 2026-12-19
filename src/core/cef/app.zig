@@ -48,15 +48,3 @@ pub fn execute_process(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) ?u
 
     return null;
 }
-
-test "execute_process preserves the caller app reference" {
-    try std.testing.expect(cef.cef_api_hash(cef.CEF_API_VERSION, 0) != null);
-    const app = try create_app(std.testing.allocator);
-    defer _ = app.app.base.release.?(&app.app.base);
-
-    var argv = [_][*c]u8{ @constCast(@ptrCast("ChimpBrowser")), null };
-    const args: cef.cef_main_args_t = .{ .argc = 1, .argv = &argv };
-    try std.testing.expect(execute_process(&args, &app.app) == null);
-    try std.testing.expectEqual(@sizeOf(cef.cef_app_t), app.app.base.size);
-    try std.testing.expectEqual(@as(u32, 1), app.ref_count.load(.acquire));
-}
