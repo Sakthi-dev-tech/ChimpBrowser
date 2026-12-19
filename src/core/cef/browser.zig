@@ -37,7 +37,7 @@ pub fn initialise(
     settings.size = @sizeOf(cef.cef_settings_t);
     settings.windowless_rendering_enabled = 1;
     settings.root_cache_path = try utils.cef_string_from_utf8(
-        "/home/sakthi/.cache/chimp-browser" // TODO: Need to use a dynamic path with path validity check
+        "/home/sakthi/.cache/ChimpBrowser" // TODO: Need to use a dynamic path with path validity check
     );
     defer cef.cef_string_clear(&settings.root_cache_path);
 

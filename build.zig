@@ -6,7 +6,7 @@ fn getCefRoot(b: *std.Build) []const u8 {
        @panic("HOME is not set");
    const root = b.pathJoin(&.{
        home,
-       ".local/state/chimp-browser/cef",
+       ".local/state/ChimpBrowser/cef",
        "cef_binary_156.0.30+g6028375+chromium-156.0.8078.96_linux64_minimal", // TODO: Make sure this is not hardcoded
    });
 
