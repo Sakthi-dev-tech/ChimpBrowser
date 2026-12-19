@@ -6,6 +6,7 @@ const assert = @import("std").debug.assert;
 
 const Client = @import("../constants.zig").Client;
 const RefCounted = @import("ref_count.zig").RefCounted;
+const Commands = @import("../commands.zig");
 
 fn deinit_client(client: *Client) void {
     client.allocator.free(client.pixels);
@@ -146,8 +147,7 @@ fn on_process_message_received(self: [*c]cef.cef_client_t, browser: [*c]cef.cef_
     if (!std.mem.eql(u16, name.*.str[0..name.*.length], expected)) return 0;
 
     const client = ClientRef("client").getOwner(self);
-
-    std.log.info("Received click_ended; current mode: {s}", .{@tagName(client.browser_current_mode)});
+    Commands.set_mode(client, .normal);
 
     return 1;
 }

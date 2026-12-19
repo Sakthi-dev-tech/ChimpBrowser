@@ -52,7 +52,6 @@ fn on_context_created(
     if (global == null) return;
     defer _ = global.*.base.release.?(&global.*.base);
 
-    // CEF consumes a handler reference; keep the app's reference intact.
     app.v8_handler.base.add_ref.?(&app.v8_handler.base);
     const function = cef.cef_v8_value_create_function(
         &name,
@@ -61,7 +60,6 @@ fn on_context_created(
     if (function == null) return;
     defer _ = function.*.base.release.?(&function.*.base);
 
-    // SetValue consumes a reference; the deferred release still owns ours.
     function.*.base.add_ref.?(&function.*.base);
     if (global.*.set_value_bykey.?(
         global,
@@ -112,7 +110,6 @@ fn execute(
     if (message == null) return 0;
     defer _ = message.*.base.release.?(&message.*.base);
 
-    // Sending consumes a reference; retain ours for the deferred release.
     message.*.base.add_ref.?(&message.*.base);
     frame.*.send_process_message.?(frame, cef.PID_BROWSER, message);
 
