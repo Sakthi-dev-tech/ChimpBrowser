@@ -22,12 +22,9 @@ pub fn create_browser(client: *cef.cef_client_t) !void {
         return error.StringConversionFailed;
     }
     defer cef.cef_string_clear(&url);
-
-    // CEF consumes this reference; keep the caller's reference intact.
     client.base.add_ref.?(&client.base);
-    if (cef.cef_browser_host_create_browser(&window_info, client, &url, &browser_settings, null, // extra info
-        null // request context
-    ) == 0) {
+
+    if (cef.cef_browser_host_create_browser(&window_info, client, &url, &browser_settings, null, null) == 0) {
         return error.CefBrowserHostCreationFailed;
     }
 }
@@ -42,9 +39,8 @@ pub fn initialise(
     settings.root_cache_path = try utils.cef_string_from_utf8("/home/sakthi/.cache/ChimpBrowser" // TODO: Need to use a dynamic path with path validity check
     );
     defer cef.cef_string_clear(&settings.root_cache_path);
-
-    // CEF consumes this reference; keep the caller's reference intact.
     app.base.add_ref.?(&app.base);
+
     if (cef.cef_initialize(args, &settings, app, null) == 0) {
         const exit_code = cef.cef_get_exit_code();
         std.debug.print("CEF Initialisation Exit Code: {d}\n", .{exit_code});
