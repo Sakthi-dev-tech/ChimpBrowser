@@ -12,3 +12,11 @@ pub fn url_entry_activated(entry: *adw.GtkEntry, data: adw.gpointer) callconv(.c
     const root = adw.gtk_widget_get_root(@ptrCast(entry));
     adw.gtk_window_set_focus(@ptrCast(@alignCast(root)), null);
 }
+
+pub fn update_url(
+    context: ?*anyopaque,
+    url: [*:0]const u8
+    ) void {
+    const entry: *adw.GtkEditable = @ptrCast(@alignCast(context.?));
+    adw.gtk_editable_set_text(entry, url);
+}

@@ -107,6 +107,9 @@ fn activate(app: *adw.GtkApplication, data: adw.gpointer) callconv(.c) void {
     _ = adw.g_signal_connect_data(url_entry, "activate", // This is when "ENTER" is pressed when editing the URL
         adw.G_CALLBACK(PillCallbacks.url_entry_activated), client, null, 0);
 
+    client.url_context = @ptrCast(url_entry);
+    client.on_url_changed = PillCallbacks.update_url;
+
     // ========================================
     // Key Pressed Functions
     // ========================================

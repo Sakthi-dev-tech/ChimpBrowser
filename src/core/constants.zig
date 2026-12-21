@@ -20,6 +20,11 @@ pub const Client = struct {
 
     lifespan_handler: cef.cef_life_span_handler_t = std.mem.zeroes(cef.cef_life_span_handler_t),
 
+    display_handler: cef.cef_display_handler_t = std.mem.zeroes(cef.cef_display_handler_t),
+
+    url_context: ?*anyopaque = null,
+    on_url_changed: ?*const fn(?*anyopaque, [*:0]const u8) void = null,
+
     browser: ?*cef.cef_browser_t = null,
     browser_closed_context: ?*anyopaque = null,
     browser_closed: ?*const fn (?*anyopaque) void = null,

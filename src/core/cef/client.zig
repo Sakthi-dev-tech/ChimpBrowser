@@ -36,6 +36,12 @@ pub fn create_client(allocator: std.mem.Allocator) !*Client {
     client.lifespan_handler.on_after_created = on_after_created;
     client.lifespan_handler.on_before_close = on_before_close;
 
+    client.client.get_display_handler = get_display_handler;
+
+    client.display_handler.base = ClientRef("display_handler").initBase();
+    client.display_handler.on_address_change = on_address_change;
+
+
     return client;
 }
 
@@ -200,6 +206,43 @@ fn on_before_close(self: [*c]cef.cef_life_span_handler_t, browser_arg: [*c]cef.c
 
     if (client.browser_closed) |notify| {
         notify(client.browser_closed_context);
+    }
+}
+
+fn get_display_handler(
+    self: [*c]cef.cef_client_t
+    ) callconv(.c) *cef.cef_display_handler_t {
+    const client = ClientRef("client").getOwner(self);
+    const handler = &client.display_handler;
+
+    handler.base.add_ref.?(&handler.base);
+    return handler;
+}
+
+fn on_address_change(
+    handler: [*c]cef.cef_display_handler_t,
+    browser: [*c]cef.cef_browser_t,
+    frame: [*c]cef.cef_frame_t,
+    url: [*c]const cef.cef_string_t
+    ) callconv(.c) void {
+    defer release_browser_argument(browser);
+    defer _ = frame.*.base.release.?(&frame.*.base);
+
+    // Ignore iframe navigations
+    if (frame.*.is_main.?(frame) == 0) return;
+
+    const client = ClientRef("display_handler").getOwner(handler);
+
+    var utf8 = std.mem.zeroes(cef.cef_string_utf8_t);
+    if (cef.cef_string_utf16_to_utf8(
+            url.*.str,
+            url.*.length,
+            &utf8
+            ) == 0) return;
+    defer cef.cef_string_utf8_clear(&utf8);
+
+    if (client.on_url_changed) |callback| {
+        callback(client.url_context, utf8.str orelse "");
     }
 }
 
