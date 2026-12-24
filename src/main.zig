@@ -8,9 +8,11 @@ const cef_browser = @import("core/cef/browser.zig");
 const cef_app = @import("core/cef/app.zig");
 const cef_client = @import("core/cef/client.zig");
 
-const linux = @import("linux/event_dispatcher.zig");
+const gtk = @import("linux/event_dispatcher.zig");
 
-pub fn main(init: std.process.Init.Minimal) !void {
+extern fn chimp_init_macos(argc: c_int, argv: [*c][*c]u8) bool;
+
+pub fn main(init: std.process.Init.Minimal) !u8 {
     var safe: std.heap.SafeAllocator = .init(std.heap.page_allocator, .{});
     defer _ = safe.deinit();
 
@@ -18,6 +20,9 @@ pub fn main(init: std.process.Init.Minimal) !void {
 
     const argv = init.args.vector;
     const cef_args: cef.cef_main_args_t = .{ .argc = @intCast(argv.len), .argv = @ptrCast(@constCast(argv.ptr)) };
+    if (builtin.os.tag == .macos and !chimp_init_macos(cef_args.argc, cef_args.argv)) {
+        return error.MacCefStartupFailed;
+    }
 
     const App = try cef_app.create_app(gpa);
     defer _ = App.app.base.release.?(&App.app.base);
@@ -27,24 +32,13 @@ pub fn main(init: std.process.Init.Minimal) !void {
     }
 
     // Chromium subprocess runs until it finishes
-    if (cef_app.execute_process(&cef_args, &App.*.app)) |exit_code| {
-        std.process.exit(exit_code);
-    }
+    if (cef_app.execute_process(&cef_args, &App.app)) |exit_code| return exit_code;
 
     const Client = try cef_client.create_client(gpa);
     defer _ = Client.client.base.release.?(&Client.client.base);
 
-    // Run the UI
-    switch (builtin.os.tag) {
-        .linux => {
-            std.debug.print("Running on Linux\n", .{});
-            try cef_browser.initialise(&cef_args, &App.app);
-            defer cef_browser.shutdown();
-
-            try linux.run(Client);
-        },
-        else => {
-            std.debug.print("Unsupported Platform Detected\n", .{});
-        },
-    }
+    try cef_browser.initialise(&cef_args, &App.app);
+    defer cef_browser.shutdown();
+    try gtk.run(Client);
+    return 0;
 }

@@ -36,8 +36,15 @@ pub fn initialise(
     var settings = std.mem.zeroes(cef.cef_settings_t);
     settings.size = @sizeOf(cef.cef_settings_t);
     settings.windowless_rendering_enabled = 1;
-    settings.root_cache_path = try utils.cef_string_from_utf8("/home/sakthi/.cache/ChimpBrowser" // TODO: Need to use a dynamic path with path validity check
-    );
+    const home = std.mem.span(std.c.getenv("HOME") orelse return error.MissingHome);
+    // Keep mock-encrypted data separate from the real Keychain profile.
+    const cache = switch (@import("builtin").os.tag) {
+        .macos => if (@import("app.zig").mock_keychain) "Library/Caches/ChimpBrowser-Debug" else "Library/Caches/ChimpBrowser",
+        else => ".cache/ChimpBrowser",
+    };
+    const path = try std.fs.path.join(std.heap.page_allocator, &.{ home, cache });
+    defer std.heap.page_allocator.free(path);
+    settings.root_cache_path = try utils.cef_string_from_utf8(path);
     defer cef.cef_string_clear(&settings.root_cache_path);
     app.base.add_ref.?(&app.base);
 

@@ -2,6 +2,10 @@
 
 const std = @import("std");
 const cef = @import("cef");
+const builtin = @import("builtin");
+const utils = @import("../utils.zig");
+
+pub const mock_keychain = builtin.os.tag == .macos and builtin.mode == .debug;
 const renderer = @import("renderer.zig");
 
 const App = @import("../constants.zig").App;
@@ -22,21 +26,21 @@ pub fn create_app(allocator: std.mem.Allocator) !*App {
     };
 
     app.app.base = AppRef.initBase();
-    app.app.on_register_custom_schemes = on_register_custom_schemes;
+    if (mock_keychain) app.app.on_before_command_line_processing = configure_debug_keychain;
     renderer.init(app);
 
     return app;
 }
 
-// ========================================
-// Callback Functions for App 
-// ========================================
-
-fn on_register_custom_schemes(
+fn configure_debug_keychain(
     _: [*c]cef.cef_app_t,
-    _: [*c]cef.cef_scheme_registrar_t,
+    _: [*c]const cef.cef_string_t,
+    command: [*c]cef.cef_command_line_t,
 ) callconv(.c) void {
-    // TODO: Register custom URL schemes.
+    defer _ = command.*.base.release.?(&command.*.base);
+    var name = utils.cef_string_from_utf8("use-mock-keychain") catch return;
+    defer cef.cef_string_clear(&name);
+    command.*.append_switch.?(command, &name);
 }
 
 pub fn execute_process(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) ?u8 {
@@ -44,9 +48,5 @@ pub fn execute_process(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) ?u
     app.base.add_ref.?(&app.base);
     const exit_code = cef.cef_execute_process(args, app, null);
 
-    if (exit_code >= 0) {
-        return @intCast(exit_code);
-    }
-
-    return null;
+    return if (exit_code >= 0) @intCast(exit_code) else null;
 }

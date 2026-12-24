@@ -1,11 +1,12 @@
 #!/bin/bash
-# Downloads, verifies, and caches the pinned official Linux64 minimal CEF distribution.
+# Download and verify the pinned CEF distribution. Default to Linux as before.
 set -euo pipefail
 exec /usr/bin/python3 -I - "$@" <<'PY'
 import fcntl
 import hashlib
 import json
 import os
+import platform
 from pathlib import Path
 import shutil
 import subprocess
@@ -17,6 +18,14 @@ import urllib.request
 VERSION = '156.0.30+g6028375+chromium-156.0.8078.96'
 BASE = 'https://cef-builds.spotifycdn.com/'
 
+target = 'linux64'
+binary = 'Release/libcef.so'
+if sys.argv[1:] == ['--macos']:
+    target = {'arm64': 'macosarm64', 'x86_64': 'macosx64'}.get(platform.machine())
+    if not target:
+        sys.exit('CEF: unsupported macOS architecture: ' + platform.machine())
+    binary = 'Release/Chromium Embedded Framework.framework/Chromium Embedded Framework'
+
 root = Path(os.environ.get('CHIMP_CEF_CACHE', str(Path.home() / '.local/state/ChimpBrowser/cef')))
 root.mkdir(parents=True, exist_ok=True)
 
@@ -24,15 +33,15 @@ with (root / '.cefpack.lock').open('a') as lock:
     fcntl.flock(lock, fcntl.LOCK_EX)
     with urllib.request.urlopen(BASE + 'index.json', timeout=60) as response:
         index = json.load(response)
-    files = [f for v in index['linux64']['versions']
+    files = [f for v in index[target]['versions']
              if v['cef_version'] == VERSION and v['channel'] == 'stable'
              for f in v['files'] if f['type'] == 'minimal']
 
     if len(files) != 1:
-        sys.exit('CEF: pinned Linux64 minimal distribution missing from official index')
+        sys.exit(f'CEF: pinned {target} minimal distribution missing from official index')
 
     name, sha = files[0]['name'], files[0]['sha1']
-    if Path(name).name != name or not name.endswith('_linux64_minimal.tar.bz2'):
+    if Path(name).name != name or not name.endswith(f'_{target}_minimal.tar.bz2'):
         sys.exit('CEF: unexpected archive name')
 
     archive = root / name
@@ -60,14 +69,14 @@ with (root / '.cefpack.lock').open('a') as lock:
         print('CEF: SHA-1 verified ' + sha, file=sys.stderr)
         stamp = folder / '.verified'
         expected = sha + '  ' + name + '\n'
-        
+
         if not stamp.is_file() or stamp.read_text() != expected:
             if folder.exists():
                 sys.exit('CEF: unverified extraction already exists: ' + str(folder))
             subprocess.run(['tar', '-xjf', str(archive), '-C', tmp], check=True)
             extracted = Path(tmp) / folder.name
-            if not (extracted / 'Release/libcef.so').is_file():
-                sys.exit('CEF: libcef.so missing from archive')
+            if not (extracted / binary).is_file():
+                sys.exit(f'CEF: {binary} missing from archive')
             (extracted / '.verified').write_text(expected)
             extracted.replace(folder)
     print(folder)
