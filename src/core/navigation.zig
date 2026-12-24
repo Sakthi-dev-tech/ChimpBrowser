@@ -1,4 +1,5 @@
 //! Converts address text into URLs or Google searches and navigates the CEF main frame.
+
 const std = @import("std");
 const cef = @import("cef");
 const Client = @import("constants.zig").Client;

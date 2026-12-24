@@ -103,8 +103,10 @@ pub fn handle_general_keyboard_events(
         commands.set_mode(client, .normal);
         return 1;
     }
-    if (client.browser_current_mode == .click) {
-        return handle_keydown_during_click_mode(client, keyval, keycode, state);
+    switch (client.browser_current_mode) {
+        .insert => return handle_keydown_during_insert_mode(client, keyval, keycode, state),
+        .click => return handle_keydown_during_click_mode(client, keyval, keycode, state),
+        else => {},
     }
     if (shortcut_modifiers != 0) return 0;
     return @intFromBool(commands.handle_key(client, @intCast(adw.gdk_keyval_to_unicode(keyval))));
@@ -132,6 +134,38 @@ fn handle_keydown_during_click_mode(client: *Client, keyval: adw.guint, keycode:
     };
     event.unmodified_character = event.character;
     input.key_down(client, &event);
+    return 1;
+}
+
+fn handle_keydown_during_insert_mode(client: *Client, keyval: adw.guint, keycode: adw.guint, state: adw.GdkModifierType) adw.gboolean {
+    if (client.browser == null) return 1;
+
+    const char: u32 = switch (keyval) {
+        adw.GDK_KEY_BackSpace => 0x08,
+        adw.GDK_KEY_Tab, adw.GDK_KEY_ISO_Left_Tab => 0x09,
+        adw.GDK_KEY_Return, adw.GDK_KEY_KP_Enter => 0x0D,
+        else => blk: {
+            const unicode = adw.gdk_keyval_to_unicode(keyval);
+            if (unicode < 32 or unicode > 126) return 1;
+            break :blk unicode;
+        },
+    };
+
+    var event = std.mem.zeroes(cef.cef_key_event_t);
+    event.size = @sizeOf(cef.cef_key_event_t);
+    event.type = cef.KEYEVENT_RAWKEYDOWN;
+    event.windows_key_code = @intCast(adw.gdk_keyval_to_upper(char));
+    event.native_key_code = @intCast(keycode);
+    event.modifiers = get_base_modifiers(state);
+    event.character = @intCast(char);
+    event.unmodified_character = event.character;
+
+    input.key_down(client, &event);
+
+    event.type = cef.KEYEVENT_CHAR;
+    event.windows_key_code = @intCast(char);
+    input.key_down(client, &event);
+
     return 1;
 }
 

@@ -1,4 +1,5 @@
 //! Handles browser modes, command keys, and injected click/scroll scripts.
+
 const std = @import("std");
 const cef = @import("cef");
 const constants = @import("constants.zig");
@@ -60,13 +61,6 @@ pub fn choose_scroll_area(client: *Client) bool {
     return false;
 }
 
-pub fn choose_click_area(client: *Client) bool {
-    if (execute_script(client, click_script, click_source) catch return true) {
-        set_mode(client, .click);
-    }
-    return true;
-}
-
 pub fn select_scroll_area(client: *Client, number: u32) void {
     var buffer: [64]u8 = undefined;
     const code = std.fmt.bufPrint(&buffer, "window.chimpScroll?.select({d});", .{number}) catch return;
@@ -80,12 +74,25 @@ pub fn trigger_scroll(client: *Client, direction: ScrollDirection) void {
     _ = execute_script(client, code, scroll_source) catch return;
 }
 
+pub fn choose_click_area(client: *Client) bool {
+    if (execute_script(client, click_script, click_source) catch return true) {
+        set_mode(client, .click);
+    }
+    return true;
+}
+
+pub fn insert_mode_triggered(client: *Client) bool {
+    set_mode(client, .insert);
+    return true;
+}
+
 /// Handle unmodified Unicode command keys after the frontend checks focus.
 pub fn handle_key(client: *Client, key: u21) bool {
     switch (client.browser_current_mode) {
         .normal => switch (key) {
             's' => return choose_scroll_area(client),
             'c' => return choose_click_area(client),
+            'i' => return insert_mode_triggered(client),
             'h' => trigger_scroll(client, .left),
             'j' => trigger_scroll(client, .down),
             'k' => trigger_scroll(client, .up),
