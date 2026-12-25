@@ -1,41 +1,11 @@
-//! Initializes CEF and manages windowless browser creation, resizing, closing, and shutdown.
-
+//! Initializes CEF with the platform's persistent profile.
 const std = @import("std");
 const cef = @import("cef");
 const utils = @import("../utils.zig");
-const Client = @import("../constants.zig").Client;
 
-pub fn create_browser(client: *cef.cef_client_t) !void {
-    var window_info = std.mem.zeroes(cef.cef_window_info_t);
-
-    window_info.size = @sizeOf(cef.cef_window_info_t);
-    window_info.bounds.width = 800;
-    window_info.bounds.height = 600;
-    window_info.windowless_rendering_enabled = 1;
-
-    var browser_settings = std.mem.zeroes(cef.cef_browser_settings_t);
-    browser_settings.size = @sizeOf(cef.cef_browser_settings_t);
-
-    const url_text = "https://ziglang.org/documentation/0.16.0/#Slices";
-    var url = std.mem.zeroes(cef.cef_string_t);
-    if (cef.cef_string_from_ascii(url_text.ptr, url_text.len, &url) == 0) {
-        return error.StringConversionFailed;
-    }
-    defer cef.cef_string_clear(&url);
-    client.base.add_ref.?(&client.base);
-
-    if (cef.cef_browser_host_create_browser(&window_info, client, &url, &browser_settings, null, null) == 0) {
-        return error.CefBrowserHostCreationFailed;
-    }
-}
-
-pub fn initialise(
-    args: *const cef.cef_main_args_t,
-    app: *cef.cef_app_t,
-) !void {
+pub fn initialise(args: *const cef.cef_main_args_t, app: *cef.cef_app_t) !void {
     var settings = std.mem.zeroes(cef.cef_settings_t);
     settings.size = @sizeOf(cef.cef_settings_t);
-    settings.windowless_rendering_enabled = 1;
     const home = std.mem.span(std.c.getenv("HOME") orelse return error.MissingHome);
     // Keep mock-encrypted data separate from the real Keychain profile.
     const cache = switch (@import("builtin").os.tag) {
@@ -57,31 +27,4 @@ pub fn initialise(
 
 pub fn shutdown() void {
     cef.cef_shutdown();
-}
-
-pub fn resize(client: *Client, width: c_int, height: c_int) void {
-    if (width <= 0 or height <= 0) return;
-    if (client.view_width == width and client.view_height == height) return;
-    client.view_width = width;
-    client.view_height = height;
-    if (client.browser) |browser| {
-        const host = browser.get_host.?(browser);
-        defer _ = host.*.base.release.?(&host.*.base);
-        host.*.was_resized.?(host);
-    }
-}
-
-/// Returns true while the frontend must wait for asynchronous browser closing.
-pub fn request_close(client: *Client) bool {
-    if (client.browser) |browser| {
-        const host = browser.get_host.?(browser);
-        defer _ = host.*.base.release.?(&host.*.base);
-        host.*.close_browser.?(host, 0);
-        return true;
-    }
-    if (client.browser_creation_pending) {
-        client.close_when_created = true;
-        return true;
-    }
-    return false;
 }

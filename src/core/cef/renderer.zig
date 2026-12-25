@@ -1,4 +1,5 @@
-//! Exposes a JavaScript click-completion callback that sends messages to the browser process.
+//! Exposes a submit callback to the embedded pill and click completion to pages.
+const is_pill = @import("pill.zig").is_pill;
 
 const std = @import("std");
 const cef = @import("cef");
@@ -45,7 +46,7 @@ fn on_context_created(
 
     const app = RendererRef.getOwner(self);
 
-    var name = utils.cef_string_from_utf8("chimpClickEnded") catch return;
+    var name = utils.cef_string_from_utf8(if (is_pill(frame)) "chimpSubmit" else "chimpClickEnded") catch return;
     defer cef.cef_string_clear(&name);
 
     const global = context.*.get_global.?(context);
@@ -67,7 +68,7 @@ fn on_context_created(
         function,
         cef.V8_PROPERTY_ATTRIBUTE_READONLY,
     ) == 0) {
-        std.log.err("Could not install chimpClickEnded", .{});
+        std.log.err("Could not install Chimp callback", .{});
     }
 }
 
@@ -91,7 +92,7 @@ fn execute(
         }
     }
 
-    if (arguments_count != 0) return 0;
+    if (arguments_count > 1) return 0;
 
     const context = cef.cef_v8_context_get_current_context();
     if (context == null) return 0;
@@ -103,13 +104,25 @@ fn execute(
 
     if (frame.*.is_main.?(frame) == 0) return 0;
 
-    var name = utils.cef_string_from_utf8("chimp.click_ended") catch return 0;
+    const pill = is_pill(frame);
+    if (!pill and arguments_count != 0) return 0;
+    var name = utils.cef_string_from_utf8(if (pill) "chimp.submit" else "chimp.click_ended") catch return 0;
     defer cef.cef_string_clear(&name);
 
     const message = cef.cef_process_message_create(&name);
     if (message == null) return 0;
     defer _ = message.*.base.release.?(&message.*.base);
 
+    if (arguments_count == 1) {
+        const value = arguments[0] orelse return 0;
+        if (value.*.is_string.?(value) == 0) return 0;
+        const text = value.*.get_string_value.?(value);
+        defer if (text != null) cef.cef_string_userfree_utf16_free(text);
+        const args = message.*.get_argument_list.?(message) orelse return 0;
+        defer _ = args.*.base.release.?(&args.*.base);
+        const empty = std.mem.zeroes(cef.cef_string_t);
+        if (args.*.set_string.?(args, 0, text orelse &empty) == 0) return 0;
+    }
     message.*.base.add_ref.?(&message.*.base);
     frame.*.send_process_message.?(frame, cef.PID_BROWSER, message);
 

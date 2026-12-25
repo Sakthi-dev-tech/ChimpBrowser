@@ -1,4 +1,4 @@
-//! Build the shared GTK browser and install the platform's CEF runtime.
+//! Build the CEF Views browser and install the platform's CEF runtime.
 const std = @import("std");
 const Translator = @import("translate_c").Translator;
 
@@ -18,13 +18,6 @@ pub fn build(b: *std.Build) void {
     });
     cef.addIncludePath(root);
 
-    const ui: Translator = .init(translate_c, .{
-        .c_source_file = b.path("bindings/libadwaita.h"),
-        .target = target,
-        .optimize = optimize,
-        .link_libc = true,
-        .link_system_libs = &.{.{ .name = "libadwaita-1", .options = .{ .use_pkg_config = .yes } }},
-    });
     const exe = b.addExecutable(.{
         .name = "ChimpBrowser",
         .use_llvm = true,
@@ -34,7 +27,6 @@ pub fn build(b: *std.Build) void {
             .optimize = optimize,
             .imports = &.{
                 .{ .name = "cef", .module = cef.mod },
-                .{ .name = "adw", .module = ui.mod },
             },
         }),
     });

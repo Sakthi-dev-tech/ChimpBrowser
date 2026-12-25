@@ -26,10 +26,29 @@ pub fn create_app(allocator: std.mem.Allocator) !*App {
     };
 
     app.app.base = AppRef.initBase();
+    app.app.get_browser_process_handler = browser_handler;
+    app.browser_process_handler.base = BrowserRef.initBase();
+    app.browser_process_handler.on_context_initialized = context_initialized;
     if (mock_keychain) app.app.on_before_command_line_processing = configure_debug_keychain;
     renderer.init(app);
 
     return app;
+}
+
+const BrowserRef = RefCounted(App, "browser_process_handler", null);
+
+fn browser_handler(self: [*c]cef.cef_app_t) callconv(.c) [*c]cef.cef_browser_process_handler_t {
+    const handler = &AppRef.getOwner(self).browser_process_handler;
+    handler.base.add_ref.?(&handler.base);
+    return handler;
+}
+
+fn context_initialized(self: [*c]cef.cef_browser_process_handler_t) callconv(.c) void {
+    const client = BrowserRef.getOwner(self).ui.?;
+    @import("views.zig").open(client) catch |err| {
+        client.startup_error = err;
+        cef.cef_quit_message_loop();
+    };
 }
 
 fn configure_debug_keychain(

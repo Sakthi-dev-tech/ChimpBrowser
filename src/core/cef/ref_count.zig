@@ -4,6 +4,16 @@ const std = @import("std");
 const cef = @import("cef");
 const assert = std.debug.assert;
 
+pub fn retainRef(ptr: anytype) void {
+    const base: *cef.cef_base_ref_counted_t = @ptrCast(ptr);
+    base.add_ref.?(base);
+}
+
+pub fn releaseRef(ptr: anytype) void {
+    const base: *cef.cef_base_ref_counted_t = @ptrCast(ptr);
+    _ = base.release.?(base);
+}
+
 /// Generates CEF `cef_base_ref_counted_t` callbacks for `field_name` inside `Owner`.
 /// `Owner` must provide `ref_count: std.atomic.Value(u32)` and `allocator: std.mem.Allocator`.
 pub fn RefCounted(
@@ -20,9 +30,8 @@ pub fn RefCounted(
         }
 
         pub fn fromBase(base: [*c]cef.cef_base_ref_counted_t) *Owner {
-            const base_ptr: *cef.cef_base_ref_counted_t = base;
-            const field_ptr: *FieldType = @fieldParentPtr("base", base_ptr);
-            return @fieldParentPtr(field_name, field_ptr);
+            // CEF embeds the reference-counted base first, even for nested Views delegates.
+            return getOwner(@ptrCast(base));
         }
 
         pub fn initBase() cef.cef_base_ref_counted_t {

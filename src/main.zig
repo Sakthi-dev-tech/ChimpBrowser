@@ -8,8 +8,6 @@ const cef_browser = @import("core/cef/browser.zig");
 const cef_app = @import("core/cef/app.zig");
 const cef_client = @import("core/cef/client.zig");
 
-const gtk = @import("linux/event_dispatcher.zig");
-
 extern fn chimp_init_macos(argc: c_int, argv: [*c][*c]u8) bool;
 
 pub fn main(init: std.process.Init.Minimal) !u8 {
@@ -37,8 +35,10 @@ pub fn main(init: std.process.Init.Minimal) !u8 {
     const Client = try cef_client.create_client(gpa);
     defer _ = Client.client.base.release.?(&Client.client.base);
 
+    App.ui = Client;
     try cef_browser.initialise(&cef_args, &App.app);
     defer cef_browser.shutdown();
-    try gtk.run(Client);
+    cef.cef_run_message_loop();
+    if (Client.startup_error) |err| return err;
     return 0;
 }

@@ -1,27 +1,42 @@
 # ChimpBrowser
-A browser for my Neovim brothers and sisters
 
-## Source layout
+A keyboard-driven browser built with Zig and CEF Views.
 
-- `src/core/commands.zig`: browser modes, keyboard commands, and scroll/click scripts.
-- `src/core/navigation.zig`: address interpretation and navigation.
-- `src/core/constants.zig`: shared application/client state, with frontend notification callbacks.
-- `src/core/cef/`: CEF setup, lifecycle, rendering buffers, and normalized input forwarding.
-- `src/linux/`: GTK/libadwaita application, widgets, drawing, focus, native event translation, and message-loop scheduling.
-- `src/assets/`: shared images and browser scripts.
+## Build and run
 
-Keep GTK/GDK types out of `src/core/`. Frontends translate native events into core operations and update widgets through notification callbacks. Linux and macOS share the GTK frontend. `src/macos/` provides the Cocoa event bridge for CEF.
-
-Run `zig build` to build the application.
-
-## macOS development
-
-With Zig 0.17 and Xcode Command Line Tools installed, run from the repository root:
+Use Zig 0.17 and Python 3. Fetch the pinned CEF distribution once per version:
 
 ```sh
-brew install pkgconf gtk4 libadwaita
-bash scripts/cef/fetch-macos.sh  # once per CEF version
+bash scripts/cef/fetch.sh          # Linux x86-64
+# bash scripts/cef/fetch.sh --macos  # macOS, with Xcode Command Line Tools
+zig build
 zig build run
 ```
 
-The development bundle is installed at `zig-out/bin/ChimpBrowser.app`. Launch from the repository root because GTK loads the UI and CSS from `src/linux/screens/`. To smoke-test rendering, enter `https://example.org` and check that the page replaces the initial Zig documentation.
+The Linux executable is `zig-out/bin/ChimpBrowser`; keep the installed CEF libraries and resources beside it. On macOS the bundle is `zig-out/bin/ChimpBrowser.app`. No GTK or libadwaita development packages are required.
+
+## Controls
+
+- **Ctrl+L** or **Cmd+L**: select the address. Enter an HTTP(S) URL or search query and press **Enter**. **Esc** cancels editing.
+- **i**: insert mode for typing into the page. **Esc** returns to normal mode.
+- **s**, then **1–9**: select a scroll area. **h/j/k/l** scroll left/down/up/right.
+- **c**: show click hints. Type a hint to follow it or press **Esc** to cancel.
+
+## Edit the address pill
+
+Open `src/ui/index.html` directly in a browser. Edit `src/ui/style.css` and refresh to preview the colours, typography and focus transition. Click the address or run `updatePill('https://example.org/', 'insert', true)` in DevTools to preview a state. The last argument selects the address; modes are `normal`, `insert`, `scroll`, and `click`.
+
+`src/ui/main.js` handles interactions. `zig build run` embeds all three files into a separate CEF BrowserView; no web server is needed. Only the running app can navigate. Keep the stylesheet link and script tag intact, as the build replaces them with inline assets.
+
+The overlay is 500 × 40, positioned 35 pixels above the bottom. Change its bounds in `src/core/cef/views.zig` if you change the CSS dimensions. The pill BrowserView uses a transparent Chromium background so the page shows through the rounded corners. Effects outside the overlay bounds are clipped.
+
+[GTK reference](docs/screenshots/pill-gtk.png) · [HTML recreation](docs/screenshots/pill-html.png)
+
+## Source layout
+
+- `src/core/cef/views.zig`: native window, browser view, and overlay placement.
+- `src/core/cef/pill.zig`: embedded UI, navigation restrictions, and address/mode updates.
+- `src/core/cef/`: CEF startup, client callbacks, renderer bridge, and reference counting.
+- `src/core/commands.zig` and `src/core/navigation.zig`: keyboard modes and navigation.
+- `src/assets/`: browser scripts and images.
+- `src/macos/`: Cocoa event bridge for CEF.

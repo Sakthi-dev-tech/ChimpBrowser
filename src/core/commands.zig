@@ -10,7 +10,7 @@ const utils = @import("utils.zig");
 const scroll_script = @embedFile("../assets/javascript_scripts/scroll_logic.js");
 const click_script = @embedFile("../assets/javascript_scripts/click_logic.js");
 const scroll_source = "chimp://scripts/scroll_logic.js";
-const click_source = "chimp://scripts/click_logic.js"; 
+const click_source = "chimp://scripts/click_logic.js";
 
 pub const SCROLL_PX = 120.0;
 
@@ -32,11 +32,17 @@ pub const ScrollDirection = enum {
 };
 
 pub fn set_mode(client: *Client, mode: BrowserModes) void {
-    const previous = client.browser_current_mode;
     client.browser_current_mode = mode;
-    if (client.mode_changed) |notify| {
-        notify(client.mode_changed_context, previous, mode);
+    @import("cef/pill.zig").update(client, false);
+}
+
+pub fn cancel(client: *Client) void {
+    switch (client.browser_current_mode) {
+        .click => _ = execute_script(client, "window.chimpClick?.cancel();", click_source) catch false,
+        .scroll => _ = execute_script(client, "window.chimpScroll?.cancel();", scroll_source) catch false,
+        else => {},
     }
+    set_mode(client, .normal);
 }
 
 fn execute_script(client: *Client, code: []const u8, source_url: []const u8) !bool {
