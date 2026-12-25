@@ -12,4 +12,3 @@ pub fn cef_string_from_utf8(s: []const u8) !cef.cef_string_t {
 
     return res;
 }
-

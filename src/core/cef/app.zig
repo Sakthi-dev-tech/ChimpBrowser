@@ -3,9 +3,11 @@
 const std = @import("std");
 const cef = @import("cef");
 const builtin = @import("builtin");
+
 const utils = @import("../utils.zig");
 
 pub const mock_keychain = builtin.os.tag == .macos and builtin.mode == .debug;
+
 const renderer = @import("renderer.zig");
 
 const App = @import("../constants.zig").App;
@@ -27,8 +29,10 @@ pub fn create_app(allocator: std.mem.Allocator) !*App {
 
     app.app.base = AppRef.initBase();
     app.app.get_browser_process_handler = browser_handler;
+
     app.browser_process_handler.base = BrowserRef.initBase();
     app.browser_process_handler.on_context_initialized = context_initialized;
+
     if (mock_keychain) app.app.on_before_command_line_processing = configure_debug_keychain;
     renderer.init(app);
 
@@ -45,6 +49,7 @@ fn browser_handler(self: [*c]cef.cef_app_t) callconv(.c) [*c]cef.cef_browser_pro
 
 fn context_initialized(self: [*c]cef.cef_browser_process_handler_t) callconv(.c) void {
     const client = BrowserRef.getOwner(self).ui.?;
+
     @import("views.zig").open(client) catch |err| {
         client.startup_error = err;
         cef.cef_quit_message_loop();
@@ -57,8 +62,10 @@ fn configure_debug_keychain(
     command: [*c]cef.cef_command_line_t,
 ) callconv(.c) void {
     defer _ = command.*.base.release.?(&command.*.base);
+
     var name = utils.cef_string_from_utf8("use-mock-keychain") catch return;
     defer cef.cef_string_clear(&name);
+
     command.*.append_switch.?(command, &name);
 }
 

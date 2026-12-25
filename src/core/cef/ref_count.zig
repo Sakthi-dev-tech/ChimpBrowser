@@ -53,12 +53,14 @@ pub fn RefCounted(
             const self = fromBase(base);
             const previous = self.ref_count.fetchSub(1, .acq_rel);
             assert(previous > 0);
+
             if (previous == 1) {
                 const allocator = self.allocator;
                 if (deinit_fn) |deinit| deinit(self);
                 allocator.destroy(self);
                 return 1;
             }
+
             return 0;
         }
 

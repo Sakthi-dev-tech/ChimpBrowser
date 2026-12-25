@@ -1,6 +1,7 @@
 const address = document.querySelector('#address');
 const mode = document.querySelector('#mode');
 const lock = document.querySelector('#lock');
+
 let currentURL = '';
 
 function restore() {
@@ -13,21 +14,26 @@ function restore() {
 window.updatePill = (url, state, focus) => {
   mode.textContent = mode.dataset.mode = state;
   currentURL = url;
+
   if (document.activeElement !== address) restore();
   if (focus) address.select();
 };
 
 address.addEventListener('blur', restore);
 address.addEventListener('input', () => lock.toggleAttribute('hidden', true));
+
 window.addEventListener('keydown', event => {
   if (event.isComposing) return;
+
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'l') {
     event.preventDefault();
     address.select();
   } else if (event.key === 'Enter' || event.key === 'Escape') {
     event.preventDefault();
+
     const text = event.key === 'Escape' ? '' : address.value.trim();
     if (!text && event.key === 'Enter') return;
+
     address.blur();
     window.chimpSubmit?.(text);
   }

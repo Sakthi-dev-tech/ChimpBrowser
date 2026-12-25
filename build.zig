@@ -1,4 +1,5 @@
 //! Build the CEF Views browser and install the platform's CEF runtime.
+
 const std = @import("std");
 const Translator = @import("translate_c").Translator;
 
@@ -38,12 +39,15 @@ pub fn build(b: *std.Build) void {
     } else {
         cef.mod.addLibraryPath(root.path(b, "Release"));
         cef.mod.addRPathSpecial("$ORIGIN");
+
         b.installArtifact(exe);
         for ([_][]const u8{ "Release", "Resources" }) |dir| {
             b.installDirectory(.{ .source_dir = root.path(b, dir), .install_dir = .bin, .install_subdir = "" });
         }
+
         run = b.addRunArtifact(exe);
     }
+
     run.step.dependOn(b.getInstallStep());
     b.step("run", "Run the app").dependOn(&run.step);
 }
@@ -53,6 +57,7 @@ fn cefRoot(b: *std.Build, target: std.Target) std.Build.LazyPath {
         b.graph.environ_map.get("HOME") orelse @panic("HOME is not set"),
         ".local/state/ChimpBrowser/cef",
     });
+
     const platform: []const u8 = switch (target.os.tag) {
         .linux => "linux64",
         .macos => switch (target.cpu.arch) {
@@ -62,10 +67,13 @@ fn cefRoot(b: *std.Build, target: std.Target) std.Build.LazyPath {
         },
         else => @panic("Unsupported platform"),
     };
+
     const folder = b.fmt("cef_binary_156.0.30+g6028375+chromium-156.0.8078.96_{s}_minimal", .{platform});
     const root = b.pathJoin(&.{ cache, folder });
+
     const dir = std.Io.Dir.openDirAbsolute(b.graph.io, root, .{}) catch @panic("CEF directory is missing or inaccessible");
     dir.close(b.graph.io);
+
     return .{ .cwd_relative = root };
 }
 
@@ -74,6 +82,7 @@ fn installMacApp(b: *std.Build, exe: *std.Build.Step.Compile, root: std.Build.La
     mod.link_libcpp = true;
     mod.linkFramework("Cocoa", .{});
     mod.addIncludePath(root);
+
     mod.addCSourceFiles(.{
         .root = root.path(b, "libcef_dll/wrapper"),
         .files = &.{ "libcef_dll_dylib.cc", "cef_scoped_library_loader_mac.mm", "cef_scoped_sandbox_context_mac.mm" },
@@ -87,6 +96,7 @@ fn installMacApp(b: *std.Build, exe: *std.Build.Step.Compile, root: std.Build.La
     bundle.addDirectoryArg(root.path(b, "Release"));
     const app = bundle.addOutputDirectoryArg("ChimpBrowser.app");
     b.installDirectory(.{ .source_dir = app, .install_dir = .bin, .install_subdir = "ChimpBrowser.app" });
+
     const run = b.addSystemCommand(&.{"/usr/bin/env"});
     run.addFileArg(app.path(b, "Contents/MacOS/ChimpBrowser"));
     return run;

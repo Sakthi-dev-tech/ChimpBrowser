@@ -18,6 +18,7 @@ pub fn main(init: std.process.Init.Minimal) !u8 {
 
     const argv = init.args.vector;
     const cef_args: cef.cef_main_args_t = .{ .argc = @intCast(argv.len), .argv = @ptrCast(@constCast(argv.ptr)) };
+
     if (builtin.os.tag == .macos and !chimp_init_macos(cef_args.argc, cef_args.argv)) {
         return error.MacCefStartupFailed;
     }
@@ -36,9 +37,12 @@ pub fn main(init: std.process.Init.Minimal) !u8 {
     defer _ = Client.client.base.release.?(&Client.client.base);
 
     App.ui = Client;
+
     try cef_browser.initialise(&cef_args, &App.app);
     defer cef_browser.shutdown();
+
     cef.cef_run_message_loop();
     if (Client.startup_error) |err| return err;
+
     return 0;
 }

@@ -1,4 +1,5 @@
 //! Exposes a submit callback to the embedded pill and click completion to pages.
+
 const is_pill = @import("pill.zig").is_pill;
 
 const std = @import("std");
@@ -106,6 +107,7 @@ fn execute(
 
     const pill = is_pill(frame);
     if (!pill and arguments_count != 0) return 0;
+
     var name = utils.cef_string_from_utf8(if (pill) "chimp.submit" else "chimp.click_ended") catch return 0;
     defer cef.cef_string_clear(&name);
 
@@ -116,13 +118,16 @@ fn execute(
     if (arguments_count == 1) {
         const value = arguments[0] orelse return 0;
         if (value.*.is_string.?(value) == 0) return 0;
+
         const text = value.*.get_string_value.?(value);
         defer if (text != null) cef.cef_string_userfree_utf16_free(text);
+
         const args = message.*.get_argument_list.?(message) orelse return 0;
         defer _ = args.*.base.release.?(&args.*.base);
         const empty = std.mem.zeroes(cef.cef_string_t);
         if (args.*.set_string.?(args, 0, text orelse &empty) == 0) return 0;
     }
+
     message.*.base.add_ref.?(&message.*.base);
     frame.*.send_process_message.?(frame, cef.PID_BROWSER, message);
 

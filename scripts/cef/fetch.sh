@@ -1,6 +1,7 @@
 #!/bin/bash
 # Download and verify the pinned CEF distribution. Default to Linux as before.
 set -euo pipefail
+
 exec /usr/bin/python3 -I - "$@" <<'PY'
 import fcntl
 import hashlib
@@ -31,8 +32,10 @@ root.mkdir(parents=True, exist_ok=True)
 
 with (root / '.cefpack.lock').open('a') as lock:
     fcntl.flock(lock, fcntl.LOCK_EX)
+
     with urllib.request.urlopen(BASE + 'index.json', timeout=60) as response:
         index = json.load(response)
+
     files = [f for v in index[target]['versions']
              if v['cef_version'] == VERSION and v['channel'] == 'stable'
              for f in v['files'] if f['type'] == 'minimal']
@@ -67,17 +70,20 @@ with (root / '.cefpack.lock').open('a') as lock:
         if checksum(archive) != sha:
             sys.exit('CEF: cached archive SHA-1 mismatch; remove the archive and retry')
         print('CEF: SHA-1 verified ' + sha, file=sys.stderr)
+
         stamp = folder / '.verified'
         expected = sha + '  ' + name + '\n'
 
         if not stamp.is_file() or stamp.read_text() != expected:
             if folder.exists():
                 sys.exit('CEF: unverified extraction already exists: ' + str(folder))
+
             subprocess.run(['tar', '-xjf', str(archive), '-C', tmp], check=True)
             extracted = Path(tmp) / folder.name
             if not (extracted / binary).is_file():
                 sys.exit(f'CEF: {binary} missing from archive')
             (extracted / '.verified').write_text(expected)
             extracted.replace(folder)
+
     print(folder)
 PY
