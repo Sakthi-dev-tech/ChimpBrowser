@@ -42,9 +42,11 @@ pub fn open(client: *Client) !void {
 
     try @import("pill.zig").attach(client, window);
     position(client, window);
-    client.overlay.?.set_visible.?(client.overlay.?, 1);
 
+    // On macOS the overlay stays hidden if shown before its parent window.
     window.show.?(window);
+    client.overlay.?.set_visible.?(client.overlay.?, 1);
+    window.activate.?(window);
     view.base.request_focus.?(&view.base);
 }
 

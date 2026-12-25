@@ -15,6 +15,10 @@
 }
 @end
 
+extern "C" void chimp_focus_window(void *handle) {
+    [[(NSView *)handle window] makeKeyWindow];
+}
+
 extern "C" bool chimp_init_macos(int argc, char **argv) {
     // Keep the sandbox alive until after the framework unloads at process exit.
     static CefScopedSandboxContext sandbox;

@@ -91,6 +91,18 @@ fn before_browse(_: [*c]cef.cef_request_handler_t, browser: [*c]cef.cef_browser_
     return @intFromBool(frame.*.is_main.?(frame) == 0 or !trusted(url));
 }
 
+extern fn chimp_focus_window(handle: ?*anyopaque) void;
+
+fn focus_view(view: *cef.cef_browser_view_t, browser: *cef.cef_browser_t) void {
+    // macOS gives the overlay a separate key window from the page.
+    if (@import("builtin").os.tag == .macos) {
+        const host = browser.get_host.?(browser);
+        defer release(host);
+        chimp_focus_window(host.*.get_window_handle.?(host));
+    }
+    view.base.request_focus.?(&view.base);
+}
+
 pub fn update(client: *Client, focus: bool) void {
     const view = client.pill orelse return;
     const main = client.browser orelse return;
@@ -118,7 +130,7 @@ pub fn update(client: *Client, focus: bool) void {
     var script = string(code) catch return;
     defer cef.cef_string_clear(&script);
 
-    if (focus) view.base.request_focus.?(&view.base);
+    if (focus) focus_view(view, browser);
     frame.*.execute_java_script.?(frame, &script, null, 1);
 }
 
@@ -182,6 +194,6 @@ fn receive(self: [*c]cef.cef_client_t, browser: [*c]cef.cef_browser_t, frame: [*
     retain(main);
     const content = cef.cef_browser_view_get_for_browser(main) orelse return 1;
     defer release(content);
-    content.*.base.request_focus.?(&content.*.base);
+    focus_view(content, main);
     return 1;
 }
