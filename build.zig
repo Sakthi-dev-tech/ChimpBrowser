@@ -50,6 +50,9 @@ pub fn build(b: *std.Build) void {
 
     run.step.dependOn(b.getInstallStep());
     b.step("run", "Run the app").dependOn(&run.step);
+
+    const tests = b.addTest(.{ .root_module = exe.root_module, .use_llvm = true });
+    b.step("test", "Run unit tests").dependOn(&b.addRunArtifact(tests).step);
 }
 
 fn cefRoot(b: *std.Build, target: std.Target) std.Build.LazyPath {

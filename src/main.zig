@@ -10,6 +10,10 @@ const cef_client = @import("core/cef/client.zig");
 
 extern fn chimp_init_macos(argc: c_int, argv: [*c][*c]u8) bool;
 
+test {
+    _ = @import("core/cef/resources.zig");
+}
+
 pub fn main(init: std.process.Init.Minimal) !u8 {
     var safe: std.heap.SafeAllocator = .init(std.heap.page_allocator, .{});
     defer _ = safe.deinit();

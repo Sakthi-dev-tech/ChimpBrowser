@@ -4,11 +4,13 @@ const std = @import("std");
 const cef = @import("cef");
 const assert = std.debug.assert;
 
+/// Add a reference so we retain the object pointed to by the provided pointer
 pub fn retainRef(ptr: anytype) void {
     const base: *cef.cef_base_ref_counted_t = @ptrCast(ptr);
     base.add_ref.?(base);
 }
 
+/// Release the object pointed to by the provided pointer
 pub fn releaseRef(ptr: anytype) void {
     const base: *cef.cef_base_ref_counted_t = @ptrCast(ptr);
     _ = base.release.?(base);

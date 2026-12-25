@@ -8,41 +8,15 @@ const refs = @import("ref_count.zig");
 const retain = refs.retainRef;
 const release = refs.releaseRef;
 const string = @import("../utils.zig").cef_string_from_utf8;
+const resources = @import("resources.zig");
 
 const PillRef = refs.RefCounted(Client, "pill_client", null);
 const RequestRef = refs.RefCounted(Client, "pill_requests", null);
 
-// Inline local assets for the app, keeping the same HTML usable in a browser.
-const document = blk: {
-    @setEvalBranchQuota(500000);
-
-    const html = @embedFile("../../ui/index.html");
-    const css_tag = "<link rel=\"stylesheet\" href=\"style.css\">";
-    const js_tag = "<script src=\"main.js\"></script>";
-
-    const style = std.mem.find(u8, html, css_tag) orelse @compileError("Missing pill stylesheet link");
-    const script = std.mem.find(u8, html, js_tag) orelse @compileError("Missing pill script tag");
-    const page = html[0..style] ++ "<style>" ++ @embedFile("../../ui/style.css") ++ "</style>" ++
-        html[style + css_tag.len .. script] ++ "<script>" ++ @embedFile("../../ui/main.js") ++ "</script>" ++ html[script + js_tag.len ..];
-
-    const encoder = std.base64.standard.Encoder;
-    var data: [encoder.calcSize(page.len)]u8 = undefined;
-    _ = encoder.encode(&data, page);
-
-    break :blk "data:text/html;base64," ++ data;
-};
-
-fn trusted(url: [*c]const cef.cef_string_t) bool {
-    if (url == null or url.*.length != document.len) return false;
-
-    for (url.*.str[0..document.len], document) |unit, byte| if (unit != byte) return false;
-    return true;
-}
-
 pub fn is_pill(frame: *cef.cef_frame_t) bool {
     const url = frame.get_url.?(frame) orelse return false;
     defer cef.cef_string_userfree_utf16_free(url);
-    return trusted(url);
+    return resources.is_document(url);
 }
 
 pub fn attach(client: *Client, window: *cef.cef_window_t) !void {
@@ -52,6 +26,7 @@ pub fn attach(client: *Client, window: *cef.cef_window_t) !void {
 
     client.pill_requests.base = RequestRef.initBase();
     client.pill_requests.on_before_browse = before_browse;
+    resources.install(client);
 
     client.pill_delegate.base.base = refs.RefCounted(Client, "pill_delegate", null).initBase();
     client.pill_delegate.get_browser_runtime_style = alloy;
@@ -59,7 +34,7 @@ pub fn attach(client: *Client, window: *cef.cef_window_t) !void {
     var settings = std.mem.zeroes(cef.cef_browser_settings_t);
     settings.size = @sizeOf(cef.cef_browser_settings_t);
 
-    var url = try string(document);
+    var url = try string(resources.document_url);
     defer cef.cef_string_clear(&url);
 
     retain(&client.pill_client);
@@ -88,7 +63,7 @@ fn before_browse(_: [*c]cef.cef_request_handler_t, browser: [*c]cef.cef_browser_
 
     const url = request.*.get_url.?(request) orelse return 1;
     defer cef.cef_string_userfree_utf16_free(url);
-    return @intFromBool(frame.*.is_main.?(frame) == 0 or !trusted(url));
+    return @intFromBool(frame.*.is_main.?(frame) == 0 or !resources.is_document(url));
 }
 
 extern fn chimp_focus_window(handle: ?*anyopaque) void;

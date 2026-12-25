@@ -26,7 +26,9 @@ The Linux executable is `zig-out/bin/ChimpBrowser`; keep the installed CEF libra
 
 Open `src/ui/index.html` directly in a browser. Edit `src/ui/style.css` and refresh to preview the colours, typography and focus transition. Click the address or run `updatePill('https://example.org/', 'insert', true)` in DevTools to preview a state. The last argument selects the address; modes are `normal`, `insert`, `scroll`, and `click`.
 
-`src/ui/main.js` handles interactions. `zig build run` embeds all three files into a separate CEF BrowserView; no web server is needed. Only the running app can navigate. Keep the stylesheet link and script tag intact, as the build replaces them with inline assets.
+`src/ui/main.js` handles interactions. `zig build run` embeds the files and opens `chimp://ui/index.html` in the pill BrowserView. Chromium resolves ordinary relative links like `style.css` and `main.js`. Only the pill serves these resources; there is no web server or filesystem fallback.
+
+To add a UI file, put it in `src/ui/`, register its relative path and MIME type in the `assets` list in `src/core/cef/resources.zig`, and reference it from the UI. The content security policy in `index.html` permits same-origin styles and scripts only. Run `zig build test` to check the resource allowlist.
 
 The overlay is 500 × 40, positioned 35 pixels above the bottom. Change its bounds in `src/core/cef/views.zig` if you change the CSS dimensions. The pill BrowserView uses a transparent Chromium background so the page shows through the rounded corners. Effects outside the overlay bounds are clipped.
 
@@ -35,7 +37,8 @@ The overlay is 500 × 40, positioned 35 pixels above the bottom. Change its boun
 ## Source layout
 
 - `src/core/cef/views.zig`: native window, browser view, and overlay placement.
-- `src/core/cef/pill.zig`: embedded UI, navigation restrictions, and address/mode updates.
+- `src/core/cef/pill.zig`: pill BrowserView, navigation restrictions, and address/mode updates.
+- `src/core/cef/resources.zig`: `chimp` scheme registration and embedded UI responses.
 - `src/core/cef/`: CEF startup, client callbacks, renderer bridge, and reference counting.
 - `src/core/commands.zig` and `src/core/navigation.zig`: keyboard modes and navigation.
 - `src/assets/`: browser scripts and images.

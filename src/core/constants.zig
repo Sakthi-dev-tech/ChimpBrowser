@@ -27,6 +27,7 @@ pub const Client = struct {
     pill_client: cef.cef_client_t = std.mem.zeroes(cef.cef_client_t),
     pill_delegate: cef.cef_browser_view_delegate_t = std.mem.zeroes(cef.cef_browser_view_delegate_t),
     pill_requests: cef.cef_request_handler_t = std.mem.zeroes(cef.cef_request_handler_t),
+    pill_resources: cef.cef_resource_request_handler_t = std.mem.zeroes(cef.cef_resource_request_handler_t),
 
     startup_error: ?anyerror = null,
     browser: ?*cef.cef_browser_t = null,

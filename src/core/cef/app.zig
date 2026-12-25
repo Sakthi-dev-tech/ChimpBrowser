@@ -29,6 +29,7 @@ pub fn create_app(allocator: std.mem.Allocator) !*App {
 
     app.app.base = AppRef.initBase();
     app.app.get_browser_process_handler = browser_handler;
+    app.app.on_register_custom_schemes = @import("resources.zig").register;
 
     app.browser_process_handler.base = BrowserRef.initBase();
     app.browser_process_handler.on_context_initialized = context_initialized;
